@@ -1,1 +1,4 @@
 .DS_Store
+
+# Private notes and backups: stay on this computer, never uploaded to GitHub
+_private/
