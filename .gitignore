@@ -1,7 +1,12 @@
+# Mac system files (Finder folder settings): never needed on the site
 .DS_Store
+DS_Store
+._*
 
 # Private notes and backups: stay on this computer, never uploaded to GitHub
 _private/
 
-# Rules file for the AI assistant: local only
+# Rules files for AI assistants: local only
+AGENTS.md
 CLAUDE.md
+.clinerules/
