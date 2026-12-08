@@ -2,3 +2,6 @@
 
 # Private notes and backups: stay on this computer, never uploaded to GitHub
 _private/
+
+# Rules file for the AI assistant: local only
+CLAUDE.md
