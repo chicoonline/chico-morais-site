@@ -247,6 +247,16 @@ const write = (rel, content) => {
   written.push(rel);
 };
 
+// Safety: never change the custom domain (CNAME) by accident. Checked before anything is written.
+{
+  const host0 = BASE.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  const cnamePath = ROOT + "/CNAME";
+  if (fs.existsSync(cnamePath) && !/(\.|^)(github\.io|localhost)$/.test(host0)) {
+    const current = fs.readFileSync(cnamePath, "utf8").trim();
+    if (current !== host0) fail("CNAME is '" + current + "' but --base points to '" + host0 + "'. Nothing written.");
+  }
+}
+
 for (const r of routes) {
   write("work/" + r.slug + "/index.html", mirror(r));
 }
@@ -260,7 +270,15 @@ for (const r of routes) {
 }
 sitemap += "</urlset>\n";
 write("sitemap.xml", sitemap);
-write("robots.txt", "User-agent: *\nAllow: /\nSitemap: " + BASE + "sitemap.xml\n");
+// AI training opt-out (Chico, Dec 2026). Search engines and AI search tools stay allowed.
+const AI_TRAINING_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "meta-externalagent"];
+write(
+  "robots.txt",
+  "# Search engines and AI search tools may read this site.\n" +
+    "# AI training: not allowed (Chico Morais, December 2026).\n\n" +
+    AI_TRAINING_BOTS.map((b) => "User-agent: " + b + "\nDisallow: /\n").join("\n") +
+    "\nUser-agent: *\nAllow: /\n\nSitemap: " + BASE + "sitemap.xml\n"
+);
 
 const host = BASE.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
 if (!/(\.|^)(github\.io|localhost)$/.test(host)) {
