@@ -40,6 +40,7 @@ iframe{position:absolute;left:-9999px;width:1024px;height:768px;border:0}
 //  1. Every #/ address the site understands, for every project and photo series
 //     that exists now AND every one that has ever been published (lists below).
 //  2. Every /work/<project>/ preview page: it must exist and forward to its #/work/ address.
+//  3. Every /projects/<project>/ summary page: it must exist and link to its #/work/ address.
 //
 // Rule (AGENTS.md): old links must keep working. Add to the KNOWN lists, never remove from them.
 
@@ -47,6 +48,8 @@ iframe{position:absolute;left:-9999px;width:1024px;height:768px;border:0}
 const KNOWN_WORK = ["tactile-room", "pele-bruta", "a-hora-do-rush", "archive-readiness", "tapete-para-misturar-o-mundo-com-brinquedo-emprestado", "folhas", "maite", "physical-logical-interfaces", "padronagens", "graphic-work"];
 const KNOWN_PHOTOGRAPHY = ["home-is", "devir-gabi-monteiro", "transition", "product", "dao-tea", "fire-boat-festival", "emotional-nakedness", "puro-tato", "southeast-asia", "spring-in-japan", "the-florist", "shibari-night", "antonia-15"];
 // /work/<slug>/ preview pages ever published.
+// /projects/<slug>/ summary pages published (from Dec 2026).
+const KNOWN_PROJECT_PAGES = ["tactile-room","pele-bruta","a-hora-do-rush","archive-readiness","tapete-para-misturar-o-mundo-com-brinquedo-emprestado","folhas","maite","physical-logical-interfaces","padronagens","graphic-work"];
 const KNOWN_WORK_PAGES = ["a-hora-do-rush", "archive-readiness", "folhas", "graphic-work", "maite", "padronagens", "pele-bruta", "physical-logical-interfaces", "tactile-room", "tapete-para-misturar-o-mundo-com-brinquedo-emprestado"];
 
 const ROOT = "../../";              // the website's top folder, seen from this file
@@ -150,6 +153,20 @@ async function checkWorkPage(slug, goodHashes) {
   return done(true, "forwards to " + m[1]);
 }
 
+async function checkProjectPage(slug, goodHashes) {
+  const address = "/projects/" + slug + "/";
+  const done = addRow(address, "summary linking to #/work/" + slug);
+  let res;
+  try { res = await fetch(ROOT + "projects/" + slug + "/index.html", { cache: "no-store" }); }
+  catch (e) { return done(false, "could not be opened"); }
+  if (!res.ok) return done(false, "missing (" + res.status + ")");
+  const html = await res.text();
+  if (html.indexOf("#/work/" + slug + '"') < 0) return done(false, "no link to #/work/" + slug);
+  if (/location\.replace\(/.test(html)) return done(false, "redirects (summaries must not)");
+  if (!goodHashes.has("#/work/" + slug)) return done(false, "links to an address that failed above");
+  return done(true, "summary page, links to #/work/" + slug);
+}
+
 async function run() {
   const button = document.getElementById("run");
   button.disabled = true;
@@ -185,6 +202,10 @@ async function run() {
     // Only projects that ever had a /work/ page are required to have one.
     if (KNOWN_WORK_PAGES.indexOf(slug) < 0) continue;
     results.push(await checkWorkPage(slug, good));
+  }
+
+  for (const slug of [...new Set([...KNOWN_PROJECT_PAGES, ...data.work])]) {
+    results.push(await checkProjectPage(slug, good));
   }
 
   const failed = results.filter((x) => !x).length;

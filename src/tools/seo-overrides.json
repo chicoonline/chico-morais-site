@@ -1,24 +1,472 @@
 {
   "pele-bruta": {
-    "ogImage": "src/work/pele-bruta/exhibition/hero-142.jpg"
+    "ogImage": "src/work/pele-bruta/exhibition/hero-142.jpg",
+    "more": {
+      "en": "a webcam piece you can try and a photo gallery",
+      "pt": "uma peça com webcam para experimentar e uma galeria de fotos"
+    },
+    "keywords": {
+      "en": [
+        "Exhibition design",
+        "Curation",
+        "Photography",
+        "Concept development",
+        "Research",
+        "Installation",
+        "Interactive projection",
+        "Kinect",
+        "Processing",
+        "After Effects",
+        "Fine-art printing",
+        "Exhibition build",
+        "Soundtrack curation"
+      ],
+      "pt": [
+        "Design de exposição",
+        "Curadoria",
+        "Fotografia",
+        "Desenvolvimento de conceito",
+        "Pesquisa",
+        "Instalação",
+        "Projeção interativa",
+        "Kinect",
+        "Processing",
+        "After Effects",
+        "Impressão fine art",
+        "Montagem de exposição",
+        "Curadoria de trilha sonora"
+      ]
+    },
+    "highlights": [
+      {
+        "section": "London sitters, Cambridge critiques",
+        "p": 0
+      },
+      {
+        "section": "Designing the walls at full scale",
+        "p": 0
+      },
+      {
+        "section": "A parallel strand",
+        "p": 0
+      }
+    ]
   },
   "tapete-para-misturar-o-mundo-com-brinquedo-emprestado": {
     "ogImage": "src/work/tapete/mat-assembled.jpg",
-    "description": "A play mat for children waiting at a public hospital, approved by its infection-control committee."
+    "description": "A play mat for children waiting at a public hospital, approved by its infection-control committee.",
+    "keywords": {
+      "en": [
+        "Human-centred design",
+        "Co-design",
+        "Field research",
+        "Participant observation",
+        "Card sorting",
+        "Ideation",
+        "Prototyping",
+        "User testing",
+        "Iteration",
+        "Healthcare design",
+        "Design for children",
+        "Product design",
+        "Material selection",
+        "Hand fabrication"
+      ],
+      "pt": [
+        "Design centrado no ser humano",
+        "Co-design",
+        "Pesquisa de campo",
+        "Observação participante",
+        "Card sorting (classificação de cartões)",
+        "Ideação",
+        "Prototipagem",
+        "Testes com usuários",
+        "Iteração",
+        "Design para a saúde",
+        "Design para crianças",
+        "Design de produto",
+        "Escolha de materiais",
+        "Confecção manual"
+      ]
+    },
+    "highlights": [
+      {
+        "section": "Observation first",
+        "p": 0
+      },
+      {
+        "section": "Words handed back",
+        "p": 0
+      },
+      {
+        "section": "Four rounds of experiments",
+        "p": 0
+      }
+    ]
   },
   "folhas": {
-    "ogImage": "src/work/folhas/folhas-preview.jpg"
+    "ogImage": "src/work/folhas/folhas-preview.jpg",
+    "keywords": {
+      "en": [
+        "UX design",
+        "UX research",
+        "User interviews",
+        "Information architecture",
+        "Interaction design",
+        "Wireframing",
+        "UI design",
+        "iPhone app",
+        "Naming",
+        "Visual identity",
+        "Character design",
+        "Iteration after critique",
+        "Business model",
+        "SWOT analysis"
+      ],
+      "pt": [
+        "Design de UX",
+        "Pesquisa de UX",
+        "Entrevistas com usuários",
+        "Arquitetura da informação",
+        "Design de interação",
+        "Wireframes",
+        "Design de interface (UI)",
+        "App para iPhone",
+        "Naming",
+        "Identidade visual",
+        "Design de personagens",
+        "Iteração a partir de crítica",
+        "Modelo de negócio",
+        "Análise SWOT"
+      ]
+    },
+    "highlights": [
+      {
+        "section": "Research",
+        "p": 0
+      },
+      {
+        "section": "Structure before surface",
+        "p": 0
+      },
+      {
+        "section": "The critique that changed it",
+        "p": 0
+      }
+    ]
   },
   "maite": {
-    "ogImage": "src/work/maite/DSC_0013.jpg"
+    "ogImage": "src/work/maite/DSC_0013.jpg",
+    "keywords": {
+      "en": [
+        "Human-centred design",
+        "Co-design",
+        "Field research",
+        "Participant observation",
+        "Card sorting",
+        "Psychology of fear",
+        "Ideation",
+        "Concept testing",
+        "Healthcare design",
+        "Design for children",
+        "Design for well-being",
+        "Product design",
+        "Fabrication"
+      ],
+      "pt": [
+        "Design centrado no ser humano",
+        "Co-design",
+        "Pesquisa de campo",
+        "Observação participante",
+        "Card sorting (classificação de cartões)",
+        "Psicologia do medo",
+        "Ideação",
+        "Teste de conceitos",
+        "Design para a saúde",
+        "Design para crianças",
+        "Design para o bem-estar",
+        "Design de produto",
+        "Fabricação"
+      ]
+    },
+    "highlights": [
+      {
+        "section": "Finding the right place",
+        "p": 0
+      },
+      {
+        "section": "Why fear matters",
+        "p": 0
+      },
+      {
+        "section": "Testing ideas with the nurses",
+        "p": 0
+      }
+    ]
   },
   "physical-logical-interfaces": {
-    "ogImage": "src/work/interfaces-fisicas-e-logicas/og-cover.jpg"
+    "ogImage": "src/work/interfaces-fisicas-e-logicas/og-cover.jpg",
+    "more": {
+      "en": "a video and a live version of the motion detector",
+      "pt": "um vídeo e uma versão ao vivo do detector de movimento"
+    },
+    "keywords": {
+      "en": [
+        "Physical computing",
+        "Creative coding",
+        "Arduino",
+        "Processing",
+        "Computer vision",
+        "Motion detection",
+        "Prototyping",
+        "Interaction design",
+        "Game development"
+      ],
+      "pt": [
+        "Computação física",
+        "Programação criativa",
+        "Arduino",
+        "Processing",
+        "Visão computacional",
+        "Detecção de movimento",
+        "Prototipagem",
+        "Design de interação",
+        "Desenvolvimento de jogos"
+      ]
+    },
+    "highlights": [
+      {
+        "section": "Pong with a real knob",
+        "p": 0
+      }
+    ]
   },
   "padronagens": {
-    "ogImage": "src/work/padronagens/suit-hero.jpg"
+    "ogImage": "src/work/padronagens/suit-hero.jpg",
+    "keywords": {
+      "en": [
+        "Pattern design",
+        "Surface design",
+        "Textile print",
+        "Repeat patterns",
+        "Photography",
+        "Garment design",
+        "Art direction",
+        "Fabric and print sourcing"
+      ],
+      "pt": [
+        "Design de padronagens",
+        "Design de superfície",
+        "Estamparia",
+        "Padrões de repetição",
+        "Fotografia",
+        "Design de vestuário",
+        "Direção de arte",
+        "Escolha de tecido e impressão"
+      ]
+    },
+    "highlights": [
+      {
+        "section": "The method",
+        "p": 0
+      }
+    ]
   },
   "graphic-work": {
-    "ogImage": "src/work/introducao-a-grafica/cover-sign.png"
+    "ogImage": "src/work/introducao-a-grafica/cover-sign.png",
+    "keywords": {
+      "en": [
+        "Graphic design",
+        "Visual identity",
+        "Poster design",
+        "Editorial design",
+        "Typography",
+        "Lettering",
+        "Logo design",
+        "Illustration",
+        "Pictograms",
+        "Print production",
+        "Hand printing"
+      ],
+      "pt": [
+        "Design gráfico",
+        "Identidade visual",
+        "Design de cartaz",
+        "Design editorial",
+        "Tipografia",
+        "Lettering",
+        "Design de logotipo",
+        "Ilustração",
+        "Pictogramas",
+        "Produção gráfica",
+        "Impressão manual"
+      ]
+    },
+    "highlights": [
+      {
+        "section": "A cordel for a small budget",
+        "p": 0
+      },
+      {
+        "section": "From cordel to clay",
+        "p": 0
+      }
+    ]
+  },
+  "tactile-room": {
+    "more": {
+      "en": "a 3D model of the shell and a link to the live Tactile Room",
+      "pt": "um modelo 3D da concha e um link para a Sala Tátil online"
+    },
+    "highlights": [
+      {
+        "section": "A beach full of shells",
+        "p": 1
+      },
+      {
+        "section": "Checking the machines",
+        "p": 0
+      }
+    ],
+    "keywords": {
+      "en": [
+        "Accessibility",
+        "Inclusive design",
+        "UX design",
+        "Interaction design",
+        "Sound design",
+        "Sonification",
+        "Haptics (vibration)",
+        "3D scanning",
+        "Photogrammetry",
+        "Prototyping",
+        "User testing",
+        "Screen reader support",
+        "Fact-checking AI output",
+        "Creative technology"
+      ],
+      "pt": [
+        "Acessibilidade",
+        "Design inclusivo",
+        "Design de UX",
+        "Design de interação",
+        "Design de som",
+        "Sonificação",
+        "Háptica (vibração)",
+        "Digitalização 3D",
+        "Fotogrametria",
+        "Prototipagem",
+        "Testes com usuários",
+        "Leitor de tela",
+        "Verificação de respostas de IA",
+        "Tecnologia criativa"
+      ]
+    }
+  },
+  "a-hora-do-rush": {
+    "more": {
+      "en": "the game itself, playable in the page",
+      "pt": "o próprio jogo, para jogar na página"
+    },
+    "highlights": [
+      {
+        "section": "The push at the door",
+        "p": 0
+      },
+      {
+        "section": "Counting the crowd",
+        "p": 0
+      },
+      {
+        "section": "From the floor to the wait",
+        "p": 1
+      },
+      {
+        "section": "Simple wasn't enough",
+        "p": 0
+      }
+    ],
+    "keywords": {
+      "en": [
+        "Game design",
+        "Serious games",
+        "UX research",
+        "Field research",
+        "Benchmarking",
+        "Ideation",
+        "Iteration after critique",
+        "Interaction design",
+        "Touchscreen",
+        "Character animation",
+        "Public transport",
+        "Playtesting",
+        "AI-assisted coding"
+      ],
+      "pt": [
+        "Design de jogos",
+        "Jogos sérios",
+        "Pesquisa de UX",
+        "Pesquisa de campo",
+        "Benchmarking",
+        "Ideação",
+        "Iteração a partir de crítica",
+        "Design de interação",
+        "Tela sensível ao toque",
+        "Animação de personagens",
+        "Transporte público",
+        "Playtest",
+        "Programação com assistência de IA"
+      ]
+    }
+  },
+  "archive-readiness": {
+    "more": {
+      "en": "a link to the live tool",
+      "pt": "um link para a ferramenta online"
+    },
+    "keywords": {
+      "en": [
+        "Paradata",
+        "Metadata (EXIF, IPTC, XMP)",
+        "Digital asset management",
+        "Digital archives",
+        "Digital heritage",
+        "Provenance",
+        "Metadata audit",
+        "Data quality",
+        "Alt text",
+        "ExifTool",
+        "Lightroom",
+        "iNaturalist"
+      ],
+      "pt": [
+        "Paradados",
+        "Metadados (EXIF, IPTC, XMP)",
+        "Gestão de ativos digitais",
+        "Arquivos digitais",
+        "Patrimônio digital",
+        "Proveniência",
+        "Auditoria de metadados",
+        "Qualidade de dados",
+        "Texto alternativo",
+        "ExifTool",
+        "Lightroom",
+        "iNaturalist"
+      ]
+    },
+    "highlights": [
+      {
+        "section": "The tool",
+        "p": 0
+      },
+      {
+        "section": "Metadata is a claim",
+        "p": 1
+      },
+      {
+        "section": "Logbook vs Metadata",
+        "p": 3
+      }
+    ]
   }
 }
