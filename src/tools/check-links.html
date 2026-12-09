@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Link check — portfolio.chicomorais.com</title>
+<style>
+body{font-family:Georgia,serif;max-width:54rem;margin:2rem auto;padding:0 1.25rem;line-height:1.5;color:#1d1a16;background:#faf8f3}
+h1{font-size:1.6rem;margin:0 0 .25rem}
+.lede{margin:0 0 1.25rem;color:#5a534a}
+#summary{font-size:1.15rem;margin:1rem 0;padding:.75rem 1rem;border-left:4px solid #b9b1a5;background:#f1ece2}
+#summary.ok{border-color:#2f6b3a}
+#summary.bad{border-color:#9c3d1e}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #e4ddd0;vertical-align:top}
+.pass{color:#2f6b3a}
+.fail{color:#9c3d1e;font-weight:bold}
+button{font:inherit;padding:.45rem 1rem;cursor:pointer}
+iframe{position:absolute;left:-9999px;width:1024px;height:768px;border:0}
+</style>
+</head>
+<body>
+<h1>Link check</h1>
+<p class="lede">Opens every address the site has ever had and confirms each one still shows the right page. Run it before every push. It changes nothing on the site.</p>
+<p><button id="run" type="button">Run the check</button></p>
+<div id="summary" role="status">Not run yet.</div>
+<table>
+  <thead><tr><th>Address</th><th>Should show</th><th>Result</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<iframe id="frame" title="Page under test" aria-hidden="true"></iframe>
+<script>
+// Link check for portfolio.chicomorais.com
+// Open it through a local server, e.g. VS Code Live Server:
+//   http://127.0.0.1:5500/src/tools/check-links.html
+// (Opening the file directly with file:// does not work.)
+//
+// What it tests:
+//  1. Every #/ address the site understands, for every project and photo series
+//     that exists now AND every one that has ever been published (lists below).
+//  2. Every /work/<project>/ preview page: it must exist and forward to its #/work/ address.
+//
+// Rule (AGENTS.md): old links must keep working. Add to the KNOWN lists, never remove from them.
+
+// Slugs found in the site's git history, 13 Nov to 9 Dec 2026.
+const KNOWN_WORK = ["tactile-room", "pele-bruta", "a-hora-do-rush", "archive-readiness", "tapete-para-misturar-o-mundo-com-brinquedo-emprestado", "folhas", "maite", "physical-logical-interfaces", "padronagens", "graphic-work"];
+const KNOWN_PHOTOGRAPHY = ["home-is", "devir-gabi-monteiro", "transition", "product", "dao-tea", "fire-boat-festival", "emotional-nakedness", "puro-tato", "southeast-asia", "spring-in-japan", "the-florist", "shibari-night", "antonia-15"];
+// /work/<slug>/ preview pages ever published.
+const KNOWN_WORK_PAGES = ["a-hora-do-rush", "archive-readiness", "folhas", "graphic-work", "maite", "padronagens", "pele-bruta", "physical-logical-interfaces", "tactile-room", "tapete-para-misturar-o-mundo-com-brinquedo-emprestado"];
+
+const ROOT = "../../";              // the website's top folder, seen from this file
+const SITE = ROOT + "index.html";   // the page under test
+const NOT_FOUND = /^(Not found|Não encontrado)\b/;
+
+// Fixed pages: address, and the page titles it may show (English or Portuguese).
+const FIXED = [
+  ["#/", ["Chico Morais —"]],
+  ["#/work", ["Work —", "Trabalhos —"]],
+  ["#/photography", ["Photography —", "Fotografia —"]],
+  ["#/about", ["About —", "Sobre —"]],
+  ["#/contact", ["Contact —", "Contato —"]]
+];
+
+const rowsEl = document.getElementById("rows");
+const summaryEl = document.getElementById("summary");
+const frame = document.getElementById("frame");
+
+function addRow(address, expected) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = "<td></td><td></td><td>checking…</td>";
+  tr.children[0].textContent = address;
+  tr.children[1].textContent = expected;
+  rowsEl.appendChild(tr);
+  return (ok, note) => {
+    tr.children[2].textContent = (ok ? "✓ " : "✗ ") + note;
+    tr.children[2].className = ok ? "pass" : "fail";
+    return ok;
+  };
+}
+
+// Slugs and titles in the current index.html, read as text.
+function readData(src) {
+  const block = (name, end) => {
+    const s = src.indexOf("const " + name);
+    if (s < 0) return "";
+    const e = src.indexOf(end, s);
+    return src.slice(s, e > 0 ? e : undefined);
+  };
+  const slugs = (txt) => [...new Set([...txt.matchAll(/\bslug:\s*"([^"]+)"/g)].map((m) => m[1]))];
+  const titles = (txt, slug) => {
+    const i = txt.indexOf('slug: "' + slug + '"');
+    if (i < 0) return [];
+    const chunk = txt.slice(i, i + 800);
+    return [/\btitle:\s*"([^"]+)"/, /\btitlePt:\s*"([^"]+)"/]
+      .map((re) => (chunk.match(re) || [])[1])
+      .filter(Boolean);
+  };
+  const projects = block("PROJECTS", "\n];");
+  const photography = block("PHOTOGRAPHY", "\n};");
+  return {
+    work: slugs(projects), photography: slugs(photography),
+    workTitles: (s) => titles(projects, s), photoTitles: (s) => titles(photography, s)
+  };
+}
+
+// Loads the site at one #/ address in the hidden frame and returns its title and text.
+function open(hash) {
+  return new Promise((resolve) => {
+    let waited = 0;
+    frame.onload = () => {
+      const poll = () => {
+        let doc = null;
+        try { doc = frame.contentDocument; } catch (e) { /* not readable */ }
+        const view = doc && doc.getElementById("view");
+        const text = view ? view.innerText.trim() : "";
+        if ((view && view.children.length && text.length > 30) || waited > 8000) {
+          resolve({ title: doc ? doc.title : "", text });
+        } else { waited += 150; setTimeout(poll, 150); }
+      };
+      poll();
+    };
+    frame.src = SITE + "?linkcheck=" + Date.now() + hash;
+  });
+}
+
+async function checkHash(hash, expectTitles, label) {
+  const done = addRow(hash, label);
+  const r = await open(hash);
+  if (!r.title) return done(false, "the page did not load");
+  if (NOT_FOUND.test(r.title)) return done(false, "shows Not found");
+  if (r.text.length <= 30) return done(false, "the page is empty");
+  if (expectTitles.length && !expectTitles.some((t) => r.title.indexOf(t) >= 0))
+    return done(false, "shows a different page: " + r.title);
+  return done(true, r.title);
+}
+
+async function checkWorkPage(slug, goodHashes) {
+  const address = "/work/" + slug + "/";
+  const done = addRow(address, "forwards to #/work/" + slug);
+  let res;
+  try { res = await fetch(ROOT + "work/" + slug + "/index.html", { cache: "no-store" }); }
+  catch (e) { return done(false, "could not be opened"); }
+  if (!res.ok) return done(false, "missing (" + res.status + ")");
+  const html = await res.text();
+  const m = html.match(/location\.replace\("[^"]*(#\/[^"]*)"\)/);
+  if (!m) return done(false, "no longer forwards anywhere");
+  if (m[1] !== "#/work/" + slug) return done(false, "forwards to " + m[1]);
+  if (!goodHashes.has(m[1])) return done(false, "forwards to an address that failed above");
+  return done(true, "forwards to " + m[1]);
+}
+
+async function run() {
+  const button = document.getElementById("run");
+  button.disabled = true;
+  rowsEl.innerHTML = "";
+  summaryEl.className = "";
+  summaryEl.textContent = "Running… (about a minute)";
+  let src;
+  try { src = await (await fetch(SITE, { cache: "no-store" })).text(); }
+  catch (e) { summaryEl.textContent = "Could not read index.html. Open this page through Live Server, not as a file."; button.disabled = false; return; }
+  const data = readData(src);
+  const results = [];
+  const good = new Set();
+
+  for (const [hash, titles] of FIXED) {
+    const ok = await checkHash(hash, titles, titles[0].replace(" —", "") + " page");
+    results.push(ok); if (ok) good.add(hash);
+  }
+  const work = [...new Set([...KNOWN_WORK, ...data.work])];
+  for (const slug of work) {
+    const hash = "#/work/" + slug;
+    const titles = data.workTitles(slug);
+    const ok = await checkHash(hash, titles, titles[0] || "project " + slug);
+    results.push(ok); if (ok) good.add(hash);
+  }
+  const photo = [...new Set([...KNOWN_PHOTOGRAPHY, ...data.photography])];
+  for (const slug of photo) {
+    const hash = "#/photography/" + slug;
+    const titles = data.photoTitles(slug);
+    const ok = await checkHash(hash, titles, titles[0] || "series " + slug);
+    results.push(ok); if (ok) good.add(hash);
+  }
+  for (const slug of [...new Set([...KNOWN_WORK_PAGES, ...data.work])]) {
+    // Only projects that ever had a /work/ page are required to have one.
+    if (KNOWN_WORK_PAGES.indexOf(slug) < 0) continue;
+    results.push(await checkWorkPage(slug, good));
+  }
+
+  const failed = results.filter((x) => !x).length;
+  summaryEl.className = failed ? "bad" : "ok";
+  summaryEl.textContent = failed
+    ? "✗ " + failed + " of " + results.length + " links are broken. Don't push until they work."
+    : "✓ All " + results.length + " links work.";
+  frame.src = "about:blank";
+  button.disabled = false;
+}
+
+document.getElementById("run").addEventListener("click", run);
+</script>
+</body>
+</html>
