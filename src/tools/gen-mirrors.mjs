@@ -16,6 +16,8 @@
 //                                 English and Portuguese, no redirect (added Dec 2026).
 //   photography/index.html      — readable overview of the photo series, English and
 //                                 Portuguese, no redirect (added Dec 2026).
+//   photography/<slug>/index.html — readable summary of each series marked summary: true
+//                                 in PHOTOGRAPHY (series with written text), no redirect.
 //   index.html                  — refreshes only the block between the static-summary
 //                                 markers, which visitors never see (JavaScript replaces it).
 //   sitemap.xml, robots.txt, CNAME (custom-domain hosts only; never changed by accident)
@@ -186,8 +188,20 @@ const CAT_PT = evalData(sliceLiteral("const CAT_PT =", "{", "}"), "CAT_PT");
     need(GALLERIES[s.slug] && Array.isArray(GALLERIES[s.slug].images), id + " has no gallery in GALLERIES");
   }
   need(Array.isArray(RECOGNITION) && RECOGNITION.every((r) => r && r.en && r.pt), "RECOGNITION entries need en and pt");
+  for (const s of PHOTOGRAPHY.series.filter((x) => x.summary)) {
+    const words = seriesTexts(s, "en").join(" ").split(/\s+/).filter(Boolean).length;
+    need(words >= 40, "series '" + s.slug + "' is marked summary: true but has only " + words + " words of text (40 needed)");
+    for (const k of GALLERIES[s.slug].links || []) need(k && k.en && k.pt && /^https?:\/\//.test(k.url), "series '" + s.slug + "' has a link without en, pt or url");
+  }
 }
 const photoCount = (s) => GALLERIES[s.slug].images.length;
+// Written text of a series: its story (The Florist) and its gallery texts. A text is either a
+// plain string (one language only: shown in English) or {en, pt}.
+function seriesTexts(s, lang) {
+  const items = (s.story || []).concat(GALLERIES[s.slug].texts || []);
+  if (lang === "pt") return items.filter((t) => t && typeof t === "object" && t.pt).map((t) => t.pt);
+  return items.map((t) => (typeof t === "string" ? t : t && t.en)).filter(Boolean);
+}
 const photoTotal = PHOTOGRAPHY.series.reduce((n, s) => n + photoCount(s), 0);
 
 function mirror(r) {
@@ -513,9 +527,12 @@ function photographyPage() {
     '<a href="' + esc(seriesUrl(s)) + '"><img src="../' + esc(s.img) + '" alt="' + esc(s.title + " — cover photograph") + '" loading="lazy"></a>\n' +
     '<h3><a href="' + esc(seriesUrl(s)) + '">' + esc(s.title) + "</a></h3>\n" +
     '<p class="meta">' + esc(metaLine(s, "en")) + "</p>\n" +
-    "<p>" + esc(s.note.en) + "</p>\n</section>\n";
+    "<p>" + esc(s.note.en) + "</p>\n" +
+    (s.summary ? '<p><a href="' + esc(BASE + "photography/" + s.slug + "/") + '">One-page summary of this series →</a></p>\n' : "") +
+    "</section>\n";
   const itemPt = (s) =>
-    "<li><a href=\"" + esc(seriesUrl(s)) + "\">" + esc(s.title) + "</a> <span class=\"meta\">" + esc(metaLine(s, "pt")) + "</span><br>" + esc(s.note.pt) + "</li>";
+    "<li><a href=\"" + esc(seriesUrl(s)) + "\">" + esc(s.title) + "</a> <span class=\"meta\">" + esc(metaLine(s, "pt")) + "</span><br>" + esc(s.note.pt) +
+    (s.summary ? ' <a href="' + esc(BASE + "photography/" + s.slug + "/") + '">Resumo →</a>' : "") + "</li>";
   const recog = (lang) => "<ul>\n" + RECOGNITION.map((r) => "<li>" + esc(r.y) + " — " + esc(r[lang]) + "</li>").join("\n") + "\n</ul>\n";
   const ld = {
     "@context": "https://schema.org",
@@ -587,6 +604,106 @@ function photographyPage() {
 }
 write("photography/index.html", photographyPage());
 
+// ---------------------------------------------------------------------------
+// Series summary pages: photography/<slug>/index.html (added Dec 2026)
+// For series marked summary: true in PHOTOGRAPHY: the series' own written text, in full,
+// English and Portuguese, with its links and credits. No redirect.
+// ---------------------------------------------------------------------------
+function seriesPage(s) {
+  const g = GALLERIES[s.slug];
+  const url = BASE + "photography/" + s.slug + "/";
+  const app = BASE + "#/photography/" + s.slug;
+  const n = photoCount(s);
+  const headTitle = s.title + " — Photography — Chico Morais";
+  const desc = s.note.en;
+  const person = { "@type": "Person", name: "Chico Morais", alternateName: "Francisco Morais Tavares", url: BASE };
+  const cats = (lang) => (s.cats || []).map((c) => (lang === "pt" ? CAT_PT[c] || c : c)).join(", ");
+  const meta = (lang) => [s.year, cats(lang), fmt(n, lang) + (lang === "pt" ? " fotografias" : " photographs")].filter(Boolean).join(" · ");
+  const video = (g.embeds || []).length > 0;
+  const more = {
+    en: "This is a summary. The full series on this site has " + fmt(n, "en") + " photographs" + (video ? " and a video" : "") + ".",
+    pt: "Este é um resumo. A série completa neste site tem " + fmt(n, "pt") + " fotografias" + (video ? " e um vídeo" : "") + "."
+  };
+  const paras = (lang) => seriesTexts(s, lang).map((t) => "<p>" + esc(t).replace(/\n/g, "<br>\n") + "</p>").join("\n");
+  const links = (lang) => (g.links || []).length
+    ? "<ul>\n" + g.links.map((k) => '<li><a href="' + esc(k.url) + '">' + esc(k[lang]) + "</a></li>").join("\n") + "\n</ul>\n" : "";
+  const credits = (g.credits || []).length ? "<p>" + g.credits.map(esc).join(" · ") + "</p>\n" : "";
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: s.title + " — summary",
+    description: desc,
+    inLanguage: ["en", "pt-BR"],
+    isPartOf: { "@type": "WebSite", name: "Chico Morais", url: BASE },
+    significantLink: app,
+    about: {
+      "@type": "ImageGallery",
+      name: s.title,
+      url: app,
+      image: BASE + s.img,
+      ...(s.year ? { dateCreated: s.year } : {}),
+      description: desc,
+      creator: person
+    }
+  };
+  const textEn = paras("en"), textPt = paras("pt");
+  return (
+    "<!DOCTYPE html>\n" +
+    '<html lang="en">\n<head>\n<meta charset="utf-8">\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    "<title>" + esc(headTitle) + "</title>\n" +
+    '<meta name="description" content="' + esc(desc) + '">\n' +
+    '<link rel="canonical" href="' + esc(url) + '">\n' +
+    '<link rel="icon" href="/favicon.ico" sizes="any">\n' +
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n' +
+    '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n' +
+    '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n' +
+    '<meta property="og:type" content="article">\n' +
+    '<meta property="og:title" content="' + esc(headTitle) + '">\n' +
+    '<meta property="og:description" content="' + esc(desc) + '">\n' +
+    '<meta property="og:url" content="' + esc(url) + '">\n' +
+    '<meta property="og:image" content="' + esc(BASE + s.img) + '">\n' +
+    '<meta name="twitter:card" content="summary_large_image">\n' +
+    "<style>body{font-family:Georgia,serif;max-width:44rem;margin:3rem auto;padding:0 1.25rem;line-height:1.6;color:#1d1a16;background:#faf8f3}" +
+    "a{color:#9c3d1e}img{max-width:100%;height:auto}figure{margin:1.5rem 0}figure img{max-height:30rem;width:auto}" +
+    ".eyebrow{font:12px monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7}" +
+    ".meta{font:12px monospace;letter-spacing:.04em;opacity:.75}" +
+    ".more{margin:1.5rem 0;padding:.9rem 1.1rem;border-left:4px solid #9c3d1e;background:#f1ece2}.more p{margin:0 0 .5rem}.open{font-weight:bold}" +
+    "hr{border:0;border-top:1px solid #e4ddd0;margin:3rem 0}footer{margin:3rem 0 2rem;font-size:.9rem;opacity:.8}</style>\n" +
+    '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" +
+    "</head>\n<body>\n<main>\n" +
+    '<article lang="en">\n' +
+    '<p class="eyebrow"><a href="' + esc(BASE) + '">Chico Morais</a> — Photography · Summary</p>\n' +
+    "<h1>" + esc(s.title) + "</h1>\n" +
+    "<p><em>" + esc(s.note.en) + "</em></p>\n" +
+    '<p class="meta">' + esc(meta("en")) + "</p>\n" +
+    '<div class="more"><p>' + esc(more.en) + '</p><p><a class="open" href="' + esc(app) + '">Open the series →</a></p></div>\n' +
+    (textEn ? "<h2>From the series</h2>\n" + textEn + "\n" : "") +
+    '<figure><img src="../../' + esc(s.img) + '" alt="' + esc(s.title + " — cover photograph") + '"></figure>\n' +
+    ((g.links || []).length ? "<h2>Links</h2>\n" + links("en") : "") +
+    (credits ? "<h2>Credits</h2>\n" + credits : "") +
+    "</article>\n<hr>\n" +
+    '<article lang="pt-BR">\n' +
+    '<p class="eyebrow">Em português</p>\n' +
+    "<h2>" + esc(s.title) + "</h2>\n" +
+    "<p><em>" + esc(s.note.pt) + "</em></p>\n" +
+    '<p class="meta">' + esc(meta("pt")) + "</p>\n" +
+    '<div class="more"><p>' + esc(more.pt) + '</p><p><a class="open" href="' + esc(app) + '">Abrir a série →</a></p></div>\n' +
+    (textPt ? "<h3>Da série</h3>\n" + textPt + "\n" : "") +
+    ((g.links || []).length ? "<h3>Links</h3>\n" + links("pt") : "") +
+    (credits ? "<h3>Créditos</h3>\n" + credits : "") +
+    "</article>\n</main>\n" +
+    '<footer><p><a href="' + esc(BASE + "photography/") + '">All photography · Toda a fotografia</a> · <a href="' + esc(BASE + "#/work") + '">All work · Todos os trabalhos</a></p>' +
+    "<p>© 2026 Francisco Morais Tavares (Chico Morais). All rights reserved.</p></footer>\n" +
+    "</body>\n</html>\n"
+  );
+}
+for (const s of PHOTOGRAPHY.series.filter((x) => x.summary)) {
+  write("photography/" + s.slug + "/index.html", seriesPage(s));
+}
+
 // Homepage block for readers without JavaScript (most AI fetchers). Visitors never
 // see it: the inline script hides it at once and the app then replaces it.
 const HOME_START = "<!-- static-summary:start";
@@ -643,6 +760,9 @@ for (const r of routes) {
   sitemap += "  <url><loc>" + esc(BASE + "projects/" + r.slug + "/") + "</loc><lastmod>" + today + "</lastmod></url>\n";
 }
 sitemap += "  <url><loc>" + esc(BASE + "photography/") + "</loc><lastmod>" + today + "</lastmod></url>\n";
+for (const s of PHOTOGRAPHY.series.filter((x) => x.summary)) {
+  sitemap += "  <url><loc>" + esc(BASE + "photography/" + s.slug + "/") + "</loc><lastmod>" + today + "</lastmod></url>\n";
+}
 sitemap += "</urlset>\n";
 write("sitemap.xml", sitemap);
 // AI training opt-out (Chico, Dec 2026). Search engines and AI search tools stay allowed.

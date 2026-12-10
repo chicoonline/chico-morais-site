@@ -43,6 +43,9 @@ iframe{position:absolute;left:-9999px;width:1024px;height:768px;border:0}
 //  3. Every /projects/<project>/ summary page: it must exist and link to its #/work/ address.
 //     Each case study (#/work/<project>) must also link back to its summary page.
 //  4. The /photography/ overview page (from Dec 2026): it must exist and link to every series.
+//     The Photography page (#/photography) must link to it.
+//  5. Every /photography/<series>/ summary page: it must exist and link to its #/photography/ address,
+//     and the series page must link back to it.
 //
 // Rule (AGENTS.md): old links must keep working. Add to the KNOWN lists, never remove from them.
 
@@ -52,6 +55,8 @@ const KNOWN_PHOTOGRAPHY = ["home-is", "devir-gabi-monteiro", "transition", "prod
 // /work/<slug>/ preview pages ever published.
 // /projects/<slug>/ summary pages published (from Dec 2026).
 const KNOWN_PROJECT_PAGES = ["tactile-room","pele-bruta","a-hora-do-rush","archive-readiness","tapete-para-misturar-o-mundo-com-brinquedo-emprestado","folhas","maite","physical-logical-interfaces","padronagens","graphic-work"];
+// /photography/<slug>/ series summary pages published (from Dec 2026).
+const KNOWN_PHOTO_SUMMARY_PAGES = ["home-is", "transition", "fire-boat-festival", "southeast-asia", "the-florist"];
 const KNOWN_WORK_PAGES = ["a-hora-do-rush", "archive-readiness", "folhas", "graphic-work", "maite", "padronagens", "pele-bruta", "physical-logical-interfaces", "tactile-room", "tapete-para-misturar-o-mundo-com-brinquedo-emprestado"];
 
 const ROOT = "../../";              // the website's top folder, seen from this file
@@ -172,6 +177,20 @@ async function checkProjectPage(slug, goodHashes) {
   return done(true, "summary page, links to #/work/" + slug);
 }
 
+async function checkPhotoSummaryPage(slug, goodHashes) {
+  const address = "/photography/" + slug + "/";
+  const done = addRow(address, "summary linking to #/photography/" + slug);
+  let res;
+  try { res = await fetch(ROOT + "photography/" + slug + "/index.html", { cache: "no-store" }); }
+  catch (e) { return done(false, "could not be opened"); }
+  if (!res.ok) return done(false, "missing (" + res.status + ")");
+  const html = await res.text();
+  if (html.indexOf("#/photography/" + slug + '"') < 0) return done(false, "no link to #/photography/" + slug);
+  if (/location\.replace\(/.test(html)) return done(false, "redirects (summaries must not)");
+  if (!goodHashes.has("#/photography/" + slug)) return done(false, "links to an address that failed above");
+  return done(true, "summary page, links to #/photography/" + slug);
+}
+
 async function checkPhotographyPage(slugs, goodHashes) {
   const done = addRow("/photography/", "overview linking to all " + slugs.length + " series");
   let res;
@@ -182,6 +201,8 @@ async function checkPhotographyPage(slugs, goodHashes) {
   if (/location\.replace\(/.test(html)) return done(false, "redirects (overviews must not)");
   const missing = slugs.filter((slug) => html.indexOf("#/photography/" + slug + '"') < 0);
   if (missing.length) return done(false, "no link to " + missing.join(", "));
+  const noSummary = KNOWN_PHOTO_SUMMARY_PAGES.filter((slug) => html.indexOf("photography/" + slug + '/"') < 0);
+  if (noSummary.length) return done(false, "no link to the summary of " + noSummary.join(", "));
   const bad = slugs.filter((slug) => !goodHashes.has("#/photography/" + slug));
   if (bad.length) return done(false, "links to addresses that failed above: " + bad.join(", "));
   return done(true, "overview page, links to all " + slugs.length + " series");
@@ -201,8 +222,9 @@ async function run() {
   const good = new Set();
 
   for (const [hash, titles] of FIXED) {
-    const ok = await checkHash(hash, titles, titles[0].replace(" —", "") + " page");
-    results.push(ok); if (ok) good.add(hash);
+    const mustLink = hash === "#/photography" ? "photography/" : null;
+    const ok = await checkHash(hash, titles, titles[0].replace(" —", "") + " page", mustLink, () => good.add(hash));
+    results.push(ok);
   }
   const work = [...new Set([...KNOWN_WORK, ...data.work])];
   for (const slug of work) {
@@ -217,8 +239,9 @@ async function run() {
   for (const slug of photo) {
     const hash = "#/photography/" + slug;
     const titles = data.photoTitles(slug);
-    const ok = await checkHash(hash, titles, titles[0] || "series " + slug);
-    results.push(ok); if (ok) good.add(hash);
+    const mustLink = KNOWN_PHOTO_SUMMARY_PAGES.indexOf(slug) >= 0 ? "photography/" + slug + "/" : null;
+    const ok = await checkHash(hash, titles, titles[0] || "series " + slug, mustLink, () => good.add(hash));
+    results.push(ok);
   }
   for (const slug of [...new Set([...KNOWN_WORK_PAGES, ...data.work])]) {
     // Only projects that ever had a /work/ page are required to have one.
@@ -231,6 +254,9 @@ async function run() {
   }
 
   results.push(await checkPhotographyPage(data.photography, good));
+  for (const slug of KNOWN_PHOTO_SUMMARY_PAGES) {
+    results.push(await checkPhotoSummaryPage(slug, good));
+  }
 
   const failed = results.filter((x) => !x).length;
   summaryEl.className = failed ? "bad" : "ok";
