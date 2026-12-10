@@ -528,6 +528,8 @@
   .pg-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--paper-2); }
   .pg-thumb.is-transparent { background: transparent; }
   .pg-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+  .pg-thumb img.crop-top { object-position: 50% 20%; }
+  .pg-thumb img.crop-bottom { object-position: 50% 100%; }
   .pg-thumb.is-transparent img { object-fit: contain; }
   .pager a:hover .pg-thumb img { transform: scale(1.05); }
   /* gallery / grid switch (Dec 2026) */
@@ -1583,11 +1585,11 @@ const PHOTOGRAPHY = {
   ],
   categories: ["Documentary", "Portrait", "Product", "Fashion", "Travel", "Event"],
   series: [
-    { slug: "home-is", summary: true, title: "Home Is", year: "2020", cats: ["Documentary"], note: { en: "Production photography for the documentary film Home Is.", pt: "Fotografia de produção do documentário Home Is." }, img: "src/work/photography/home-is/poster-WhatsApp-Image-2020-08-13-at-16.47.07.jpg", href: "#/photography/home-is", ext: "https://www.chicomorais.com/home-is-not-just-a-place", desc: ["Production photographer for the documentary film Home Is"] },
+    { slug: "home-is", summary: true, title: "Home Is", year: "2020", cats: ["Documentary"], note: { en: "Production photography for the documentary film Home Is.", pt: "Fotografia de produção do documentário Home Is." }, img: "src/work/photography/home-is/poster-WhatsApp-Image-2020-08-13-at-16.47.07.jpg", thumbPosition: "top", href: "#/photography/home-is", ext: "https://www.chicomorais.com/home-is-not-just-a-place", desc: ["Production photographer for the documentary film Home Is"] },
     { slug: "devir-gabi-monteiro", title: "Devir, Gabi Monteiro", year: "2016", cats: ["Fashion"], note: { en: "Collection photo shoot for the Gabi Monteiro brand, collection Devir.", pt: "Ensaio da coleção Devir para a marca Gabi Monteiro." }, img: "src/work/photography/devir-gabi-monteiro/gabidevir-506-Edit.jpg", href: "#/photography/devir-gabi-monteiro", ext: "https://www.chicomorais.com/colecao-gabi-monteiro-moda", desc: ["Photo shooting para a marca Gabi Monteiro, coleção Devir.","Devir collection photo shooting for Gabi Monteiro brand."] },
     { slug: "transition", summary: true, title: "Transition", year: "2017", cats: ["Portrait"], note: { en: "An ongoing self-portrait project.", pt: "Um projeto de autorretrato em andamento." }, img: "src/work/photography/transition/newzealand-1964.jpg", href: "#/photography/transition", ext: "https://www.chicomorais.com/transition-art-self-portrait", desc: ["Ongoing self portrait project","Projeto contínuo de auto retrato"] },
-    { slug: "product", title: "Product", year: "2018", cats: ["Product"], note: { en: "Product and still-life photography.", pt: "Fotografia de produto e still." }, img: "src/work/photography/product/bonecos-casa-017-Edit.jpg", href: "#/photography/product", ext: "https://www.chicomorais.com/product-foto-produto-still-moda" },
-    { slug: "dao-tea", title: "Dao Tea", year: "2018", cats: ["Product"], note: { en: "Still-product photography for a tea and cosmetics brand.", pt: "Fotografia still de produto para uma marca de chás e cosméticos." }, img: "src/work/photography/dao-tea/dao-190-Edit.jpg", href: "#/photography/dao-tea", ext: "https://www.chicomorais.com/dao-tea", desc: ["Still product photography for cosmetics brand","Fotografia de produto/ still para marca de cosméticos"] },
+    { slug: "product", title: "Product", year: "2018", cats: ["Product"], note: { en: "Product and still-life photography.", pt: "Fotografia de produto e still." }, img: "src/work/photography/product/bonecos-casa-017-Edit.jpg", thumbPosition: "bottom", href: "#/photography/product", ext: "https://www.chicomorais.com/product-foto-produto-still-moda" },
+    { slug: "dao-tea", title: "Dao Tea", year: "2018", cats: ["Product"], note: { en: "Still-product photography for a tea and cosmetics brand.", pt: "Fotografia still de produto para uma marca de chás e cosméticos." }, img: "src/work/photography/dao-tea/dao-190-Edit.jpg", thumbPosition: "bottom", href: "#/photography/dao-tea", ext: "https://www.chicomorais.com/dao-tea", desc: ["Still product photography for cosmetics brand","Fotografia de produto/ still para marca de cosméticos"] },
     { slug: "fire-boat-festival", summary: true, title: "The Fire Boat Festival", year: "2017", cats: ["Documentary"], note: { en: "Documentary project on the Fire Boat Festival in Laos.", pt: "Projeto documental sobre o Fire Boat Festival, no Laos." }, img: "src/work/photography/fire-boat-festival/LAO_5655-Edit.jpg", href: "#/photography/fire-boat-festival", ext: "https://www.chicomorais.com/fire-boat-festival-foto-jornalismo-documentario", desc: ["Documentary photographic project about the Fire Boat Festival in Laos.","Projeto de fotografia documental sobre o Festival do Barco de Fogo no Laos."] },
     { slug: "emotional-nakedness", title: "Emotional Nakedness", year: "2017", cats: ["Portrait"], note: { en: "Portrait project focused on the male nude.", pt: "Projeto de retrato centrado no nu masculino." }, img: "src/work/photography/emotional-nakedness/totone.jpg", href: "#/photography/emotional-nakedness", ext: "https://www.chicomorais.com/emotional-nakedness-foto-retrato-nu-artistico-masculino", desc: ["Portrait photography project with focus on the male nude","Projeto de fotografia de retrato com foco no nu masculino"] },
     { slug: "puro-tato", title: "Puro Tato", year: "2017", cats: ["Documentary", "Product"], note: { en: "Natural cosmetics made by hand for the Puro Tato programme, with Carol Romeiro.", pt: "Cosméticos naturais feitos à mão para o programa Puro Tato, com Carol Romeiro." }, img: "src/work/photography/puro-tato/DSC_2273.jpg", href: "#/photography/puro-tato", ext: "https://www.chicomorais.com/fotografia-documental-retrato-produto", desc: ["Natural cosmetics being handmade for the shooting for the presentation of the Puro Tato program, with Carol Romeiro.","Cosméticos naturais sendo feitos à mão para o shooting para a apresentação do programa Puro Tato, com Carol Romeiro."] },
@@ -2459,11 +2461,12 @@ function deckSection(p, s, si, nSections) {
 const OLD_SLUGS = { "the-florist": "#/photography/the-florist", "coursework": "#/work/physical-logical-interfaces", "a-hora-do-rush": "#/work", "maos-e-patas": "#/work", "mora-a-dor-es": "#/work", "padronagens": "#/work/padronagens", "maite": "#/work/maite", "tapete": "#/work/tapete-para-misturar-o-mundo-com-brinquedo-emprestado", "folhas": "#/work/folhas" };
 
 // Previous/next shortcut with a cover thumbnail (added Dec 2026).
-function pagerLink(href, label, title, img, isNext) {
+function pagerLink(href, label, title, img, isNext, thumbPosition) {
   const transparentThumb = /\.(?:png|svg)(?:[?#].*)?$/i.test(img || "");
+  const positionClass = thumbPosition === "top" ? " crop-top" : thumbPosition === "bottom" ? " crop-bottom" : "";
   return '<a' + (isNext ? ' class="next"' : "") + ' href="' + esc(href) + '">' +
     '<span class="pl">' + esc(label) + "</span>" +
-    (img ? '<span class="pg-thumb' + (transparentThumb ? " is-transparent" : "") + '"><img src="' + esc(img) + '" alt="" loading="lazy" decoding="async"></span>' : "") +
+    (img ? '<span class="pg-thumb' + (transparentThumb ? " is-transparent" : "") + '"><img' + (positionClass ? ' class="' + positionClass.trim() + '"' : "") + ' src="' + esc(img) + '" alt="" loading="lazy" decoding="async"></span>' : "") +
     '<span class="pt">' + esc(title) + "</span></a>";
 }
 function projectCoverUrl(p) {
@@ -2477,8 +2480,8 @@ function seriesPager(s) {
   const list = PHOTOGRAPHY.series, idx = list.indexOf(s);
   const prev = list[(idx - 1 + list.length) % list.length], next = list[(idx + 1) % list.length];
   return '<div class="container band"><div class="pager">' +
-    pagerLink(prev.href, L("← Previous series", "← Série anterior"), prev.title, prev.img, false) +
-    pagerLink(next.href, L("Next series →", "Próxima série →"), next.title, next.img, true) +
+    pagerLink(prev.href, L("← Previous series", "← Série anterior"), prev.title, prev.img, false, prev.thumbPosition) +
+    pagerLink(next.href, L("Next series →", "Próxima série →"), next.title, next.img, true, next.thumbPosition) +
     "</div></div>";
 }
 // Back to top (added Dec 2026): a button above the footer on long pages, and a small floating one after scrolling.
