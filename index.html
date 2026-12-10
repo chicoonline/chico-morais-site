@@ -2668,10 +2668,11 @@ function viewPhotoSeries(slug) {
   const next = PHOTOGRAPHY.series[(idx + 1) % PHOTOGRAPHY.series.length];
   const prev = PHOTOGRAPHY.series[(idx - 1 + PHOTOGRAPHY.series.length) % PHOTOGRAPHY.series.length];
 
+  const noHero = new Set(["home-is", "devir-gabi-monteiro", "transition", "product", "dao-tea", "fire-boat-festival", "emotional-nakedness", "puro-tato", "southeast-asia", "spring-in-japan", "antonia-15"]);
   const cropHero = s.slug === "shibari-night" ? {u: s.img, r: 1.3629, alt: "Hands detail"} : null;
   const heroSrc = cropHero || g.images[0];
   const r0 = round(heroSrc.r || 1.5);
-  const hero = '<div class="detail-cover">' +
+  const hero = noHero.has(s.slug) ? "" : '<div class="detail-cover">' +
     '<div class="cover" style="aspect-ratio:' + r0 + ";max-width:" + (r0 < 1 ? "min(620px, 100%)" : "100%") + ';margin-inline:auto">' +
     '<img src="' + esc(heroSrc.u) + '" alt="' + esc(s.title + " — " + (heroSrc.alt || LL(s.note) || "")) + '" decoding="async"></div>' +
     "</div>";
