@@ -194,7 +194,6 @@ const CAT_PT = evalData(sliceLiteral("const CAT_PT =", "{", "}"), "CAT_PT");
     for (const k of GALLERIES[s.slug].links || []) need(k && k.en && k.pt && /^https?:\/\//.test(k.url), "series '" + s.slug + "' has a link without en, pt or url");
   }
 }
-const photoCount = (s) => GALLERIES[s.slug].images.length;
 // Written text of a series: its story (The Florist) and its gallery texts. A text is either a
 // plain string (one language only: shown in English) or {en, pt}.
 function seriesTexts(s, lang) {
@@ -202,7 +201,6 @@ function seriesTexts(s, lang) {
   if (lang === "pt") return items.filter((t) => t && typeof t === "object" && t.pt).map((t) => t.pt);
   return items.map((t) => (typeof t === "string" ? t : t && t.en)).filter(Boolean);
 }
-const photoTotal = PHOTOGRAPHY.series.reduce((n, s) => n + photoCount(s), 0);
 
 function mirror(r) {
   const url = BASE + "work/" + r.slug + "/";
@@ -517,10 +515,10 @@ function photographyPage() {
   const seriesUrl = (s) => BASE + "#/photography/" + s.slug;
   const cats = (s, lang) => (s.cats || []).map((c) => (lang === "pt" ? CAT_PT[c] || c : c)).join(", ");
   const metaLine = (s, lang) =>
-    [s.year, cats(s, lang), fmt(photoCount(s), lang) + (lang === "pt" ? " fotografias" : " photographs")].filter(Boolean).join(" · ");
+    [s.year, cats(s, lang)].filter(Boolean).join(" · ");
   const more = {
-    en: "This is a summary. The photography section on this site has " + n + " series with " + fmt(photoTotal, "en") + " photographs, in English and Portuguese.",
-    pt: "Este é um resumo. A seção de fotografia deste site tem " + n + " séries com " + fmt(photoTotal, "pt") + " fotografias, em português e inglês."
+    en: "This is a summary. The photography section on this site has " + n + " series, in English and Portuguese.",
+    pt: "Este é um resumo. A seção de fotografia deste site tem " + n + " séries, em português e inglês."
   };
   const itemEn = (s) =>
     '<section class="series">\n' +
@@ -613,16 +611,15 @@ function seriesPage(s) {
   const g = GALLERIES[s.slug];
   const url = BASE + "photography/" + s.slug + "/";
   const app = BASE + "#/photography/" + s.slug;
-  const n = photoCount(s);
   const headTitle = s.title + " — Photography — Chico Morais";
   const desc = s.note.en;
   const person = { "@type": "Person", name: "Chico Morais", alternateName: "Francisco Morais Tavares", url: BASE };
   const cats = (lang) => (s.cats || []).map((c) => (lang === "pt" ? CAT_PT[c] || c : c)).join(", ");
-  const meta = (lang) => [s.year, cats(lang), fmt(n, lang) + (lang === "pt" ? " fotografias" : " photographs")].filter(Boolean).join(" · ");
+  const meta = (lang) => [s.year, cats(lang)].filter(Boolean).join(" · ");
   const video = (g.embeds || []).length > 0;
   const more = {
-    en: "This is a summary. The full series on this site has " + fmt(n, "en") + " photographs" + (video ? " and a video" : "") + ".",
-    pt: "Este é um resumo. A série completa neste site tem " + fmt(n, "pt") + " fotografias" + (video ? " e um vídeo" : "") + "."
+    en: "This is a summary. The full series" + (video ? ", with a video," : "") + " is on this site.",
+    pt: "Este é um resumo. A série completa" + (video ? ", com um vídeo," : "") + " está neste site."
   };
   const paras = (lang) => seriesTexts(s, lang).map((t) => "<p>" + esc(t).replace(/\n/g, "<br>\n") + "</p>").join("\n");
   const links = (lang) => (g.links || []).length
@@ -723,12 +720,12 @@ function homeBlock() {
     "<p>" + esc(T(SITE.heroLine, "en")) + "</p>\n<p>" + esc(T(SITE.intro, "en")) + "</p>\n" +
     "<h2>Selected work</h2>\n<ul>\n" + items("en") + "\n</ul>\n" +
     "<p>Each project has a full case study on this site, in English and Portuguese.</p>\n" +
-    '<h2>Photography</h2>\n<p><a href="photography/">' + PHOTOGRAPHY.series.length + " series, " + fmt(photoTotal, "en") + " photographs →</a></p>\n" +
+    '<h2>Photography</h2>\n<p><a href="photography/">' + PHOTOGRAPHY.series.length + " series →</a></p>\n" +
     '<div lang="pt-BR">\n<h2>Em português</h2>\n' +
     "<p>" + esc(T(SITE.heroLine, "pt")) + "</p>\n<p>" + esc(T(SITE.intro, "pt")) + "</p>\n" +
     "<ul>\n" + items("pt") + "\n</ul>\n" +
     "<p>Cada projeto tem um estudo de caso completo neste site, em português e inglês.</p>\n" +
-    '<h2>Fotografia</h2>\n<p><a href="photography/">' + PHOTOGRAPHY.series.length + " séries, " + fmt(photoTotal, "pt") + " fotografias →</a></p>\n</div>\n" +
+    '<h2>Fotografia</h2>\n<p><a href="photography/">' + PHOTOGRAPHY.series.length + " séries →</a></p>\n</div>\n" +
     '<p><a href="#/contact">Contact · Contato</a></p>\n' +
     "</div>\n" +
     '<script>document.getElementById("staticSummary").hidden = true;</script>\n' +
