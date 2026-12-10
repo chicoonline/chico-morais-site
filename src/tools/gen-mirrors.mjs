@@ -14,6 +14,8 @@
 //                                 redirect to the app. KEEP THEM: links to these were sent out.
 //   projects/<slug>/index.html  — readable summaries for search engines and AI search,
 //                                 English and Portuguese, no redirect (added Dec 2026).
+//   photography/index.html      — readable overview of the photo series, English and
+//                                 Portuguese, no redirect (added Dec 2026).
 //   index.html                  — refreshes only the block between the static-summary
 //                                 markers, which visitors never see (JavaScript replaces it).
 //   sitemap.xml, robots.txt, CNAME (custom-domain hosts only; never changed by accident)
@@ -161,6 +163,32 @@ const routes = PROJECTS.map((p) => {
   }
   return { slug, title, desc, year: p.year, cover };
 });
+
+// Photography overview (added Dec 2026): data read and checked here, before anything is written.
+// Text comes from index.html: PHOTOGRAPHY (lead line, series notes), GALLERIES (photo counts),
+// RECOGNITION and CAT_PT (category names in Portuguese).
+const PHOTOGRAPHY = evalData(sliceLiteral("const PHOTOGRAPHY =", "{", "}"), "PHOTOGRAPHY");
+const GALLERIES = evalData(sliceLiteral("const GALLERIES =", "{", "}"), "GALLERIES");
+const RECOGNITION = evalData(sliceLiteral("const RECOGNITION =", "[", "]"), "RECOGNITION");
+const CAT_PT = evalData(sliceLiteral("const CAT_PT =", "{", "}"), "CAT_PT");
+{
+  const need = (ok, what) => {
+    if (!ok) fail("photography-data: " + what + ". Nothing written.");
+  };
+  need(PHOTOGRAPHY && PHOTOGRAPHY.lead && PHOTOGRAPHY.lead.en && PHOTOGRAPHY.lead.pt, "PHOTOGRAPHY.lead needs en and pt");
+  need(Array.isArray(PHOTOGRAPHY.series) && PHOTOGRAPHY.series.length > 0, "PHOTOGRAPHY.series is empty");
+  for (const s of PHOTOGRAPHY.series) {
+    const id = "series '" + (s && s.slug) + "'";
+    need(s && typeof s.slug === "string" && s.slug.length > 0, "a series has no slug");
+    need(typeof s.title === "string" && s.title.length > 0, id + " has no title");
+    need(s.note && s.note.en && s.note.pt, id + " needs note.en and note.pt");
+    need(typeof s.img === "string" && s.img.indexOf("src/") === 0 && fs.existsSync(ROOT + "/" + s.img), id + " cover image not found: " + s.img);
+    need(GALLERIES[s.slug] && Array.isArray(GALLERIES[s.slug].images), id + " has no gallery in GALLERIES");
+  }
+  need(Array.isArray(RECOGNITION) && RECOGNITION.every((r) => r && r.en && r.pt), "RECOGNITION entries need en and pt");
+}
+const photoCount = (s) => GALLERIES[s.slug].images.length;
+const photoTotal = PHOTOGRAPHY.series.reduce((n, s) => n + photoCount(s), 0);
 
 function mirror(r) {
   const url = BASE + "work/" + r.slug + "/";
@@ -459,6 +487,106 @@ for (const r of routes) {
   write("projects/" + r.slug + "/index.html", summaryPage(r));
 }
 
+// ---------------------------------------------------------------------------
+// Photography overview: photography/index.html (added Dec 2026)
+// One readable page for all the photo series, English and Portuguese, no redirect.
+// Links go to the series on this site only (not to the older Adobe Portfolio site).
+// ---------------------------------------------------------------------------
+function photographyPage() {
+  const url = BASE + "photography/";
+  const app = BASE + "#/photography";
+  const series = PHOTOGRAPHY.series;
+  const n = series.length;
+  const headTitle = "Photography — Chico Morais";
+  const desc = PHOTOGRAPHY.lead.en;
+  const person = { "@type": "Person", name: "Chico Morais", alternateName: "Francisco Morais Tavares", url: BASE };
+  const seriesUrl = (s) => BASE + "#/photography/" + s.slug;
+  const cats = (s, lang) => (s.cats || []).map((c) => (lang === "pt" ? CAT_PT[c] || c : c)).join(", ");
+  const metaLine = (s, lang) =>
+    [s.year, cats(s, lang), fmt(photoCount(s), lang) + (lang === "pt" ? " fotografias" : " photographs")].filter(Boolean).join(" · ");
+  const more = {
+    en: "This is a summary. The photography section on this site has " + n + " series with " + fmt(photoTotal, "en") + " photographs, in English and Portuguese.",
+    pt: "Este é um resumo. A seção de fotografia deste site tem " + n + " séries com " + fmt(photoTotal, "pt") + " fotografias, em português e inglês."
+  };
+  const itemEn = (s) =>
+    '<section class="series">\n' +
+    '<a href="' + esc(seriesUrl(s)) + '"><img src="../' + esc(s.img) + '" alt="' + esc(s.title + " — cover photograph") + '" loading="lazy"></a>\n' +
+    '<h3><a href="' + esc(seriesUrl(s)) + '">' + esc(s.title) + "</a></h3>\n" +
+    '<p class="meta">' + esc(metaLine(s, "en")) + "</p>\n" +
+    "<p>" + esc(s.note.en) + "</p>\n</section>\n";
+  const itemPt = (s) =>
+    "<li><a href=\"" + esc(seriesUrl(s)) + "\">" + esc(s.title) + "</a> <span class=\"meta\">" + esc(metaLine(s, "pt")) + "</span><br>" + esc(s.note.pt) + "</li>";
+  const recog = (lang) => "<ul>\n" + RECOGNITION.map((r) => "<li>" + esc(r.y) + " — " + esc(r[lang]) + "</li>").join("\n") + "\n</ul>\n";
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": url,
+    url,
+    name: headTitle,
+    description: desc,
+    inLanguage: ["en", "pt-BR"],
+    isPartOf: { "@type": "WebSite", name: "Chico Morais", url: BASE },
+    significantLink: app,
+    author: person,
+    hasPart: series.map((s) => ({
+      "@type": "ImageGallery",
+      name: s.title,
+      url: seriesUrl(s),
+      image: BASE + s.img,
+      ...(s.year ? { dateCreated: s.year } : {}),
+      description: s.note.en,
+      creator: person
+    }))
+  };
+  return (
+    "<!DOCTYPE html>\n" +
+    '<html lang="en">\n<head>\n<meta charset="utf-8">\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    "<title>" + esc(headTitle) + "</title>\n" +
+    '<meta name="description" content="' + esc(desc) + '">\n' +
+    '<link rel="canonical" href="' + esc(url) + '">\n' +
+    '<link rel="icon" href="/favicon.ico" sizes="any">\n' +
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n' +
+    '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n' +
+    '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n' +
+    '<meta property="og:type" content="website">\n' +
+    '<meta property="og:title" content="' + esc(headTitle) + '">\n' +
+    '<meta property="og:description" content="' + esc(desc) + '">\n' +
+    '<meta property="og:url" content="' + esc(url) + '">\n' +
+    '<meta property="og:image" content="' + esc(BASE + series[0].img) + '">\n' +
+    '<meta name="twitter:card" content="summary_large_image">\n' +
+    "<style>body{font-family:Georgia,serif;max-width:44rem;margin:3rem auto;padding:0 1.25rem;line-height:1.6;color:#1d1a16;background:#faf8f3}" +
+    "a{color:#9c3d1e}img{max-width:100%;height:auto}" +
+    ".eyebrow{font:12px monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7}" +
+    ".more{margin:1.5rem 0;padding:.9rem 1.1rem;border-left:4px solid #9c3d1e;background:#f1ece2}.more p{margin:0 0 .5rem}.open{font-weight:bold}" +
+    ".series{margin:2.5rem 0}.series img{display:block;max-height:26rem;width:auto;margin:0 0 .75rem}.series h3{margin:.25rem 0}" +
+    ".meta{font:12px monospace;letter-spacing:.04em;opacity:.75}.series .meta{margin:0 0 .4rem}li{margin:.4rem 0}" +
+    "hr{border:0;border-top:1px solid #e4ddd0;margin:3rem 0}footer{margin:3rem 0 2rem;font-size:.9rem;opacity:.8}</style>\n" +
+    '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n" +
+    "</head>\n<body>\n<main>\n" +
+    '<article lang="en">\n' +
+    '<p class="eyebrow"><a href="' + esc(BASE) + '">Chico Morais</a> — Photography · Summary</p>\n' +
+    "<h1>Photography</h1>\n" +
+    "<p>" + esc(PHOTOGRAPHY.lead.en) + "</p>\n" +
+    '<div class="more"><p>' + esc(more.en) + '</p><p><a class="open" href="' + esc(app) + '">Open the photography section →</a></p></div>\n' +
+    "<h2>Series</h2>\n" + series.map(itemEn).join("") +
+    "<h2>Recognition</h2>\n" + recog("en") +
+    "</article>\n<hr>\n" +
+    '<article lang="pt-BR">\n' +
+    '<p class="eyebrow">Em português</p>\n' +
+    "<h2>Fotografia</h2>\n" +
+    "<p>" + esc(PHOTOGRAPHY.lead.pt) + "</p>\n" +
+    '<div class="more"><p>' + esc(more.pt) + '</p><p><a class="open" href="' + esc(app) + '">Abrir a seção de fotografia →</a></p></div>\n' +
+    "<h3>Séries</h3>\n<ul>\n" + series.map(itemPt).join("\n") + "\n</ul>\n" +
+    "<h3>Reconhecimento</h3>\n" + recog("pt") +
+    "</article>\n</main>\n" +
+    '<footer><p><a href="' + esc(app) + '">Photography · Fotografia</a> · <a href="' + esc(BASE + "#/work") + '">All work · Todos os trabalhos</a></p>' +
+    "<p>© 2026 Francisco Morais Tavares (Chico Morais). All rights reserved.</p></footer>\n" +
+    "</body>\n</html>\n"
+  );
+}
+write("photography/index.html", photographyPage());
+
 // Homepage block for readers without JavaScript (most AI fetchers). Visitors never
 // see it: the inline script hides it at once and the app then replaces it.
 const HOME_START = "<!-- static-summary:start";
@@ -478,10 +606,12 @@ function homeBlock() {
     "<p>" + esc(T(SITE.heroLine, "en")) + "</p>\n<p>" + esc(T(SITE.intro, "en")) + "</p>\n" +
     "<h2>Selected work</h2>\n<ul>\n" + items("en") + "\n</ul>\n" +
     "<p>Each project has a full case study on this site, in English and Portuguese.</p>\n" +
+    '<h2>Photography</h2>\n<p><a href="photography/">' + PHOTOGRAPHY.series.length + " series, " + fmt(photoTotal, "en") + " photographs →</a></p>\n" +
     '<div lang="pt-BR">\n<h2>Em português</h2>\n' +
     "<p>" + esc(T(SITE.heroLine, "pt")) + "</p>\n<p>" + esc(T(SITE.intro, "pt")) + "</p>\n" +
     "<ul>\n" + items("pt") + "\n</ul>\n" +
-    "<p>Cada projeto tem um estudo de caso completo neste site, em português e inglês.</p>\n</div>\n" +
+    "<p>Cada projeto tem um estudo de caso completo neste site, em português e inglês.</p>\n" +
+    '<h2>Fotografia</h2>\n<p><a href="photography/">' + PHOTOGRAPHY.series.length + " séries, " + fmt(photoTotal, "pt") + " fotografias →</a></p>\n</div>\n" +
     '<p><a href="#/contact">Contact · Contato</a></p>\n' +
     "</div>\n" +
     '<script>document.getElementById("staticSummary").hidden = true;</script>\n' +
@@ -503,7 +633,7 @@ function homeBlock() {
   write("index.html", home);
 }
 
-// Sitemap: the homepage and the readable summary pages. The /work/ pages are
+// Sitemap: the homepage, the readable summary pages and the photography overview. The /work/ pages are
 // left out because they forward straight to the app; they still work as links.
 const today = new Date().toISOString().slice(0, 10);
 let sitemap =
@@ -512,6 +642,7 @@ sitemap += "  <url><loc>" + esc(BASE) + "</loc><lastmod>" + today + "</lastmod><
 for (const r of routes) {
   sitemap += "  <url><loc>" + esc(BASE + "projects/" + r.slug + "/") + "</loc><lastmod>" + today + "</lastmod></url>\n";
 }
+sitemap += "  <url><loc>" + esc(BASE + "photography/") + "</loc><lastmod>" + today + "</lastmod></url>\n";
 sitemap += "</urlset>\n";
 write("sitemap.xml", sitemap);
 // AI training opt-out (Chico, Dec 2026). Search engines and AI search tools stay allowed.

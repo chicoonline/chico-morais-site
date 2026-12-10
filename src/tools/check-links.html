@@ -41,6 +41,8 @@ iframe{position:absolute;left:-9999px;width:1024px;height:768px;border:0}
 //     that exists now AND every one that has ever been published (lists below).
 //  2. Every /work/<project>/ preview page: it must exist and forward to its #/work/ address.
 //  3. Every /projects/<project>/ summary page: it must exist and link to its #/work/ address.
+//     Each case study (#/work/<project>) must also link back to its summary page.
+//  4. The /photography/ overview page (from Dec 2026): it must exist and link to every series.
 //
 // Rule (AGENTS.md): old links must keep working. Add to the KNOWN lists, never remove from them.
 
@@ -118,7 +120,8 @@ function open(hash) {
         const view = doc && doc.getElementById("view");
         const text = view ? view.innerText.trim() : "";
         if ((view && view.children.length && text.length > 30) || waited > 8000) {
-          resolve({ title: doc ? doc.title : "", text });
+          const links = view ? [...view.querySelectorAll("a")].map((a) => a.getAttribute("href")) : [];
+          resolve({ title: doc ? doc.title : "", text, links });
         } else { waited += 150; setTimeout(poll, 150); }
       };
       poll();
@@ -127,7 +130,7 @@ function open(hash) {
   });
 }
 
-async function checkHash(hash, expectTitles, label) {
+async function checkHash(hash, expectTitles, label, mustLink, onLoaded) {
   const done = addRow(hash, label);
   const r = await open(hash);
   if (!r.title) return done(false, "the page did not load");
@@ -135,6 +138,8 @@ async function checkHash(hash, expectTitles, label) {
   if (r.text.length <= 30) return done(false, "the page is empty");
   if (expectTitles.length && !expectTitles.some((t) => r.title.indexOf(t) >= 0))
     return done(false, "shows a different page: " + r.title);
+  if (onLoaded) onLoaded(); // the address itself works, so pages that point to it can pass
+  if (mustLink && r.links.indexOf(mustLink) < 0) return done(false, "page works, but has no link to " + mustLink);
   return done(true, r.title);
 }
 
@@ -167,6 +172,21 @@ async function checkProjectPage(slug, goodHashes) {
   return done(true, "summary page, links to #/work/" + slug);
 }
 
+async function checkPhotographyPage(slugs, goodHashes) {
+  const done = addRow("/photography/", "overview linking to all " + slugs.length + " series");
+  let res;
+  try { res = await fetch(ROOT + "photography/index.html", { cache: "no-store" }); }
+  catch (e) { return done(false, "could not be opened"); }
+  if (!res.ok) return done(false, "missing (" + res.status + ")");
+  const html = await res.text();
+  if (/location\.replace\(/.test(html)) return done(false, "redirects (overviews must not)");
+  const missing = slugs.filter((slug) => html.indexOf("#/photography/" + slug + '"') < 0);
+  if (missing.length) return done(false, "no link to " + missing.join(", "));
+  const bad = slugs.filter((slug) => !goodHashes.has("#/photography/" + slug));
+  if (bad.length) return done(false, "links to addresses that failed above: " + bad.join(", "));
+  return done(true, "overview page, links to all " + slugs.length + " series");
+}
+
 async function run() {
   const button = document.getElementById("run");
   button.disabled = true;
@@ -188,8 +208,10 @@ async function run() {
   for (const slug of work) {
     const hash = "#/work/" + slug;
     const titles = data.workTitles(slug);
-    const ok = await checkHash(hash, titles, titles[0] || "project " + slug);
-    results.push(ok); if (ok) good.add(hash);
+    // Current projects must link to their one-page summary (projects/<slug>/).
+    const mustLink = data.work.indexOf(slug) >= 0 ? "projects/" + slug + "/" : null;
+    const ok = await checkHash(hash, titles, titles[0] || "project " + slug, mustLink, () => good.add(hash));
+    results.push(ok);
   }
   const photo = [...new Set([...KNOWN_PHOTOGRAPHY, ...data.photography])];
   for (const slug of photo) {
@@ -207,6 +229,8 @@ async function run() {
   for (const slug of [...new Set([...KNOWN_PROJECT_PAGES, ...data.work])]) {
     results.push(await checkProjectPage(slug, good));
   }
+
+  results.push(await checkPhotographyPage(data.photography, good));
 
   const failed = results.filter((x) => !x).length;
   summaryEl.className = failed ? "bad" : "ok";

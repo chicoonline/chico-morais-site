@@ -75,6 +75,8 @@
 <li><a href="projects/graphic-work/">Graphic Work</a>: One character reduced from drawing to pictogram, road sign and pattern, then carried into letters, folk sayings and hand printing.</li>
 </ul>
 <p>Each project has a full case study on this site, in English and Portuguese.</p>
+<h2>Photography</h2>
+<p><a href="photography/">13 series, 206 photographs →</a></p>
 <div lang="pt-BR">
 <h2>Em português</h2>
 <p>Designer, fotógrafo e tecnólogo criativo.</p>
@@ -92,6 +94,8 @@
 <li><a href="projects/graphic-work/">Gráfica</a>: Um personagem reduzido do desenho ao pictograma, à placa e à estampa, e levado depois às letras, aos ditados populares e à impressão manual.</li>
 </ul>
 <p>Cada projeto tem um estudo de caso completo neste site, em português e inglês.</p>
+<h2>Fotografia</h2>
+<p><a href="photography/">13 séries, 206 fotografias →</a></p>
 </div>
 <p><a href="#/contact">Contact · Contato</a></p>
 </div>
@@ -1541,6 +1545,8 @@ const PROJECTS = [
 ];
 
 const PHOTOGRAPHY = {
+  // Lead line of the Photography page. Also used by src/tools/gen-mirrors.mjs for photography/index.html.
+  lead: { en: "More than ten years of photography across five continents. Portrait, nude, documentary and travel are at the heart of my practice, alongside commissioned work in fashion, events, products and production stills.", pt: "Mais de dez anos de fotografia em cinco continentes. Retrato, nu, documental e viagem estão no centro do meu trabalho, ao lado de trabalhos comissionados de moda, eventos, produtos e fotografia de produção." },
   intro: [
     "Photography is a large part of who I am, and it runs alongside everything else rather than behind it.",
     "I work mostly in portrait, fashion, nude, documentary, travel and artistic photography, and commercially in product, events, fashion and production work. I have photographed across five continents, and the work has been exhibited, published, awarded, competitively recognised and commercially licensed.",
@@ -2466,6 +2472,7 @@ function viewProject(slug) {
     '<div class="detail-tags">' + projRoles(p).map((d) => '<span class="tag">' + esc(d) + "</span>").join("") + (p.year ? '<span class="tag">' + esc(p.year) + "</span>" : "") + "</div>" +
     '<p class="lede" style="margin-top:30px;max-width:58ch">' + esc(LL(p.oneliner)) + "</p>" +
     meta +
+    '<p class="muted mono" style="font-size:12px;margin-top:22px;letter-spacing:.04em"><a href="projects/' + esc(slug) + '/">' + esc(L("One-page summary →", "Resumo em uma página →")) + "</a></p>" +
     "</div></div>" +
     cover +
     '<div class="deck-body band proj-' + slug + '">' + body + notes + videos + "</div>" +
@@ -2503,7 +2510,7 @@ function viewPhotography() {
     .concat(PHOTOGRAPHY.categories.map((c) => '<button class="chip" data-filter="' + esc(c) + '" data-match="' + esc(c) + '" type="button">' + esc(L(c, CAT_PT[c] || c)) + "</button>")).join("");
 
   const n = PHOTOGRAPHY.series.length;
-  return pageHead(n + L(" series", " séries"), L("Photo<em>graphy</em>", "Foto<em>grafia</em>"), esc(L("More than ten years of photography across five continents. Portrait, nude, documentary and travel are at the heart of my practice, alongside commissioned work in fashion, events, products and production stills.", "Mais de dez anos de fotografia em cinco continentes. Retrato, nu, documental e viagem estão no centro do meu trabalho, ao lado de trabalhos comissionados de moda, eventos, produtos e fotografia de produção."))) +
+  return pageHead(n + L(" series", " séries"), L("Photo<em>graphy</em>", "Foto<em>grafia</em>"), esc(L(PHOTOGRAPHY.lead.en, PHOTOGRAPHY.lead.pt))) +
     '<section class="section" style="padding-top:30px"><div class="container">' +
     '<div class="sec-head"><div><p class="eyebrow">' + esc(L("Recognition", "Reconhecimento")) + '</p><h2 class="sec-title" style="font-size:clamp(24px,3vw,34px)">' + esc(L("Recognition", "Reconhecimento")) + '</h2></div><a class="btn ghost" href="https://buttmagazine.com/pictures/chico/" target="_blank" rel="noopener">Butt ↗</a></div>' +
     '<div class="awards">' + RECOGNITION.map((r) => '<div class="award reveal"><span class="aw-year">' + esc(r.y) + '</span><span class="aw-text">' + esc(LL(r)) + "</span></div>").join("") + "</div>" +
