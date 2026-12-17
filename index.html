@@ -1888,7 +1888,7 @@ const SHOTS = {
     ]
   },
   "who-measured-this-air": {
-    cover: { u: "src/work/who-measured-this-air/wm-01-streams-full-view.jpg", ar: "2000/1250", c: { en: "Five sources for the same hour: one citizen sensor pours, the official station barely drips.", pt: "Cinco fontes para a mesma hora: um sensor de cidadão despeja, a estação oficial mal goteja." }, k: "screen" },
+    cover: { u: "src/work/who-measured-this-air/wm-01-streams-full-view.jpg", dark: "src/work/who-measured-this-air/wm-loop-waterfall-dark-poster.jpg", ar: "2000/1250", c: { en: "Five sources for the same hour: one citizen sensor pours, the official station barely drips.", pt: "Cinco fontes para a mesma hora: um sensor de cidadão despeja, a estação oficial mal goteja." }, k: "screen" },
     items: [
       { s: 4, u: "src/work/who-measured-this-air/wm-02-spree-2026-09.jpg", ar: "4/3", c: { en: "The Spree near the official station, September 2026, two months before the study.", pt: "O Spree perto da estação oficial, setembro de 2026, dois meses antes do estudo." }, k: "photo", w: "wide" },
       { s: 5, u: "src/work/who-measured-this-air/wm-05-findings.jpg", ar: "2000/1326", c: { en: "What this one week showed: six numbers from the data files.", pt: "O que esta semana mostrou: seis números dos arquivos de dados." }, k: "screen", w: "wide" },
@@ -2187,7 +2187,8 @@ function coverEl(seed, palette, motif, label, year) {
   const sh = set && set.cover;
   const t = (sh && sh.thumb) || sh;
   const u = t && t.u;
-  const media = (sh && sh.frames) ? shotMediaHTML(seed, palette, sh, "cover", false) : (u ? '<img data-src="' + esc(u) + '" alt="' + esc(label) + '" decoding="async">' : coverSVG(seed, palette, motif, label));
+  const dark = t && t.dark || sh && sh.dark;
+  const media = (sh && sh.frames) ? shotMediaHTML(seed, palette, sh, "cover", false) : (u ? '<img' + themedImageAttrs(u, dark) + ' alt="' + esc(label) + '" decoding="async">' : coverSVG(seed, palette, motif, label));
   return '<div class="cover' + (sh && sh.bare ? ' bare' : '') + '">' + media + (year ? '<span class="cover-year">' + esc(year) + '</span>' : "") + "</div>";
 }
 
@@ -2231,7 +2232,7 @@ function pageHead(eyebrow, titleHtml, lede) {
 function featEl(p, i, total) {
   const set = SHOTS[p.slug];
   const cov = set && set.cover;
-  const shot = cov ? ((cov.thumb && cov.thumb.u) ? { u: cov.thumb.u, c: cov.c, bare: cov.bare, full: cov.full } : cov) : cov;
+  const shot = cov ? ((cov.thumb && cov.thumb.u) ? { u: cov.thumb.u, dark: cov.thumb.dark || cov.dark, c: cov.c, bare: cov.bare, full: cov.full } : cov) : cov;
   const media = shot
     ? '<div class="cover' + (shot.bare ? ' bare' : '') + '">' + shotMediaHTML(p.slug, p.palette, shot, "home", false) + '<span class="cover-year">' + esc(p.year) + "</span></div>"
     : coverEl(p.slug, p.palette, p.motif, projTitle(p), p.year);
@@ -2339,11 +2340,30 @@ function knobSVG() {
 }
 function shotMediaHTML(slug, palette, shot, key, plain) {
   const u = (shot.u && typeof shot.u === "object") ? (LANG === "pt" ? shot.u.pt : shot.u.en) : shot.u;
-  if (u && shot.frames) return '<span class="sprite-anim frames-' + shot.frames + '"><img data-src="' + esc(u) + '" alt="' + esc(LL(shot.c)) + '" decoding="async"></span>';
-  if (u) return '<img data-src="' + esc(u) + '"' + (shot.full ? ' data-full="' + esc(typeof shot.full === "object" ? (LANG === "pt" ? shot.full.pt : shot.full.en) : shot.full) + '"' : '') + ' alt="' + esc(LL(shot.c)) + '" decoding="async">';
+  const dark = shot.dark;
+  const attrs = themedImageAttrs(u, dark);
+  if (u && shot.frames) return '<span class="sprite-anim frames-' + shot.frames + '"><img' + themedImageAttrs(u, dark) + ' alt="' + esc(LL(shot.c)) + '" decoding="async"></span>';
+  if (u) return '<img' + attrs + (shot.full ? ' data-full="' + esc(typeof shot.full === "object" ? (LANG === "pt" ? shot.full.pt : shot.full.en) : shot.full) + '"' : '') + ' alt="' + esc(LL(shot.c)) + '" decoding="async">';
   if (!u && slug === "physical-logical-interfaces" && shot.k === "map") return knobSVG();
   const motif = SHOT_MOTIF[shot.k] || "frame";
   return coverSVG(slug + "-sh-" + key, palette, motif, LL(shot.c), plain !== false);
+}
+
+function isDarkTheme() {
+  return document.documentElement.classList.contains("theme-dark");
+}
+function themedImageAttrs(light, dark, eager) {
+  const src = isDarkTheme() && dark ? dark : light;
+  return (eager ? ' src="' : ' data-src="') + esc(src) + '"' +
+    (dark ? ' data-theme-light="' + esc(light) + '" data-theme-dark="' + esc(dark) + '"' : "");
+}
+function syncThemedImages() {
+  const dark = isDarkTheme();
+  document.querySelectorAll("img[data-theme-light][data-theme-dark]").forEach((img) => {
+    const src = dark ? img.dataset.themeDark : img.dataset.themeLight;
+    if (img.hasAttribute("data-src")) img.dataset.src = src;
+    else if (img.getAttribute("src") !== src) img.src = src;
+  });
 }
 
 function shotCapHTML(shot, n) {
@@ -2595,12 +2615,12 @@ function deckSection(p, s, si, nSections) {
 const OLD_SLUGS = { "the-florist": "#/photography/the-florist", "coursework": "#/work/physical-logical-interfaces", "a-hora-do-rush": "#/work", "maos-e-patas": "#/work", "mora-a-dor-es": "#/work", "padronagens": "#/work/padronagens", "maite": "#/work/maite", "tapete": "#/work/tapete-para-misturar-o-mundo-com-brinquedo-emprestado", "folhas": "#/work/folhas" };
 
 // Previous/next shortcut with a cover thumbnail (added Dec 2026).
-function pagerLink(href, label, title, img, isNext, thumbPosition) {
+function pagerLink(href, label, title, img, isNext, thumbPosition, darkImg) {
   const transparentThumb = /\.(?:png|svg)(?:[?#].*)?$/i.test(img || "");
   const positionClass = thumbPosition === "top" ? " crop-top" : thumbPosition === "bottom" ? " crop-bottom" : "";
   return '<a' + (isNext ? ' class="next"' : "") + ' href="' + esc(href) + '">' +
     '<span class="pl">' + esc(label) + "</span>" +
-    (img ? '<span class="pg-thumb' + (transparentThumb ? " is-transparent" : "") + '"><img' + (positionClass ? ' class="' + positionClass.trim() + '"' : "") + ' src="' + esc(img) + '" alt="" loading="lazy" decoding="async"></span>' : "") +
+    (img ? '<span class="pg-thumb' + (transparentThumb ? " is-transparent" : "") + '"><img' + (positionClass ? ' class="' + positionClass.trim() + '"' : "") + themedImageAttrs(img, darkImg, true) + ' alt="" loading="lazy" decoding="async"></span>' : "") +
     '<span class="pt">' + esc(title) + "</span></a>";
 }
 function projectCoverUrl(p) {
@@ -2609,6 +2629,11 @@ function projectCoverUrl(p) {
   if (!shot || !shot.u) return "";
   const u = typeof shot.u === "object" ? (LANG === "pt" ? shot.u.pt : shot.u.en) : shot.u;
   return /\.(jpe?g|png|webp|gif|svg)$/i.test(u || "") ? u : "";
+}
+function projectCoverDarkUrl(p) {
+  const set = SHOTS[p.slug];
+  const shot = set && (set.cover || set.hero);
+  return shot && /\.(jpe?g|png|webp|gif|svg)$/i.test(shot.dark || "") ? shot.dark : "";
 }
 function seriesPager(s) {
   const list = PHOTOGRAPHY.series, idx = list.indexOf(s);
@@ -2688,8 +2713,8 @@ function viewProject(slug) {
     p.videos.map((v) => '<figure class="video-fig reveal"><div class="video-wrap" style="aspect-ratio:' + (v.aspect || "16/9") + '"><iframe src="https://player.vimeo.com/video/' + v.id + '?dnt=1" title="' + esc(v.title || projTitle(p)) + '" loading="lazy" allow="fullscreen; picture-in-picture; clipboard-write" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>' + esc(v.title || "") + (v.note ? " — " + esc(LL(v.note)) : "") + "</figcaption></figure>").join("") + "</div>" : "";
 
   const pager = '<div class="container band"><div class="pager">' +
-    pagerLink("#/work/" + prev.slug, L("← Previous", "← Anterior"), projTitle(prev), projectCoverUrl(prev), false) +
-    pagerLink("#/work/" + next.slug, L("Next →", "Próximo →"), projTitle(next), projectCoverUrl(next), true) +
+    pagerLink("#/work/" + prev.slug, L("← Previous", "← Anterior"), projTitle(prev), projectCoverUrl(prev), false, null, projectCoverDarkUrl(prev)) +
+    pagerLink("#/work/" + next.slug, L("Next →", "Próximo →"), projTitle(next), projectCoverUrl(next), true, null, projectCoverDarkUrl(next)) +
     "</div></div>";
 
   const sub = LL(p.subtitle);
@@ -4974,6 +4999,7 @@ function applyTheme(mode) {
   const dark = mode === "dark";
   document.documentElement.classList.toggle("theme-dark", dark);
   try { document.documentElement.style.colorScheme = dark ? "dark" : "light"; } catch (e) {}
+  syncThemedImages();
   paintThemeBtn();
 }
 function paintHeroHud() {
