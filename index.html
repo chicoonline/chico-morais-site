@@ -1142,7 +1142,7 @@ const PROJECTS = [
       { h: null, p: [
         { en: "A study of one week of Berlin's air, hour by hour, at one place, from five kinds of source. Every reading keeps where its number came from: an official instrument, a citizen's sensor, a model's estimate, or a generator filling a silence.", pt: "Um estudo de uma semana do ar de Berlim, hora a hora, num só lugar, a partir de cinco tipos de fonte. Cada leitura guarda de onde veio o seu número: um instrumento oficial, o sensor de um cidadão, a estimativa de um modelo ou um gerador preenchendo um silêncio." }
       ], link: { href: "https://whomeasuredthisair.chicomorais.com", label: { en: "Open the study", pt: "Abrir o estudo" } }, loops: [
-        { src: "src/work/who-measured-this-air/wm-loop-waterfall-dark.mp4", poster: "src/work/who-measured-this-air/wm-loop-waterfall-dark-poster.jpg", ar: "1440/900", href: "https://whomeasuredthisair.chicomorais.com", label: { en: "Open the live study", pt: "Abrir o estudo ao vivo" }, c: { en: "The streams in dark mode: a day in ten seconds. Click to open the live study.", pt: "Os fluxos no modo escuro: um dia em dez segundos. Clique para abrir o estudo ao vivo." } },
+        { src: "src/work/who-measured-this-air/wm-loop-waterfall-dark.mp4", poster: "src/work/who-measured-this-air/wm-loop-waterfall-dark-poster.jpg", ar: "1440/900", speed: 0.75, href: "https://whomeasuredthisair.chicomorais.com", label: { en: "Open the live study", pt: "Abrir o estudo ao vivo" }, c: { en: "The streams in dark mode: a day in slower motion. Click to open the live study.", pt: "Os fluxos no modo escuro: um dia em movimento mais lento. Clique para abrir o estudo ao vivo." } },
         { src: "src/work/who-measured-this-air/wm-loop-map-light.mp4", poster: "src/work/who-measured-this-air/wm-loop-map-light-poster.jpg", ar: "1440/900", href: "https://whomeasuredthisair.chicomorais.com", label: { en: "Open the live study", pt: "Abrir o estudo ao vivo" }, c: { en: "The map, blended and marked, through Monday 23 November. Click to open the live study.", pt: "O mapa, misturado e marcado, ao longo de segunda-feira, 23 de novembro. Clique para abrir o estudo ao vivo." } }
       ] },
       { h: { en: "Why I made it", pt: "Por que eu fiz" }, p: [
@@ -2484,9 +2484,19 @@ function loopHTML(v) {
   const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   return '<figure class="shot shot-wide reveal loop-fig" style="--ar:' + esc(v.ar) + ';max-width:min(1020px,100%);width:100%;padding-inline:0">' +
     '<a class="shot-media loop-link" href="' + esc(v.href) + '" target="_blank" rel="noopener">' +
-    '<video src="' + esc(v.src) + '" poster="' + esc(v.poster) + '" muted loop playsinline preload="metadata"' + (still ? "" : " autoplay") + ' aria-hidden="true"></video>' +
+    '<video src="' + esc(v.src) + '" poster="' + esc(v.poster) + '" muted loop playsinline preload="metadata"' + (v.speed ? ' data-loop-speed="' + esc(String(v.speed)) + '"' : "") + (still ? "" : " autoplay") + ' aria-hidden="true"></video>' +
     '<span class="loop-cta">' + esc(LL(v.label)) + ' <span aria-hidden="true">↗</span></span></a>' +
     '<figcaption class="deck-cap"><span class="n">' + pad2(shotSeq) + '</span><span class="k">' + esc(shotLbl("screen")) + '</span><span class="t">' + esc(LL(v.c)) + "</span></figcaption></figure>";
+}
+
+function wireLoopVideos(view) {
+  view.querySelectorAll("video[data-loop-speed]").forEach((video) => {
+    const speed = Number(video.dataset.loopSpeed);
+    if (!Number.isFinite(speed) || speed <= 0) return;
+    const applySpeed = () => { video.playbackRate = speed; };
+    applySpeed();
+    video.addEventListener("loadedmetadata", applySpeed, { once: true });
+  });
 }
 
 function deckSection(p, s, si, nSections) {
@@ -4252,6 +4262,7 @@ function route() {
   wireBP(view);
   wireLightbox();
   wireDeck();
+  wireLoopVideos(view);
   wireRotator();
   setupReveals();
   paintHeroHud();
