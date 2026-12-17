@@ -470,5 +470,53 @@
         "p": 3
       }
     ]
+  },
+  "who-measured-this-air": {
+    "more": {
+      "en": "two moving views of the study and a link to it",
+      "pt": "duas vistas em movimento do estudo e um link para ele"
+    },
+    "keywords": {
+      "en": [
+        "Air quality data",
+        "Fine dust (PM2.5)",
+        "Citizen science",
+        "Data provenance",
+        "Paradata",
+        "Data visualisation",
+        "Open data",
+        "Privacy",
+        "Copernicus",
+        "sensor.community",
+        "Berlin"
+      ],
+      "pt": [
+        "Dados de qualidade do ar",
+        "Poeira fina (PM2.5)",
+        "Ciência cidadã",
+        "Proveniência de dados",
+        "Paradados",
+        "Visualização de dados",
+        "Dados abertos",
+        "Privacidade",
+        "Copernicus",
+        "sensor.community",
+        "Berlim"
+      ]
+    },
+    "highlights": [
+      {
+        "section": "Most of the air is estimated",
+        "p": 0
+      },
+      {
+        "section": "Measured, estimated, generated",
+        "p": 0
+      },
+      {
+        "section": "Five nights from one gap",
+        "p": 1
+      }
+    ]
   }
 }

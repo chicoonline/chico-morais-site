@@ -64,6 +64,7 @@
 <h2>Selected work</h2>
 <ul>
 <li><a href="projects/tactile-room/">Tactile Room</a> (2026): Objects explored through sound and vibration, starting with a sea shell.</li>
+<li><a href="projects/who-measured-this-air/">Who Measured This Air?</a> (2026): One week of Berlin's fine dust from five kinds of source. Every reading keeps where it came from; anything generated stays violet.</li>
 <li><a href="projects/pele-bruta/">Pele Bruta</a> (2012–2014): A solo exhibition two years in the making: concept, photography, curation and build.</li>
 <li><a href="projects/a-hora-do-rush/">Rush Time</a> (2010 · 2026): A touchscreen game for Rio metro platforms that teaches “let people off first” through play; designed in 2010, playable since 2026.</li>
 <li><a href="projects/archive-readiness/">Archive Readiness Check</a> (2026): Checks whether photos carry what an archive needs; tested on 57 of my own ocean photos, with a dive logbook fixing the dates.</li>
@@ -83,6 +84,7 @@
 <p>Crio objetos, imagens e experiências que começam pelas pessoas: pelo que sentem, pelo que precisam, pelo que as move. Desde 2008, esse caminho me levou de hospitais e postos de saúde públicos do Rio de Janeiro ao design de exposições e de aplicativos, a estampas e a protótipos interativos e, pela fotografia, a cinco continentes. Hoje, a partir de Berlim, trabalho onde design, imagem e tecnologia se encontram.</p>
 <ul>
 <li><a href="projects/tactile-room/">Sala Tátil</a> (2026): Objetos explorados por som e vibração, começando por uma concha do mar.</li>
+<li><a href="projects/who-measured-this-air/">Who Measured This Air?</a> (2026): Uma semana da poeira fina de Berlim, de cinco tipos de fonte. Cada leitura guarda de onde veio; tudo o que é gerado fica violeta.</li>
 <li><a href="projects/pele-bruta/">Pele Bruta</a> (2012–2014): Uma exposição individual construída ao longo de dois anos: conceito, fotografia, curadoria e montagem.</li>
 <li><a href="projects/a-hora-do-rush/">A Hora do Rush</a> (2010 · 2026): Um jogo de tela tátil para as plataformas do metrô do Rio que ensina “deixe sair primeiro” jogando; projetado em 2010, jogável desde 2026.</li>
 <li><a href="projects/archive-readiness/">Guia Arquivo Pronto</a> (2026): Verifica se as fotos trazem o que um arquivo precisa; testado em 57 fotos minhas do oceano, com o diário de bordo corrigindo as datas.</li>
@@ -570,6 +572,11 @@
   .mv-shell:focus:not(:focus-visible) { outline: none; }
 
   .shot-wide { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--pad); }
+  /* Looping video that links to a live page (Dec 2026, Who Measured This Air?) */
+  .loop-link { display: block; cursor: pointer; }
+  .loop-link > video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .loop-cta { position: absolute; right: 12px; bottom: 12px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; padding: 9px 14px; border-radius: 999px; background: rgba(12, 14, 18, .78); color: #f4efe7; transition: background .25s; }
+  .loop-link:hover .loop-cta, .loop-link:focus-visible .loop-cta { background: rgba(12, 14, 18, .96); }
   .shot.scrollx .shot-media { touch-action: pan-x pan-y; }
   @media (max-width: 720px) {
     .shot.scrollx .shot-media { aspect-ratio: auto; overflow-x: auto; }
@@ -1121,6 +1128,92 @@ const PROJECTS = [
     credits: { en: "Concept, photography, scan, testing and texts: Chico Morais. Code written with AI assistance (Claude).", pt: "Conceito, fotografia, escaneamento, testes e textos: Chico Morais. Código escrito com assistência de IA (Claude)." },
     motif: "signal",
     palette: ["#0d2b3a", "#57c8d8", "#ff7f6e"]
+  },
+  {
+    slug: "who-measured-this-air",
+    title: "Who Measured This Air?",
+    subtitle: { en: "Five sources for the same air", pt: "Cinco fontes para o mesmo ar" },
+    oneliner: { en: "One week of Berlin's fine dust from five kinds of source. Every reading keeps where it came from; anything generated stays violet.", pt: "Uma semana da poeira fina de Berlim, de cinco tipos de fonte. Cada leitura guarda de onde veio; tudo o que é gerado fica violeta." },
+    year: "2026",
+    roles: { en: "Concept · Research · Choice of place and sources · Design decisions · Checking the findings · Testing on computer and phone · Publishing", pt: "Conceito · Pesquisa · Escolha do lugar e das fontes · Decisões de design · Conferência dos resultados · Testes no computador e no celular · Publicação" },
+    context: { en: "Personal project, Berlin; working study for an application to the ARCHAIVE Residency on AI and Cultural Memory 2027, starting from Public Art Lab's Connecting Cities archive", pt: "Projeto autoral, Berlim; estudo em andamento para uma candidatura à ARCHAIVE Residency on AI and Cultural Memory 2027, a partir do arquivo Connecting Cities do Public Art Lab" },
+    filters: ["creative"],
+    sections: [
+      { h: null, p: [
+        { en: "A study of one week of Berlin's air, hour by hour, at one place, from five kinds of source. Every reading keeps where its number came from: an official instrument, a citizen's sensor, a model's estimate, or a generator filling a silence.", pt: "Um estudo de uma semana do ar de Berlim, hora a hora, num só lugar, a partir de cinco tipos de fonte. Cada leitura guarda de onde veio o seu número: um instrumento oficial, o sensor de um cidadão, a estimativa de um modelo ou um gerador preenchendo um silêncio." }
+      ], link: { href: "https://whomeasuredthisair.chicomorais.com", label: { en: "Open the study", pt: "Abrir o estudo" } }, loops: [
+        { src: "src/work/who-measured-this-air/wm-loop-waterfall-dark.mp4", poster: "src/work/who-measured-this-air/wm-loop-waterfall-dark-poster.jpg", ar: "1440/900", href: "https://whomeasuredthisair.chicomorais.com", label: { en: "Open the live study", pt: "Abrir o estudo ao vivo" }, c: { en: "The streams in dark mode: a day in ten seconds. Click to open the live study.", pt: "Os fluxos no modo escuro: um dia em dez segundos. Clique para abrir o estudo ao vivo." } },
+        { src: "src/work/who-measured-this-air/wm-loop-map-light.mp4", poster: "src/work/who-measured-this-air/wm-loop-map-light-poster.jpg", ar: "1440/900", href: "https://whomeasuredthisair.chicomorais.com", label: { en: "Open the live study", pt: "Abrir o estudo ao vivo" }, c: { en: "The map, blended and marked, through Monday 23 November. Click to open the live study.", pt: "O mapa, misturado e marcado, ao longo de segunda-feira, 23 de novembro. Clique para abrir o estudo ao vivo." } }
+      ] },
+      { h: { en: "Why I made it", pt: "Por que eu fiz" }, p: [
+        { en: "Ever since AI started I feared a near future where whoever has the most money has the most intelligence. And it happened sooner than I expected. The artificial intelligence that has been built from the work and knowledge of people all over the world is now monopolised by billionaires and locked behind pay tiers.", pt: "Desde que a IA surgiu, eu temia um futuro próximo em que quem tem mais dinheiro tem mais inteligência. E isso aconteceu antes do que eu esperava. A inteligência artificial, construída a partir do trabalho e do conhecimento de pessoas do mundo inteiro, hoje está monopolizada por bilionários e trancada atrás de planos pagos." },
+        { en: "If AI has been made into profit, it is a must that every person whose work this AI used also receives this profit, and has the freedom to choose whether their work is used.", pt: "Se a IA virou lucro, é obrigatório que cada pessoa cujo trabalho essa IA usou também receba esse lucro, e tenha a liberdade de escolher se o seu trabalho é usado." },
+        { en: "Since I learned from other people's experience, I also want people to learn from my experiences, my projects, my knowledge … surpassing the few billionaires and companies that monopolise this immense internet.", pt: "Como aprendi com a experiência de outras pessoas, também quero que as pessoas aprendam com as minhas experiências, os meus projetos, o meu conhecimento … superando os poucos bilionários e empresas que monopolizam esta imensa internet." }
+      ] },
+      { h: { en: "An archive without its air", pt: "Um arquivo sem o seu ar" }, p: [
+        { en: "Particle Falls by Andrea Polli (2010) was a waterfall of light on a façade: bright bursts showed fine dust measured by one sensor beside the wall. In Public Art Lab's Connecting Cities archive, the work is kept as a photo and a text. The air it showed was not kept.", pt: "Particle Falls, de Andrea Polli (2010), era uma cascata de luz numa fachada: explosões de brilho mostravam a poeira fina medida por um único sensor ao lado da parede. No arquivo Connecting Cities, do Public Art Lab, a obra está guardada como uma foto e um texto. O ar que ela mostrava não foi guardado." },
+        { en: "I made this study in reference to Particle Falls by Andrea Polli. It credits the citizens who measure the air at their own cost.", pt: "Fiz este estudo em referência a Particle Falls, de Andrea Polli. Ele dá crédito aos cidadãos que medem o ar por conta própria." }
+      ] },
+      { h: { en: "Most of the air is estimated", pt: "Quase todo o ar é estimado" }, p: [
+        { en: "Berlin has about 15 official stations, and citizens run their own low-cost sensors. A European model, the Copernicus Atmosphere Monitoring Service, gives one value for a cell of about 7 × 11 km. The city's own air map, at 50 m, is computed with AI methods. Blended into one smooth map, no reading shows where it came from.", pt: "Berlim tem cerca de 15 estações oficiais, e cidadãos mantêm os próprios sensores de baixo custo. Um modelo europeu, o Copernicus Atmosphere Monitoring Service, dá um único valor para uma célula de cerca de 7 × 11 km. O próprio mapa do ar da cidade, com resolução de 50 m, é calculado com métodos de IA. Misturadas num único mapa liso, as leituras não mostram de onde vieram." },
+        { en: "My question: when a machine completes the record of the air, can people still tell measurement from estimate from invention?", pt: "Minha pergunta: quando uma máquina completa o registro do ar, as pessoas ainda conseguem distinguir medição, estimativa e invenção?" }
+      ] },
+      { h: { en: "One week, five sources", pt: "Uma semana, cinco fontes" }, p: [
+        { en: "I chose one place: the official station 171 Mitte, a background station in the centre with citizen sensors nearby. One week: 18–24 November 2026, hour by hour.", pt: "Escolhi um lugar: a estação oficial 171 Mitte, uma estação de fundo no centro, com sensores de cidadãos por perto. Uma semana: de 18 a 24 de novembro de 2026, hora a hora." },
+        { en: "The sources: all 15 official stations listed for fine dust (PM2.5, particles smaller than 2.5 thousandths of a millimetre); every citizen sensor within 1.5 km on sensor.community, with their humidity sensors; and the European model. Hours that failed to download on my side never count as silences.", pt: "As fontes: as 15 estações oficiais listadas para poeira fina (PM2.5, partículas menores que 2,5 milésimos de milímetro); todos os sensores de cidadãos num raio de 1,5 km no sensor.community, com seus sensores de umidade; e o modelo europeu. Horas que falharam no download do meu lado nunca contam como silêncios." }
+      ] },
+      { h: { en: "Five sources, no agreement", pt: "Cinco fontes, nenhum acordo" }, p: [
+        { en: "Sensor A, 280 m from the station, followed it at 0.02 (1 means they rose and fell together, 0 means no relation) and read 2.7 times higher. B, 660 m away, followed at 0.87 and read 1.2 times higher; C, 1.5 km away, at 0.91, reading about half. D, 1.2 km away, averaged 137 µg/m³ (micrograms per cubic metre of air), 29 times the station, while the humidity sensor at its address read 99.9 % all week.", pt: "O sensor A, a 280 m da estação, acompanhou-a em 0,02 (1 significa que subiam e desciam juntos; 0, nenhuma relação) e marcou 2,7 vezes mais. O B, a 660 m, acompanhou em 0,87 e marcou 1,2 vez mais; o C, a 1,5 km, em 0,91, marcando cerca da metade. O D, a 1,2 km, teve média de 137 µg/m³ (microgramas por metro cúbico de ar), 29 vezes a estação, enquanto o sensor de umidade no mesmo endereço marcou 99,9 % a semana inteira." },
+        { en: "The model's evening peak on Tuesday 24 November was 20 against 9 measured; over the week it followed the station at 0.59. Sensor A rose every daytime, weekend included, and humidity doesn't explain it: a very local source, or how it is mounted, remains an inference.", pt: "O pico noturno do modelo, na terça-feira, 24 de novembro, foi 20 contra 9 medidos; ao longo da semana, ele acompanhou a estação em 0,59. O sensor A subia todos os dias durante o dia, inclusive no fim de semana, e a umidade não explica isso: uma fonte muito local, ou a forma como ele está instalado, continua sendo uma inferência." }
+      ] },
+      { h: { en: "The silences", pt: "Os silêncios" }, p: [
+        { en: "Sensor E published no dust readings for at least 129 hours, from the start of the week to Monday 23 November, 09:00, while its humidity sensor kept reporting. The official station 042 Neukölln went silent for 10 hours on 23 November, and three stations listed for fine dust sent nothing all week.", pt: "O sensor E não publicou leituras de poeira por pelo menos 129 horas, do início da semana até segunda-feira, 23 de novembro, às 9h, enquanto seu sensor de umidade continuava enviando dados. A estação oficial 042 Neukölln ficou em silêncio por 10 horas no dia 23 de novembro, e três estações listadas para poeira fina não enviaram nada a semana inteira." },
+        { en: "The page lets you choose: leave a silence silent, or fill it and mark it as generated.", pt: "A página deixa escolher: manter o silêncio em silêncio, ou preenchê-lo e marcá-lo como gerado." }
+      ] },
+      { h: { en: "Measured, estimated, generated", pt: "Medido, estimado, gerado" }, p: [
+        { en: "Every reading keeps its source. In the streams, particles fall in one stream per source, in reference to Particle Falls by Andrea Polli. On the map, shape shows where a number came from, and colour shows its band in the European Air Quality Index. Anything generated stays violet, never in the index colours.", pt: "Cada leitura guarda a sua fonte. Nos fluxos, as partículas caem em um fluxo por fonte, em referência a Particle Falls, de Andrea Polli. No mapa, a forma mostra de onde veio um número, e a cor mostra sua faixa no Índice Europeu de Qualidade do Ar. Tudo o que é gerado fica violeta, nunca nas cores do índice." },
+        { en: "One switch repaints the same numbers like an official map. With all sensors, sensor D turns the north of Mitte red; from official stations only, the same hour is calm. Metadata says what a reading is; paradata says how we know.", pt: "Um botão repinta os mesmos números como um mapa oficial. Com todos os sensores, o sensor D deixa o norte de Mitte vermelho; só com as estações oficiais, a mesma hora fica calma. Os metadados dizem o que uma leitura é; os paradados dizem como sabemos.", link: { href: "https://portfolio.chicomorais.com/#/work/archive-readiness", label: { en: "paradata says how we know", pt: "os paradados dizem como sabemos" } } }
+      ] },
+      { h: { en: "Five nights from one gap", pt: "Cinco noites de uma lacuna" }, p: [
+        { en: "Station 042 Neukölln really went silent for 10 hours. I hid the same 10 hours at 171 Mitte, where they were measured, and filled them two ways: a neighbour estimate, the way air maps fill gaps, and a small pattern generator, run five times. The generator is about 40 lines of statistics, not an AI model.", pt: "A estação 042 Neukölln ficou de fato em silêncio por 10 horas. Escondi as mesmas 10 horas na 171 Mitte, onde foram medidas, e preenchi de duas formas: uma estimativa pelos vizinhos, como os mapas do ar preenchem lacunas, e um pequeno gerador de padrões, rodado cinco vezes. O gerador tem cerca de 40 linhas de estatística; não é um modelo de IA." },
+        { en: "Measured: 2.8 µg/m³ on average. Neighbour: 2.7. Generator runs: 3.2, 3.2, 2.0, 3.0 and 2.5. Same gap, five different nights. Over 53 positions the generator erred by 1.7 and the neighbour by 0.5; the worst run added 4.5 to hours that measured 3.4.", pt: "Medido: 2,8 µg/m³ em média. Vizinhos: 2,7. Rodadas do gerador: 3,2, 3,2, 2,0, 3,0 e 2,5. A mesma lacuna, cinco noites diferentes. Em 53 posições, o gerador errou 1,7 e a estimativa pelos vizinhos, 0,5; a pior rodada somou 4,5 a horas que mediram 3,4." }
+      ] },
+      { h: { en: "Looking from above", pt: "Olhando de cima" }, p: [
+        { en: "I checked satellite images in the Copernicus Browser. Of 15 Sentinel-2 passes over central Berlin in November 2026, 9 were completely cloudy, 1 partly cloudy and 5 clear; in the study week, one was clear: Saturday 21 November. That day, between 11:00 and 12:00 Berlin time, the station read 6, sensor A 18.6, B 5.6, C 3.0 and the model 6.1.", pt: "Conferi imagens de satélite no Copernicus Browser. Das 15 passagens do Sentinel-2 sobre o centro de Berlim em novembro de 2026, 9 estavam completamente nubladas, 1 parcialmente e 5 limpas; na semana do estudo, uma estava limpa: sábado, 21 de novembro. Nesse dia, entre 11h e 12h no horário de Berlim, a estação marcou 6, o sensor A 18,6, o B 5,6, o C 3,0 e o modelo 6,1." },
+        { en: "A satellite layer is an idea for the study, not built.", pt: "Uma camada de satélite é uma ideia para o estudo, ainda não construída." }
+      ] },
+      { h: { en: "A record kept secret", pt: "Um registro mantido em segredo" }, p: [
+        { en: "East Berlin measured its air from 1969: sulphur dioxide and dust, not fine dust. The results were classified, made public in 2019 and published in full by the German Environment Agency in 2025. In the January 1985 smog, West Berlin warned its residents; the East did not.", pt: "Berlim Oriental mediu seu ar a partir de 1969: dióxido de enxofre e poeira, não poeira fina. Os resultados eram sigilosos, foram tornados públicos em 2019 e publicados na íntegra pela Agência Ambiental Alemã em 2025. No smog de janeiro de 1985, Berlim Ocidental avisou seus moradores; o lado oriental, não." },
+        { en: "My rule for an archive mode: show only what was measured then, and never fill East Berlin with generated values. It is an idea in my proposal, not built.", pt: "Minha regra para um modo de arquivo: mostrar só o que foi medido na época e nunca preencher Berlim Oriental com valores gerados. É uma ideia da minha proposta, ainda não construída." }
+      ] },
+      { h: { en: "Nineteen versions in eighteen days", pt: "Dezenove versões em dezoito dias" }, p: [
+        { en: "I kept every version, from 1.0 on 26 November to 2.8 on 13 December, and the two colour options I didn't choose.", pt: "Guardei cada versão, da 1.0, em 26 de novembro, à 2.8, em 13 de dezembro, e as duas opções de cor que não escolhi." },
+        { en: "Checked and left out: a clean-air stream for Grunewald. Its air was almost the same, a week average of 3.6 against 4.7 at Mitte.", pt: "Conferido e deixado de fora: um fluxo de ar limpo para Grunewald. O ar era quase o mesmo, média semanal de 3,6 contra 4,7 em Mitte." }
+      ], cards: [
+        { en: "1.0 · 26 Nov — the study: one week, five kinds of source, the streams and the gap test.", pt: "1.0 · 26 nov — o estudo: uma semana, cinco tipos de fonte, os fluxos e o teste de lacuna." },
+        { en: "1.3 · 26 Nov — I chose a daylight 'filter paper' look from three options; the other two are kept.", pt: "1.3 · 26 nov — escolhi um visual diurno de 'papel de filtro' entre três opções; as outras duas estão guardadas." },
+        { en: "1.4 · 26 Nov — 'jump to a moment' buttons; I renamed the citizen sensors A, B and C, out of care for their owners.", pt: "1.4 · 26 nov — botões para 'pular para um momento'; renomeei os sensores dos cidadãos como A, B e C, por cuidado com seus donos." },
+        { en: "1.5–1.6 · 27 Nov — I found buttons that seemed to do nothing: the particles ignored Pause and Speed. Streams and clock now share one time.", pt: "1.5–1.6 · 27 nov — encontrei botões que pareciam não fazer nada: as partículas ignoravam Pausa e Velocidade. Agora fluxos e relógio compartilham o mesmo tempo." },
+        { en: "1.7 · 2 Dec — the map view, built to the structure I approved.", pt: "1.7 · 2 dez — a vista de mapa, construída na estrutura que aprovei." },
+        { en: "1.8 · 2 Dec — I spotted two days marked 'not downloaded'; fetched again, they changed two findings.", pt: "1.8 · 2 dez — notei dois dias marcados como 'não baixados'; baixados de novo, mudaram dois resultados." },
+        { en: "2.0 · 3 Dec — five one-tap views; the estimated surface violet by default, with a switch for the official look.", pt: "2.0 · 3 dez — cinco vistas com um toque; a superfície estimada em violeta por padrão, com um botão para o visual oficial." },
+        { en: "2.1–2.4 · 3 Dec — layout faults I found, fixed and checked at up to 14 window widths; dark mode at my request.", pt: "2.1–2.4 · 3 dez — falhas de layout que encontrei, corrigidas e conferidas em até 14 larguras de janela; modo escuro a meu pedido." },
+        { en: "2.5 · 3 Dec — a bug found while recording the video, fixed.", pt: "2.5 · 3 dez — um erro encontrado ao gravar o vídeo, corrigido." },
+        { en: "2.8 · 13 Dec — the title Who Measured This Air?; fonts inside the page, so visitors' addresses go to no one; sensor numbers removed from public view.", pt: "2.8 · 13 dez — o título Who Measured This Air?; fontes dentro da página, para que o endereço dos visitantes não vá para ninguém; números dos sensores removidos da vista pública." }
+      ] },
+      { h: { en: "How I built it", pt: "Como eu construí" }, p: [
+        { en: "I built it with AI assistance for code and research. I chose the place, the sources and the questions, made the design decisions and checked the results against the data. When the blended map turned part of Mitte red, I asked whether that was invented and why it wore the colours of official air quality: that is why generated values are violet.", pt: "Construí com assistência de IA para o código e a pesquisa. Escolhi o lugar, as fontes e as perguntas, tomei as decisões de design e conferi os resultados com os dados. Quando o mapa misturado deixou parte de Mitte vermelha, perguntei se aquilo era inventado e por que usava as cores da qualidade do ar oficial: é por isso que os valores gerados são violeta." },
+        { en: "I checked the machines too. When I asked Google's AI about my study's sensor network, it said station 171 was used to calibrate all other sources: nothing was calibrated. It said sensor A tracks the neighbourhood: it followed the station at 0.02. It said sensor C shows how pollution shifts across 1.5 km: one sensor can't show a gradient. It said the model fills days when satellites can't see the ground: the model doesn't depend on satellite images.", pt: "Também conferi as máquinas. Perguntei à IA do Google sobre a rede de sensores do meu estudo. Ela disse que a estação 171 calibrava todas as outras fontes: nada foi calibrado. Disse que o sensor A acompanha o bairro: ele acompanhou a estação em 0,02. Disse que o sensor C mostra como a poluição muda em 1,5 km: um único sensor não mostra um gradiente. Disse que o modelo preenche os dias em que os satélites não veem o chão: o modelo não depende de satélites." },
+        { en: "I keep a log of the AI errors I catch: more than 150 rows to the moment I am writing this!", pt: "Mantenho um registro dos erros de IA que encontro: mais de 150 linhas até o momento em que escrevo isto!" }
+      ] },
+      { h: { en: "Open, and tracking no one", pt: "Aberto, e sem rastrear ninguém" }, p: [
+        { en: "On 17 December I checked the live page: nothing loads from other servers, because the data, map, fonts and code are in one file. There are no cookies and no analytics; the one stored value is the visitor's light or dark choice, kept in their own browser. GitHub, the host, logs visitors' IP addresses for security, as it does for every GitHub Pages site.", pt: "Em 17 de dezembro conferi a página no ar: nada é carregado de outros servidores, porque dados, mapa, fontes e código estão num único arquivo. Não há cookies nem analytics; o único valor guardado é a escolha de modo claro ou escuro do visitante, no próprio navegador. O GitHub, que hospeda a página, registra os endereços IP dos visitantes por segurança, como faz com todo site do GitHub Pages." },
+        { en: "The code is open under the MIT licence. The data keep their own licences, credited on the page.", pt: "O código é aberto, sob a licença MIT. Os dados mantêm suas próprias licenças, creditadas na página.", link: { href: "https://github.com/chicoonline/Who-Measured-This-Air", label: { en: "The code is open under the MIT licence", pt: "O código é aberto, sob a licença MIT" } } }
+      ] }
+    ],
+    credits: { en: "Concept and direction: Chico Morais. Code written with AI assistance. In reference to Particle Falls by Andrea Polli. Data: Berlin air quality monitoring network (BLUME), Senate Department for Mobility, Transport, Climate Protection and the Environment; sensor.community (Database Contents License); Copernicus Atmosphere Monitoring Service, via Open-Meteo.com (CC BY 4.0). Contains modified Copernicus Atmosphere Monitoring Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the information it contains. Base map © OpenStreetMap contributors (ODbL).", pt: "Conceito e direção: Chico Morais. Código escrito com assistência de IA. Em referência a Particle Falls, de Andrea Polli. Dados: rede de monitoramento da qualidade do ar de Berlim (BLUME), Senate Department for Mobility, Transport, Climate Protection and the Environment; sensor.community (Database Contents License); Copernicus Atmosphere Monitoring Service, via Open-Meteo.com (CC BY 4.0). Contains modified Copernicus Atmosphere Monitoring Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the information it contains. Mapa-base © colaboradores do OpenStreetMap (ODbL)." },
+    motif: "dots",
+    palette: ["#151821", "#7a5af8", "#e8532f"]
   },
   {
     slug: "pele-bruta",
@@ -1794,6 +1887,25 @@ const SHOTS = {
       { s: 8, u: "src/work/a-hora-do-rush/hr-28-2026-phone-play.jpg", ar: "1179/2104", c: { en: "On the phone: the train arrives, everyone in blue boards.", pt: "No celular: o trem chega, quem está de azul embarca." }, k: "screen", w: "phonerow" }
     ]
   },
+  "who-measured-this-air": {
+    cover: { u: "src/work/who-measured-this-air/wm-01-streams-full-view.jpg", ar: "2000/1250", c: { en: "Five sources for the same hour: one citizen sensor pours, the official station barely drips.", pt: "Cinco fontes para a mesma hora: um sensor de cidadão despeja, a estação oficial mal goteja." }, k: "screen" },
+    items: [
+      { s: 4, u: "src/work/who-measured-this-air/wm-02-spree-2026-09.jpg", ar: "4/3", c: { en: "The Spree near the official station, September 2026, two months before the study.", pt: "O Spree perto da estação oficial, setembro de 2026, dois meses antes do estudo." }, k: "photo", w: "wide" },
+      { s: 5, u: "src/work/who-measured-this-air/wm-05-findings.jpg", ar: "2000/1326", c: { en: "What this one week showed: six numbers from the data files.", pt: "O que esta semana mostrou: seis números dos arquivos de dados." }, k: "screen", w: "wide" },
+      { s: 5, u: "src/work/who-measured-this-air/wm-15-model-spike-dark.jpg", ar: "1772/974", c: { en: "Tuesday 24 November, 19:00, in dark mode: the European model's evening spike.", pt: "Terça-feira, 24 de novembro, 19h, no modo escuro: o pico noturno do modelo europeu." }, k: "screen", w: "wide" },
+      { s: 6, u: "src/work/who-measured-this-air/wm-06-silence-filled.jpg", ar: "2000/1250", c: { en: "Friday 20 November, 08:00: sensor C is silent, so its lane is filled and marked as generated.", pt: "Sexta-feira, 20 de novembro, 8h: o sensor C está em silêncio, então sua faixa é preenchida e marcada como gerada." }, k: "screen", w: "wide" },
+      { s: 7, u: "src/work/who-measured-this-air/wm-07-map-official-look.jpg", ar: "1772/1298", c: { en: "Monday 23 November, 10:00, every sensor blended in official colours: the north of Mitte turns red.", pt: "Segunda-feira, 23 de novembro, 10h, todos os sensores misturados nas cores oficiais: o norte de Mitte fica vermelho." }, k: "screen", w: "pair" },
+      { s: 7, u: "src/work/who-measured-this-air/wm-08-map-official-stations-only.jpg", ar: "1772/1298", c: { en: "The same hour from official stations only: calm.", pt: "A mesma hora só com as estações oficiais: calma." }, k: "screen" },
+      { s: 7, u: "src/work/who-measured-this-air/wm-09-map-marked.jpg", ar: "1772/1298", c: { en: "The same blend, marked, in dark mode: anything estimated stays violet.", pt: "A mesma mistura, marcada, no modo escuro: tudo o que é estimado fica violeta." }, k: "screen", w: "wide" },
+      { s: 8, u: "src/work/who-measured-this-air/wm-10-gap-test.jpg", ar: "2000/731", c: { en: "Same gap, five different nights.", pt: "A mesma lacuna, cinco noites diferentes." }, k: "screen", w: "wide" },
+      { s: 9, u: "src/work/who-measured-this-air/wm-11-satellite-21-nov-clear.jpg", ar: "2000/1089", c: { en: "Saturday 21 November in the Copernicus Browser: the study week's clear satellite view.", pt: "Sábado, 21 de novembro, no Copernicus Browser: a vista de satélite limpa da semana do estudo." }, k: "screen", w: "pair" },
+      { s: 9, u: "src/work/who-measured-this-air/wm-12-satellite-18-nov-cloudy.jpg", ar: "2000/1089", c: { en: "Wednesday 18 November, the day the study week began: clouds only.", pt: "Quarta-feira, 18 de novembro, dia em que a semana do estudo começou: só nuvens." }, k: "screen" },
+      { s: 10, u: "src/work/who-measured-this-air/wm-03-chimney-plume-2023-02.jpg", ar: "4/3", c: { en: "Central Berlin, February 2023: a chimney's plume over a frozen pond.", pt: "Centro de Berlim, fevereiro de 2023: a pluma de uma chaminé sobre um lago congelado." }, k: "photo", w: "wide" },
+      { s: 11, u: "src/work/who-measured-this-air/wm-04-study-overview.jpg", ar: "2000/1250", c: { en: "The study as a visitor finds it, in light mode.", pt: "O estudo como o visitante o encontra, no modo claro." }, k: "screen", w: "pair" },
+      { s: 11, u: "src/work/who-measured-this-air/wm-14-study-overview-dark.jpg", ar: "2000/1250", c: { en: "The same page in dark mode, added in version 2.2.", pt: "A mesma página no modo escuro, adicionado na versão 2.2." }, k: "screen" },
+      { s: 12, u: "src/work/who-measured-this-air/wm-13-google-ai-table.jpg", ar: "1398/1354", maxw: "620px", c: { en: "Google's AI on my study's sensor network, 2 December: four errors, found by checking.", pt: "A IA do Google sobre a rede de sensores do meu estudo, 2 de dezembro: quatro erros, encontrados ao conferir." }, k: "screen", w: "wide" }
+    ]
+  },
   "archive-readiness": {
     cover: { u: "src/work/archive-readiness/ar-02-archive-ready-rows.jpg", ar: "1600/684", c: { en: "The ten photos that now pass: each has a person-written caption.", pt: "As dez fotos aprovadas agora: cada uma com legenda escrita por uma pessoa." }, k: "screen", thumb: { u: "src/work/archive-readiness/ar-04-logbook-dive41.jpg", k: "photo" } },
     items: [
@@ -2365,6 +2477,18 @@ function embedHTML(em) {
     '<figcaption class="deck-cap"><span class="k">' + esc(L("Game", "Jogo")) + '</span><span class="t">' + esc(LL(em.cap)) + "</span></figcaption></figure>";
 }
 
+// Looping video that links to a live page (added Dec 2026 for Who Measured This Air?).
+// Muted, no sound, no controls; it does not autoplay when the visitor's system asks for reduced motion.
+function loopHTML(v) {
+  shotSeq++;
+  const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return '<figure class="shot shot-wide reveal loop-fig" style="--ar:' + esc(v.ar) + ';max-width:min(1020px,100%);width:100%;padding-inline:0">' +
+    '<a class="shot-media loop-link" href="' + esc(v.href) + '" target="_blank" rel="noopener">' +
+    '<video src="' + esc(v.src) + '" poster="' + esc(v.poster) + '" muted loop playsinline preload="metadata"' + (still ? "" : " autoplay") + ' aria-hidden="true"></video>' +
+    '<span class="loop-cta">' + esc(LL(v.label)) + ' <span aria-hidden="true">↗</span></span></a>' +
+    '<figcaption class="deck-cap"><span class="n">' + pad2(shotSeq) + '</span><span class="k">' + esc(shotLbl("screen")) + '</span><span class="t">' + esc(LL(v.c)) + "</span></figcaption></figure>";
+}
+
 function deckSection(p, s, si, nSections) {
   const shots = shotsFor(p.slug, si);
   const groups = [];
@@ -2435,7 +2559,7 @@ function deckSection(p, s, si, nSections) {
   const widget = s.widget === "motion-detector" ? mxHTML() : (s.widget === "body-projection" ? bpHTML() : "");
   const pd = s.planDiagram ? planDiagramHTML() : "";
   let html = "";
-  const hasText = paras || modelHTML || quote || cards || grid || gallery || yt || widget || pd || s.embed;
+  const hasText = paras || modelHTML || quote || cards || grid || gallery || yt || widget || pd || s.embed || s.loops;
   if (hasText || s.h) {
     const head = s.h
       ? '<p class="slide-n"><b>' + pad2(si + 1) + "</b><span>/ " + pad2(nSections) + "</span></p>" + "<h2>" + esc(LL(s.h)) + "</h2>"
@@ -2450,6 +2574,7 @@ function deckSection(p, s, si, nSections) {
     if (s.gridFull) html += '<div class="container">' + grid + gallery + "</div>";
     if (widget) html += '<div class="container"><div class="mx-full">' + widget + "</div></div>";
     if (s.embed) html += '<div class="container">' + embedHTML(s.embed) + "</div>";
+    if (s.loops) html += '<div class="container">' + s.loops.map(loopHTML).join("") + "</div>";
   }
   html += quotes;
   groups.forEach((g, gi) => { html += shotGroupHTML(p, g, "s" + si + "g" + gi); });
