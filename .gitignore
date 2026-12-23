@@ -5,9 +5,3 @@ DS_Store
 
 # Private notes and backups: stay on this computer, never uploaded to GitHub
 _private/
-
-# Rules files for AI assistants: local only
-AGENTS.md
-CLAUDE.md
-.clinerules/
-Claude outputs/
