@@ -518,5 +518,53 @@
         "p": 1
       }
     ]
+  },
+  "roda-lume-viva": {
+    "more": {
+      "en": "two moving views of the poem and a link to the live work",
+      "pt": "duas vistas em movimento do poema e um link para a obra ao vivo"
+    },
+    "keywords": {
+      "en": [
+        "Visual poetry",
+        "Video poem",
+        "Sound poetry",
+        "Voice",
+        "Interactive art",
+        "Creative coding",
+        "Speech recognition",
+        "Paradata",
+        "Digital preservation",
+        "E. M. de Melo e Castro",
+        "Roda Lume"
+      ],
+      "pt": [
+        "Poesia visual",
+        "Videopoema",
+        "Poesia sonora",
+        "Voz",
+        "Arte interativa",
+        "Programação criativa",
+        "Reconhecimento de fala",
+        "Paradados",
+        "Preservação digital",
+        "E. M. de Melo e Castro",
+        "Roda Lume"
+      ]
+    },
+    "highlights": [
+      {
+        "section": "The sound feeds the fire",
+        "p": 0
+      },
+      {
+        "section": "What was left",
+        "p": 1
+      },
+      {
+        "section": "Filling the gap openly",
+        "p": 0
+      }
+    ]
   }
 }

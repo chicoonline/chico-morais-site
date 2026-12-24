@@ -65,6 +65,7 @@
 <ul>
 <li><a href="projects/tactile-room/">Tactile Room</a> (2026): Objects explored through sound and vibration, starting with a sea shell.</li>
 <li><a href="projects/who-measured-this-air/">Who Measured This Air?</a> (2026): One week of Berlin's fine dust from five kinds of source. Every reading keeps where it came from; anything generated stays violet.</li>
+<li><a href="projects/roda-lume-viva/">Roda Lume Viva</a> (2026): A live visual poem that exists only while someone makes a sound, and goes dark in silence.</li>
 <li><a href="projects/pele-bruta/">Pele Bruta</a> (2012–2014): A solo exhibition two years in the making: concept, photography, curation and build.</li>
 <li><a href="projects/a-hora-do-rush/">Rush Time</a> (2010 · 2026): A touchscreen game for Rio metro platforms that teaches “let people off first” through play; designed in 2010, playable since 2026.</li>
 <li><a href="projects/archive-readiness/">Archive Readiness Check</a> (2026): Checks whether photos carry what an archive needs; tested on 57 of my own ocean photos, with a dive logbook fixing the dates.</li>
@@ -85,6 +86,7 @@
 <ul>
 <li><a href="projects/tactile-room/">Sala Tátil</a> (2026): Objetos explorados por som e vibração, começando por uma concha do mar.</li>
 <li><a href="projects/who-measured-this-air/">Who Measured This Air?</a> (2026): Uma semana da poeira fina de Berlim, de cinco tipos de fonte. Cada leitura guarda de onde veio; tudo o que é gerado fica violeta.</li>
+<li><a href="projects/roda-lume-viva/">Roda Lume Viva</a> (2026): Um poema visual ao vivo que só existe enquanto alguém faz um som, e escurece no silêncio.</li>
 <li><a href="projects/pele-bruta/">Pele Bruta</a> (2012–2014): Uma exposição individual construída ao longo de dois anos: conceito, fotografia, curadoria e montagem.</li>
 <li><a href="projects/a-hora-do-rush/">A Hora do Rush</a> (2010 · 2026): Um jogo de tela tátil para as plataformas do metrô do Rio que ensina “deixe sair primeiro” jogando; projetado em 2010, jogável desde 2026.</li>
 <li><a href="projects/archive-readiness/">Guia Arquivo Pronto</a> (2026): Verifica se as fotos trazem o que um arquivo precisa; testado em 57 fotos minhas do oceano, com o diário de bordo corrigindo as datas.</li>
@@ -265,8 +267,8 @@
   .prose { max-width: 68ch; }
   .prose p { color: var(--ink-2); font-size: 17.5px; }
   .prose p:last-child { margin-bottom: 0; }
-  .prose p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  .prose p a:hover { text-decoration-thickness: 2px; }
+  .prose p a:not(.btn) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .prose p a:not(.btn):hover { text-decoration-thickness: 2px; }
   .prose strong { color: var(--ink); font-weight: 500; }
 
   .btn {
@@ -343,6 +345,8 @@
   .back:hover { color: var(--ink); }
   .detail h1 { font-size: clamp(44px, 9vw, 118px); letter-spacing: -0.03em; line-height: 0.94; margin-top: 26px; }
   .detail-sub { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.6vw, 30px); color: var(--ink-2); margin-top: 18px; max-width: 30ch; }
+  /* Roda Lume Viva: the opening line in Portuguese, then in English, one per line (Dec 2026) */
+  .proj-roda-lume-viva .detail-sub { max-width: none; white-space: pre-line; }
   .detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
   .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); margin-top: clamp(34px, 5vw, 56px); border-top: 1px solid var(--line); }
   .meta-row { display: grid; grid-template-columns: 130px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line-2); }
@@ -1216,6 +1220,57 @@ const PROJECTS = [
     palette: ["#151821", "#7a5af8", "#e8532f"]
   },
   {
+    slug: "roda-lume-viva",
+    title: "Roda Lume Viva",
+    subtitle: { en: "Perderam a fita. A roda girou.\nThe tape was lost. The wheel spun.", pt: "Perderam a fita. A roda girou." },
+    oneliner: { en: "A live visual poem that exists only while someone makes a sound, and goes dark in silence.", pt: "Um poema visual ao vivo que só existe enquanto alguém faz um som, e escurece no silêncio." },
+    year: "2026",
+    roles: { en: "Concept · Direction · Voice and sounds · Testing on computer and phone · Publishing", pt: "Conceito · Direção · Voz e sons · Testes no computador e no celular · Publicação" },
+    context: { en: "Personal project, Berlin", pt: "Projeto autoral, Berlim" },
+    filters: ["creative"],
+    sections: [
+      { h: null, p: [
+        { en: "Roda Lume Viva is a live visual poem, in reference to Roda Lume (1968) by E. M. de Melo e Castro. It only exists for the time someone is interacting with it.", pt: "Roda Lume Viva é um poema visual ao vivo, em referência a Roda Lume (1968), de E. M. de Melo e Castro. Ele só existe enquanto alguém interage com ele." }
+      ], link: { href: "https://rodalumeviva.chicomorais.com", label: { en: "Open Roda Lume Viva", pt: "Abrir Roda Lume Viva" } }, loops: [
+        { src: "src/work/roda-lume-viva/rl-loop-letters.mp4", poster: "src/work/roda-lume-viva/rl-loop-letters-poster.jpg", ar: "1100/688", href: "https://rodalumeviva.chicomorais.com", label: { en: "Open the live poem", pt: "Abrir o poema ao vivo" }, c: { en: "The poem running, without sound here: the letters turn and change while I make sounds.", pt: "O poema funcionando, aqui sem som: as letras giram e mudam enquanto faço sons." } }
+      ] },
+      { h: { en: "Why I made it", pt: "Por que eu fiz" }, p: [
+        { en: "I always loved poetry, from the beginning, when I was learning to read and write. As soon as I learned how to read, I was already reading Bocage poems. I don't think I remember 100% of them, but I remember his jokes 100%, from my auntie.", pt: "Eu sempre amei poesia, desde o começo, quando estava aprendendo a ler e escrever. Assim que aprendi a ler, já estava lendo poemas do Bocage. Acho que não lembro 100% deles, mas das piadas dele eu lembro 100%, por causa da minha tia." },
+        { en: "I still know some poems by heart from my school books. Canção de Garoa, by Mario Quintana, I always remembered whole. Or Drummond: “No meio do caminho tinha uma pedra.” And writing this, I keep remembering more.", pt: "Ainda sei de cor alguns poemas dos meus livros da escola. A Canção de Garoa, do Mario Quintana, eu sempre lembrei inteira. Ou Drummond: “No meio do caminho tinha uma pedra.” E, escrevendo isso, vou lembrando de outros." },
+        { en: "Roda Lume didn't only bring childhood poems back from my memory. It also made me remember Profeta Gentileza, and when his panels were painted over in Rio de Janeiro. There's even a song by Marisa Monte about it called Gentileza (Kindness). He seemed to have been a wonderful and intelligent person, and remembering him makes me very nostalgic.", pt: "Roda Lume não trouxe de volta só os poemas da minha infância. Também me fez lembrar do Profeta Gentileza, e de quando pintaram por cima dos painéis dele no Rio de Janeiro. Tem até uma música da Marisa Monte sobre isso, chamada Gentileza. Ele parecia ter sido uma pessoa maravilhosa e inteligente, e lembrar dele me deixa muito nostálgico." },
+        { en: "The title also makes reference to Roda Viva, a song by Chico Buarque that is pure poetry.", pt: "O título também faz referência a Roda Viva, uma música do Chico Buarque que é pura poesia." }
+      ] },
+      { h: { en: "What was left", pt: "O que sobrou" }, p: [
+        { en: "In 1969, Portuguese public television broadcast Melo e Castro's first video poem, Roda Lume. Unfortunately, the tape was lost.", pt: "Em 1969, a televisão pública portuguesa transmitiu o primeiro videopoema de Melo e Castro, Roda Lume. Infelizmente, a fita se perdeu.", link: { href: "https://po-ex.net/?p=842", label: { en: "Roda Lume", pt: "Roda Lume" } } },
+        { en: "I watched an interview with him, and to me he was ahead of his time: misunderstood, and not recognised back then. Even so, he still hoped the original might show up one day. He wrote that the tape was probably destroyed by the television station itself. I think it's very likely it was on purpose, even though it can't be proved. Portugal was living under a dictatorship. That's what made me think of Roda Viva, which Chico Buarque wrote in 1967, during the dictatorship in Brazil.", pt: "Assisti a uma entrevista dele, e para mim ele estava à frente do seu tempo: foi incompreendido e não teve reconhecimento na época. Mesmo assim, ainda tinha esperança de que o original aparecesse um dia. Ele escreveu que a fita foi provavelmente destruída pela própria televisão. Eu acho muito provável que tenha sido de propósito, mesmo que não dê para provar. Portugal vivia uma ditadura. Foi isso que me fez pensar em Roda Viva, que Chico Buarque escreveu em 1967, durante a ditadura no Brasil.", link: { href: "https://po-ex.net/taxonomia/transtextualidades/metatextualidades-autografas/e-m-de-melocastro-entrevista-com-rui-torres/", label: { en: "an interview with him", pt: "uma entrevista dele" } } },
+        { en: "In 1986 he rebuilt it from his storyboard, as Roda Lume Fogo. The catalogue prints the sound under each image, like in a music sheet.", pt: "Em 1986, ele refez a obra a partir do storyboard, como Roda Lume Fogo. O catálogo imprime o som embaixo de cada imagem, como numa partitura." }
+      ] },
+      { h: { en: "Filling the gap openly", pt: "Preencher as lacunas com liberdade" }, p: [
+        { en: "If the only thing that remains of a work is its description, a lot of differences from the original will happen. We need to preserve not only the work, but also all the information behind it: the paradata. When we don't have it, we can use artistic freedom to fill those gaps, which can be better than letting an AI hallucination fill them.", pt: "Se a única coisa que resta de uma obra é a sua descrição, vão surgir muitas diferenças em relação ao original. Precisamos preservar não só a obra, mas também todas as informações por trás dela: os paradados. Quando não temos isso, podemos usar a liberdade artística para preencher essas lacunas. Pode ser melhor do que deixar isso para uma alucinação de IA." }
+      ] },
+      { h: { en: "The sound feeds the fire", pt: "O som alimenta o fogo" }, p: [
+        { en: "Melo e Castro read his images aloud. Here, the sounds people make feed the fire. A held sound grows into a circle, each vowel picks a shape, and in silence everything goes dark. Each moment is unique.", pt: "Melo e Castro lia as próprias imagens em voz alta. Aqui, os sons que as pessoas fazem alimentam o fogo. Um som longo cresce até virar um círculo, cada vogal escolhe uma forma e, no silêncio, tudo escurece. Cada momento é único." }
+      ], loops: [
+        { src: "src/work/roda-lume-viva/rl-loop-sound-to-shape.mp4", poster: "src/work/roda-lume-viva/rl-loop-sound-to-shape-poster.jpg", ar: "1100/688", href: "https://rodalumeviva.chicomorais.com", label: { en: "Open the live poem", pt: "Abrir o poema ao vivo" }, c: { en: "A held sound becomes a circle; then the white section, with circles and triangles. Without sound here.", pt: "Um som longo vira um círculo; depois vem a parte branca, com círculos e triângulos. Aqui, sem som." } }
+      ] },
+      { h: { en: "Solid and outlined", pt: "Formas cheias, palavras contornadas" }, p: [
+        { en: "The solid shapes are measured from the sound. The outlined words are what a small AI on the computer thinks it heard.", pt: "As formas cheias vêm direto do som, medido na hora. As palavras contornadas são o que uma pequena IA no computador acha que ouviu." }
+      ] },
+      { h: { en: "What the machine heard", pt: "O que a máquina ouviu" }, p: [
+        { en: "I tried my voice, my tongue, my fingers and my hand on my mouth. What surprised me most was my claps, that the machine sees as A. The AI wrote “[música]” and “Vamos sair para…”, which I never said. Someone tried it with loud music in the background, and it was a bit laggy.", pt: "Testei com a voz, a língua, os dedos e a mão na boca. O que mais me surpreendeu foram as minhas palmas, que a máquina vê como A. A IA escreveu “[música]” e “Vamos sair para…”, coisa que eu nunca disse. Alguém testou com música alta no fundo, e travou um pouco." }
+      ] },
+      { h: { en: "Three versions in one day", pt: "Três versões em um dia" }, p: [
+        { en: "At first, every time I said E or O, it painted U. Now it learns each person's vowels. The white background only came with the keyboard. Now it appears by itself. The next day I found that the microphone didn't work on phones, so now you tap to start.", pt: "No começo, toda vez que eu dizia E ou O, a máquina pintava U. Agora ela aprende as vogais de cada pessoa. O fundo branco só aparecia com o teclado. Agora aparece sozinho. No dia seguinte, descobri que o microfone não funcionava no celular. Agora é só tocar na tela para começar." }
+      ] },
+      { h: { en: "No voice is kept", pt: "Nenhuma voz é guardada" }, p: [
+        { en: "I played Roda Lume Fogo next to Roda Lume Viva, and the results came out pretty different. I thought it would be interesting to record it, but I was unsure about recording Melo e Castro's voice or work, so I didn't. Visitors' sounds are not recorded or sent anywhere either.", pt: "Toquei Roda Lume Fogo ao lado de Roda Lume Viva, e os resultados saíram bem diferentes. Achei que seria interessante gravar, mas fiquei em dúvida por ser a voz e a obra de Melo e Castro, então não gravei. Os sons dos visitantes também não são gravados nem enviados para lugar nenhum." }
+      ] }
+    ],
+    credits: { en: "Concept and direction: Chico Morais. Code written with AI assistance. In reference to Roda Lume (1968) by E. M. de Melo e Castro.", pt: "Conceito e direção: Chico Morais. Código escrito com assistência de IA. Em referência a Roda Lume (1968), de E. M. de Melo e Castro." },
+    motif: "orbit",
+    palette: ["#0b0b0b", "#f4f4f2", "#8a8a86"]
+  },
+  {
     slug: "pele-bruta",
     title: "Pele Bruta",
     subtitle: { en: "A two-year journey through the body as a tool of expression", pt: "Uma jornada de dois anos pelo corpo como ferramenta de expressão" },
@@ -1904,6 +1959,24 @@ const SHOTS = {
       { s: 11, u: "src/work/who-measured-this-air/wm-04-study-overview.jpg", ar: "2000/1250", c: { en: "The study as a visitor finds it, in light mode.", pt: "O estudo como o visitante o encontra, no modo claro." }, k: "screen", w: "pair" },
       { s: 11, u: "src/work/who-measured-this-air/wm-14-study-overview-dark.jpg", ar: "2000/1250", c: { en: "The same page in dark mode, added in version 2.2.", pt: "A mesma página no modo escuro, adicionado na versão 2.2." }, k: "screen" },
       { s: 12, u: "src/work/who-measured-this-air/wm-13-google-ai-table.jpg", ar: "1398/1354", maxw: "620px", c: { en: "Google's AI on my study's sensor network, 2 December: four errors, found by checking.", pt: "A IA do Google sobre a rede de sensores do meu estudo, 2 de dezembro: quatro erros, encontrados ao conferir." }, k: "screen", w: "wide" }
+    ]
+  },
+  "roda-lume-viva": {
+    // cover = the card (shapes); hero = the big opening image of the page (letters). Chosen 24 Dec 2026.
+    cover: { u: "src/work/roda-lume-viva/rl-01-shapes-cover.jpg", ar: "2000/1250", c: { en: "My sounds as shapes: circles for O, a triangle for A.", pt: "Meus sons viram formas: círculos para o O, um triângulo para o A." }, k: "screen" },
+    hero: { u: "src/work/roda-lume-viva/rl-02-letters-wheel.jpg", ar: "2000/1250", c: { en: "The wheel of letters: what the AI thought it heard. The line is my sound, starting to draw an A.", pt: "A roda de letras: o que a IA achou que ouviu. A linha é o meu som, começando a desenhar um A." }, k: "screen" },
+    items: [
+      { s: 1, u: "src/work/roda-lume-viva/rl-03-para-sempre.jpg", ar: "8/5", c: { en: "“Para sempre…” (for ever), written by the machine.", pt: "“Para sempre…”, escrito pela máquina." }, k: "screen", w: "wide" },
+      { s: 2, u: "src/work/roda-lume-viva/rl-04-empty-frame.jpg", ar: "8/5", c: { en: "The white section, almost empty between two sounds.", pt: "A parte branca, quase vazia entre dois sons." }, k: "screen", w: "wide" },
+      { s: 3, u: "src/work/roda-lume-viva/rl-05-open-circle.jpg", ar: "8/5", c: { en: "An A, and a circle that hasn't closed yet.", pt: "Um A, e um círculo que ainda não se fechou." }, k: "screen", w: "wide" },
+      { s: 5, u: "src/work/roda-lume-viva/rl-01-shapes-cover.jpg", ar: "8/5", c: { en: "My sounds as shapes: circles for O, a triangle for A.", pt: "Meus sons viram formas: círculos para o O, um triângulo para o A." }, k: "screen", w: "pair" },
+      { s: 5, u: "src/work/roda-lume-viva/rl-06-ring-and-letters.jpg", ar: "8/5", c: { en: "A solid ring from my sound, outlined letters from the machine.", pt: "Um anel cheio, do meu som; letras contornadas, da máquina." }, k: "screen" },
+      { s: 6, u: "src/work/roda-lume-viva/rl-07-vamos-sair-para.jpg", ar: "8/5", c: { en: "“Vamos sair para…” (Let's go out to…): I never said it.", pt: "“Vamos sair para…”: eu nunca disse isso." }, k: "screen", w: "pair" },
+      { s: 6, u: "src/work/roda-lume-viva/rl-08-claps.jpg", ar: "8/5", c: { en: "Handclaps and other sounds I made with my body: small letters a.", pt: "Palmas e outros sons que fiz com o corpo: pequenas letras a." }, k: "screen" },
+      { s: 6, u: "src/work/roda-lume-viva/rl-09-que-que-que.jpg", ar: "8/5", c: { en: "Once, the machine wrote “que” until it covered the screen.", pt: "Uma vez, a máquina escreveu “que” até cobrir a tela." }, k: "screen", w: "wide" },
+      { s: 7, u: "src/work/roda-lume-viva/rl-10-first-version-u.jpg", ar: "8/5", c: { en: "The first version, 14 December: another U.", pt: "A primeira versão, 14 de dezembro: mais um U." }, k: "screen", w: "pair" },
+      { s: 7, u: "src/work/roda-lume-viva/rl-11-learning-vowels.jpg", ar: "8/5", c: { en: "Now it learns each vowel: say it and hold it until the circle closes.", pt: "Agora ela aprende cada vogal: é só dizer e segurar até o círculo fechar." }, k: "screen" },
+      { s: 8, u: "src/work/roda-lume-viva/rl-12-start-screen.jpg", ar: "8/5", c: { en: "The start screen: no sound is recorded or sent anywhere.", pt: "A tela inicial: nenhum som é gravado nem enviado para lugar nenhum." }, k: "screen", w: "wide" }
     ]
   },
   "archive-readiness": {
