@@ -541,12 +541,12 @@
   .about-hero img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 20%; display: block; border-radius: 3px; background: var(--paper-2); border: 1px solid var(--line-2); }
   .about-hero figcaption { margin-top: 14px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--ink-3); line-height: 1.6; }
 
-  .lb { position: fixed; inset: 0; z-index: 300; background: rgba(10, 9, 8, .97); display: grid; grid-template-rows: 1fr auto; padding: clamp(14px, 3vw, 40px); }
+  .lb { position: fixed; inset: 0; z-index: 300; background: rgba(10, 9, 8, .97); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding: clamp(14px, 3vw, 40px); }
   .lb[hidden] { display: none; }
   .lb-stage { position: relative; display: grid; place-items: center; min-height: 0; }
-  .lb-stage img { max-width: calc(100vw - clamp(28px, 6vw, 80px)); max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); width: auto; height: auto; min-width: 0; min-height: 0; object-fit: contain; border-radius: 2px; }
+  .lb-stage img { max-width: 100%; max-height: calc(100vh - 170px); max-height: min(100%, calc(100dvh - 170px)); width: auto; height: auto; min-width: 0; min-height: 0; object-fit: contain; border-radius: 2px; }
   .lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 16px; color: #cfc7bb; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; }
-  .lb-bar .lb-cap { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-bar .lb-cap { min-width: 0; line-height: 1.5; overflow-wrap: anywhere; } .lb-count { flex: none; }
   .lb-x, .lb-nav { position: absolute; z-index: 2; background: rgba(255, 255, 255, .08); color: #f4efe7; border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 16px; cursor: pointer; transition: background .25s, border-color .25s; }
   #lightbox .lb-x, #lightbox .lb-nav { color: #f4efe7; -webkit-text-fill-color: #f4efe7; }
   .lb-x:hover, .lb-nav:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .4); }
@@ -1254,6 +1254,14 @@
   .m-steps button { flex: 1; min-height: 0; border: 0; padding: 0; background: none; cursor: inherit; } .m-steps button:focus-visible { outline: 3px solid #38180e; }
   .m-guide .m-here { position: absolute; z-index: 2; width: 68px; max-width: none; height: auto; transform: translate(-51%, -84%); pointer-events: none; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff); }
   @media (max-width: 1280px), (max-height: 560px) { .m-guide { display: none; } }
+  /* phones: her neck lies along the bottom of the screen and Tico slides towards her head */
+  @media (max-width: 860px) {
+    .m-guide { display: block; left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 38px; transform: translateY(110px); transition: transform .35s, opacity .3s; } .m-guide.show { transform: none; }
+    .m-steps { position: absolute; inset: 0; width: auto; height: auto; margin: 0; padding: 0 74px 0 26px; flex-direction: row; background: url(src/work/maite/slides/neck.webp) right center / cover no-repeat; touch-action: pan-y; }
+    .m-guide .top { position: absolute; right: 8px; bottom: 15px; width: 52px; pointer-events: none; }
+    .m-guide .m-here { width: 50px; top: auto; bottom: 10px; transform: translateX(-50%); touch-action: pan-y; } .m-guide.show .m-here { pointer-events: auto; }
+    body:has(.m-guide.show) .to-top-float { bottom: 92px; }
+  }
 
   @media (max-width: 860px) {
     .m-open .container { grid-template-columns: minmax(0, 1fr); align-content: space-between; } .m-open { padding-top: 60px; } .m-open .back { top: -36px; } .m-open .m-hero { margin: 24px 0 0; justify-self: center; } .fx .m-open .m-hero img { max-height: 58svh; }
@@ -1457,6 +1465,13 @@
   .tp-steps { width: 38px; height: 458px; background: url(src/work/tapete/slides/side.webp) top / 38px auto repeat-y; display: flex; flex-direction: column; cursor: grab; touch-action: none; } .tp-steps button { flex: 1; min-height: 0; border: 0; padding: 0; background: none; cursor: inherit; } .tp-steps button:focus-visible { outline: 3px solid #211a1c; }
   .tp-here { position: absolute; left: 50%; width: 42px; height: 42px; transform: translate(-50%, -50%); pointer-events: none; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 2px 6px rgba(30,20,10,.5); }
   @media (max-width: 1280px), (max-height: 560px) { .tp-guide { display: none; } }
+  /* phones: the border of slices lies along the bottom of the screen and the cushion moves to the right */
+  @media (max-width: 860px) {
+    .tp-guide { display: block; left: 0; right: 0; top: auto; bottom: -3px; width: auto; height: 42px; transform: translateY(70px); transition: transform .35s, opacity .3s; } .tp-guide.show { transform: none; }
+    .tp-steps { width: auto; height: 100%; padding: 0 26px; flex-direction: row; background: url(src/work/tapete/slides/border.webp) center top / auto 100% repeat-x; touch-action: pan-y; }
+    .tp-here { top: 50%; width: 34px; height: 34px; touch-action: pan-y; } .tp-guide.show .tp-here { pointer-events: auto; }
+    body:has(.tp-guide.show) .to-top-float { bottom: 58px; }
+  }
 
   @media (max-width: 860px) {
     .tp-open { padding-top: 74px; } .tp-open .back { top: -46px; } .tp-open .container, .tp-letter, .tp-proto { grid-template-columns: minmax(0, 1fr); } .fx .tp-open .shot { margin: 10px -4% 0; }
@@ -3601,12 +3616,13 @@ function wireMaite(view) {
   const slides = all(".fs"), guide = mx.querySelector(".m-guide"), steps = guide.querySelector(".m-steps");
   steps.innerHTML = slides.map((s, i) => '<button type="button" aria-label="' + (i + 1) + '"></button>').join("");
   const dots = all("button", steps), mark = guide.querySelector(".m-here"), span = () => { const r = mx.getBoundingClientRect(); return { top: r.top + scrollY, len: Math.max(1, r.height - innerHeight) }; };
+  const flat = window.matchMedia("(max-width: 860px)"), lane = () => { const r = steps.getBoundingClientRect(), c = getComputedStyle(steps), a = parseFloat(c.paddingLeft), b = parseFloat(c.paddingRight); return { left: r.left + a, width: r.width - a - b, pad: a }; };   // phones: the guide lies along the bottom
   let pull = null, pulled = false;
   dots.forEach((d, i) => d.addEventListener("click", (e) => { if (pulled) { pulled = false; return; } slides[i].scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }));
-  steps.addEventListener("pointerdown", (e) => { pull = e.clientY; pulled = false; });
-  window.addEventListener("pointermove", (e) => { if (pull === null) return; if (Math.abs(e.clientY - pull) > 4) pulled = true; if (!pulled) return; const r = steps.getBoundingClientRect(), s = span(); window.scrollTo({ top: s.top + s.len * Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)), behavior: "instant" }); }, live);
-  window.addEventListener("pointerup", () => { pull = null; }, live);
-  const paint = () => { const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; mark.style.top = steps.offsetTop + steps.offsetHeight * (.02 + k * .98) + "px"; mark.style.left = steps.offsetLeft + steps.offsetWidth / 2 + "px"; let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === n)); guide.classList.toggle("show", mx.getBoundingClientRect().bottom > mid && scrollY > 120); };
+  guide.addEventListener("pointerdown", (e) => { pull = flat.matches ? e.clientX : e.clientY; pulled = false; });
+  window.addEventListener("pointermove", (e) => { if (pull === null) return; if (Math.abs((flat.matches ? e.clientX : e.clientY) - pull) > 4) pulled = true; if (!pulled) return; const r = steps.getBoundingClientRect(), b = lane(), s = span(); window.scrollTo({ top: s.top + s.len * Math.max(0, Math.min(1, flat.matches ? (e.clientX - b.left) / b.width : (e.clientY - r.top) / r.height)), behavior: "instant" }); }, live);
+  window.addEventListener("pointerup", () => { pull = null; }, live); window.addEventListener("pointercancel", () => { pull = null; }, live);
+  const paint = () => { const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; if (flat.matches) { const b = lane(); mark.style.top = ""; mark.style.left = b.pad + b.width * k + "px"; dots.forEach((d, i) => { d.style.flexGrow = slides[i].offsetHeight; }); } else { mark.style.top = steps.offsetTop + steps.offsetHeight * (.02 + k * .98) + "px"; mark.style.left = steps.offsetLeft + steps.offsetWidth / 2 + "px"; dots.forEach((d) => { d.style.flexGrow = ""; }); } let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === n)); guide.classList.toggle("show", mx.getBoundingClientRect().bottom > (flat.matches ? innerHeight : mid) && scrollY > 120); };
   window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); window.addEventListener("resize", paint, live); paint();
 }
 
@@ -3785,7 +3801,7 @@ function wireRush(view) {
   const ride = (e) => { const r = rail.getBoundingClientRect(), s = span(); window.scrollTo({ top: s.top + s.len * Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), behavior: "instant" }); };
   guide.addEventListener("pointerdown", (e) => { pull = e.clientX; pulled = false; });
   window.addEventListener("pointermove", (e) => { if (pull === null) return; if (Math.abs(e.clientX - pull) > 4) pulled = true; if (pulled) ride(e); }, live);
-  window.addEventListener("pointerup", () => { pull = null; }, live);
+  window.addEventListener("pointerup", () => { pull = null; }, live); window.addEventListener("pointercancel", () => { pull = null; }, live);
   window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); window.addEventListener("resize", paint, live); paint();
 }
 
@@ -4038,12 +4054,13 @@ function wireTapete(view) {
   const slides = all(".fs:not([data-with])"), guide = tp.querySelector(".tp-guide"), steps = guide.querySelector(".tp-steps"), here = guide.querySelector(".tp-here");
   steps.innerHTML = slides.map((s, i) => '<button type="button" aria-label="' + (i + 1) + '"></button>').join("");
   const dots = all("button", steps), span = () => { const r = tp.getBoundingClientRect(); return { top: r.top + scrollY, len: Math.max(1, r.height - innerHeight) }; };
+  const flat = window.matchMedia("(max-width: 860px)"), lane = () => { const r = steps.getBoundingClientRect(), c = getComputedStyle(steps), a = parseFloat(c.paddingLeft), b = parseFloat(c.paddingRight); return { left: r.left + a, width: r.width - a - b, pad: a }; };   // phones: the guide lies along the bottom
   let pull = null, pulled = false;
   dots.forEach((d, i) => d.addEventListener("click", () => { if (pulled) { pulled = false; return; } slides[i].scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }));
-  steps.addEventListener("pointerdown", (e) => { pull = e.clientY; pulled = false; });
-  window.addEventListener("pointermove", (e) => { if (pull === null) return; if (Math.abs(e.clientY - pull) > 4) pulled = true; if (!pulled) return; const r = steps.getBoundingClientRect(), s = span(); window.scrollTo({ top: s.top + s.len * Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)), behavior: "instant" }); }, live);
-  window.addEventListener("pointerup", () => { pull = null; }, live);
-  const paint = () => { const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; here.style.top = steps.offsetHeight * (.03 + k * .94) + "px"; let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === n)); guide.classList.toggle("show", tp.getBoundingClientRect().bottom > mid && scrollY > 120); };
+  guide.addEventListener("pointerdown", (e) => { pull = flat.matches ? e.clientX : e.clientY; pulled = false; });
+  window.addEventListener("pointermove", (e) => { if (pull === null) return; if (Math.abs((flat.matches ? e.clientX : e.clientY) - pull) > 4) pulled = true; if (!pulled) return; const r = steps.getBoundingClientRect(), b = lane(), s = span(); window.scrollTo({ top: s.top + s.len * Math.max(0, Math.min(1, flat.matches ? (e.clientX - b.left) / b.width : (e.clientY - r.top) / r.height)), behavior: "instant" }); }, live);
+  window.addEventListener("pointerup", () => { pull = null; }, live); window.addEventListener("pointercancel", () => { pull = null; }, live);
+  const paint = () => { const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; if (flat.matches) { const b = lane(); here.style.top = ""; here.style.left = b.pad + b.width * k + "px"; dots.forEach((d, i) => { d.style.flexGrow = slides[i].offsetHeight; }); } else { here.style.top = steps.offsetHeight * (.03 + k * .94) + "px"; here.style.left = ""; dots.forEach((d) => { d.style.flexGrow = ""; }); } let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === n)); guide.classList.toggle("show", tp.getBoundingClientRect().bottom > (flat.matches ? innerHeight : mid) && scrollY > 120); };
   window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); window.addEventListener("resize", paint, live); paint();
 }
 
