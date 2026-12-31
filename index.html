@@ -1005,6 +1005,162 @@
   @media (prefers-reduced-motion: reduce) {
     .hero-scroll .hs-arrow { animation: none; }
   }
+
+  /* ===== Folhas as slides =====
+     Each slide is a .fs. Colours come from the eight logo backgrounds of the Behance slides.
+     A slide without a colour class is transparent: the site's moving background shows through. */
+  .fx { --f-ink: #0b303d; --f-plum: #7a1560; overflow-x: clip; }
+  .fs { position: relative; min-height: min(100vh, 900px); display: flex; align-items: center; padding-block: clamp(72px, 9vw, 128px); overflow: hidden; color: var(--ink); }
+  .fs > .container { position: relative; width: 100%; max-width: var(--maxw); }
+  .fs:not(.blue):not(.green):not(.orange):not(.yellow):not(.cream):not(.white):not(.purple):not(.plum):not(.navy):not(.f-mark) { text-shadow: 0 0 14px var(--paper), 0 0 36px var(--paper), 0 0 70px var(--paper); }
+  .fs.blue { background: #81d4f1; } .fs.green { background: #6fbe44; } .fs.orange { background: #f19252; }
+  .fs.yellow { background: #f0e130; } .fs.cream { background: #e9f1be; } .fs.white { background: #f6f7f8; }
+  .fs.purple { background: #7d529b; } .fs.plum { background: var(--f-plum); }
+  .fs.blue, .fs.green, .fs.orange, .fs.yellow, .fs.cream, .fs.white { color: var(--f-ink); --line: rgba(11,48,61,.28); --ink-2: #21454f; --ink-3: #2c505b; --ink: #0b303d; --paper: #fff; --accent: #0b303d; }
+  .fs.navy { background: #0b303d; } .fs.navy, .fs.purple, .fs.plum { color: #fff; --line: rgba(255,255,255,.4); --ink: #fff; --ink-2: #fff; --ink-3: #f3e4f1; --accent: #fff; --paper: #4a2360; }
+  .fs h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 5.2vw, 72px); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 clamp(18px, 2.4vw, 32px); }
+  .f-big { font-family: var(--serif); font-size: clamp(24px, 3.1vw, 44px); line-height: 1.26; letter-spacing: -.01em; margin: 0; max-width: 26em; }
+  .f-txt { font-size: calc(17.5px * var(--text-size)); line-height: 1.62; margin: 0; max-width: 58ch; color: var(--ink-2); }
+  .f-big + .f-txt, .f-txt + .f-big { margin-top: clamp(20px, 2.4vw, 34px); }
+  .f-cap { font-family: var(--mono); font-size: calc(11px * var(--text-size)); line-height: 1.5; letter-spacing: .02em; color: var(--ink-2); margin: 12px 0 0; }
+  .f-two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 100px); align-items: center; }
+  .f-two .f-big { font-size: clamp(23px, 2.5vw, 37px); }
+  .f-ch { display: block; width: 100%; height: auto; }
+
+  /* 1 opening */
+  .f-open { min-height: calc(100vh - var(--head-h)); min-height: calc(100svh - var(--head-h)); padding-block: 40px 0; align-items: stretch; }
+  .f-open .f-pat { position: absolute; inset: -4%; background: url(src/work/folhas/slides/pattern.webp) center / 1296px 940px; opacity: .2; animation: f-drift 60s linear infinite alternate; }
+  @keyframes f-drift { to { transform: translate(-40px, -26px); } }
+  .f-open .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 40px; align-items: center; }
+  .f-open h1 { margin: 0; } .f-open h1 img { display: block; width: min(100%, 560px); height: auto; }
+  .f-open .f-sub { font-family: var(--serif); font-size: clamp(22px, 2.8vw, 38px); line-height: 1.2; margin: clamp(22px, 3vw, 40px) 0 0; }
+  .f-open .back { position: absolute; top: 0; left: var(--pad); color: var(--f-ink); }
+  .f-open .f-year { font-family: var(--mono); font-size: 13px; margin: 14px 0 0; }
+  .f-open .f-phone { align-self: end; width: 100%; margin-bottom: -22%; }
+
+  /* 2 what it is */
+  .f-band { min-height: 0; padding-block: clamp(30px, 4vw, 48px); } .f-band .meta-grid { margin: 0; border: 0; } .f-band .meta-row { border: 0; }
+
+  /* 3-4 big characters */
+  .f-peek { position: absolute; right: -2%; bottom: -9%; width: min(46vw, 640px); height: auto; }
+
+  /* 5 research */
+  .f-nums { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 70px); margin: clamp(34px, 5vw, 60px) 0 0; padding: 0; list-style: none; }
+  .f-nums li { border-top: 2px solid var(--ink); padding-top: 18px; font-family: var(--serif); font-size: clamp(20px, 2.1vw, 30px); line-height: 1.25; }
+  .f-nums b { display: block; font-weight: 400; font-size: clamp(50px, 7.6vw, 112px); line-height: 1.05; white-space: nowrap; letter-spacing: -.03em; }
+
+  /* 6 four directions */
+  .f-paths { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.4vw, 48px); }
+  .f-paths li { border-top: 2px solid var(--f-ink); padding-top: 16px; font-size: calc(17px * var(--text-size)); line-height: 1.5; }
+  .f-paths li b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2.2vw, 31px); line-height: 1.15; margin-bottom: 10px; }
+  .f-paths li.on { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(120px, 230px) 1fr; gap: clamp(20px, 4vw, 60px); align-items: center; border: 0; padding-top: clamp(14px, 3vw, 40px); font-family: var(--serif); font-size: clamp(34px, 6.2vw, 88px); line-height: 1.02; letter-spacing: -.02em; }
+
+  /* 7 words, sketch, screen */
+  .f-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(28px, 4vw, 48px) 0 22px; }
+  .f-tabs button { font: 500 calc(15px * var(--text-size))/1 var(--sans); color: var(--f-ink); background: transparent; border: 1.5px solid var(--f-ink); border-radius: 999px; padding: 11px 18px; cursor: pointer; }
+  .f-tabs button[aria-pressed="true"] { background: var(--f-ink); color: #fff; }
+  .f-line { position: relative; margin-inline: calc(50% - 50vw); }
+  .f-line .phone-strip-track { display: flex; align-items: flex-end; gap: clamp(28px, 4vw, 60px); overflow-x: auto; padding: 4px max(var(--pad), calc(50vw - var(--maxw) / 2 + var(--pad))) 22px; scrollbar-width: thin; scrollbar-color: #0b303d transparent; cursor: grab; }
+  .f-grp { flex: none; } .f-grp[hidden] { display: none; }
+  .f-grp > p { font: 500 calc(14px * var(--text-size))/1 var(--sans); margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1.5px solid var(--f-ink); }
+  .f-grp > div { display: flex; align-items: center; gap: clamp(16px, 2vw, 30px); height: 330px; }
+  .fx .f-line .shot { flex: none; } .fx .f-line .shot img { width: auto; height: auto; max-height: 330px; max-width: none; }
+  .f-line .shot:not(.ph) img { height: 250px; } .fx .f-line .shot:not(.ph) img { height: 280px; }
+  .f-line.one .f-grp > p { display: none; } .f-line.one .f-grp > div { height: 470px; gap: clamp(24px, 4vw, 64px); } .fx .f-line.one .shot img { max-height: 470px; } .fx .f-line.one .shot:not(.ph) img { height: 400px; }
+  .f-line .shot:not(.ph), .f-map .shot, .f-pics .shot, .f-draw .shot { mix-blend-mode: multiply; }
+  .f-go { display: flex; gap: 8px; justify-content: flex-end; } .f-line.one + .f-go { visibility: hidden; }
+  .f-go button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--f-ink); background: none; color: var(--f-ink); font-size: 18px; cursor: pointer; }
+  .f-map img { display: block; width: 100%; height: auto; }
+  .f-map { margin: clamp(36px, 5vw, 64px) 0 0; }
+
+  /* 8-9 name and mark */
+  .f-pics { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px); align-items: center; margin-top: clamp(30px, 5vw, 60px); }
+  .f-mark { min-height: min(100vh, 900px); touch-action: pan-y; cursor: grab; user-select: none; }
+  .f-mark .f-sweep { position: absolute; inset: 0; transform: translateX(101%); }
+  .f-mark .container { display: grid; place-items: center; }
+  .f-mark .f-logo { width: min(78vw, 820px); height: auto; display: block; pointer-events: none; margin-top: -40px; }
+  .f-chips { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(30px, 6vh, 56px); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-inline: var(--pad); }
+  .f-chips button { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #0b303d; background: var(--c); cursor: pointer; padding: 0; transition: transform .3s, box-shadow .3s; }
+  .f-chips button[aria-pressed="true"] { transform: scale(1.12); box-shadow: 0 0 0 3px #fff, 0 0 0 6px #0b303d; }
+
+  /* 10 characters */
+  .f-play { display: block; min-height: 0; }
+  /* one line, standing on the same ground; --h is the height of each one, --r its width / height */
+  .f-stage { --u: min(15.6vw, 270px); display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 1.6vw, 26px); margin: clamp(40px, 6vw, 84px) calc(50% - 50vw) 0; }
+  .f-stage button { flex: none; width: calc(var(--u) * var(--h) * var(--r)); padding: 0; border: 0; background: none; cursor: grab; touch-action: pan-y; position: relative; transform: translate(var(--dx, 0px), var(--dy, 0px)); }
+  .f-stage button:active { cursor: grabbing; }
+  .f-stage img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+  .f-stage button.hop img { animation: f-hop .55s cubic-bezier(.3,.7,.3,1); }
+  @keyframes f-hop { 0%,100% { transform: none; } 30% { transform: translateY(-16%) rotate(-5deg); } 60% { transform: translateY(0) scale(1.06,.93); } 80% { transform: translateY(-5%) rotate(3deg); } }
+
+  /* pictures shared by several slides */
+  .fx .shot { margin: 0; width: auto; max-width: none; } .fx .shot .shot-media { background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none; cursor: zoom-in; overflow: visible; }
+  .fx .shot .shot-media::before, .fx .shot .shot-media::after { display: none; }
+  .fx .shot img { display: block; width: 100%; height: auto; }
+  .f-studies { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3.6vw, 56px); align-items: end; margin-top: clamp(40px, 6vw, 80px); }
+  .f-studies .f-cap { min-height: 6em; }
+
+  /* patterns */
+  .f-pats { padding: 0; } .f-pats > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .fx .f-pats .shot img { display: block; width: 100%; height: min(100vh, 900px); object-fit: cover; }
+
+  /* 11 critique */
+  .f-small h2 { font-size: clamp(24px, 2.6vw, 37px); margin-bottom: clamp(14px, 1.6vw, 22px); }
+  .f-quote { font-family: var(--serif); font-size: clamp(34px, 6vw, 88px); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 clamp(28px, 4vw, 54px); max-width: 13em; }
+  .f-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: space-between; gap: clamp(16px, 4vw, 60px); margin-top: clamp(36px, 5vw, 70px); }
+  .f-ba { position: relative; width: min(100%, 331px); margin: 0 auto; }
+  .f-ba img { display: block; width: 100%; height: auto; }
+  .f-ba .top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p, 50%)) 0 0); }
+  .f-ba::after { content: ""; position: absolute; top: 17%; height: 58%; left: var(--p, 50%); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35); pointer-events: none; }
+  .f-ba::before { content: "\2194"; position: absolute; z-index: 1; top: 46%; left: var(--p, 50%); width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: #fff; color: #0b303d; box-shadow: 0 0 0 1px rgba(0,0,0,.35); display: grid; place-items: center; font: 20px/1 var(--sans); pointer-events: none; }
+  .f-ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .f-ba:focus-within { outline: 2px solid currentColor; outline-offset: 8px; }
+
+  /* 12 the app */
+  .f-app .f-pat { position: absolute; inset: 0; background: url(src/work/folhas/slides/pattern.webp) center / 1296px 940px; opacity: .2; }
+  .f-device { position: relative; width: min(100%, 372px); margin: 0 auto; aspect-ratio: 331 / 704; }
+  .f-device img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .25s; }
+  .f-device img.on { opacity: 1; }
+  .f-device button { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 8px; }
+  .f-device button[hidden] { display: none; }
+  .f-device button:hover { background: rgba(255,255,255,.22); }
+  .f-page { position: absolute; left: 8.55%; top: 23.32%; width: 84.2%; height: 46.4%; overflow: hidden auto; scrollbar-width: none; cursor: grab; visibility: hidden; }
+  .f-page::-webkit-scrollbar { display: none; } .f-page.on { visibility: visible; } .f-page > div { position: relative; }
+  .f-device .f-page img { position: static; display: block; width: 100%; height: auto; opacity: 1; }
+  .f-device img.f-glass { inset: auto; left: 8.55%; top: 23.32%; width: 84.2%; height: 46.4%; pointer-events: none; }
+  .f-now { min-height: 3.9em; margin-bottom: 26px; }
+  .f-hint { display: inline-block; font-size: calc(15px * var(--text-size)); line-height: 1.4; margin: 0; background: #fff; border-radius: 999px; padding: 11px 20px; }
+  .f-credits { min-height: 0; } .f-credits .callout { background: none; border: 0; padding: 0; } .f-credits a { color: #fff; }
+
+  /* guide: a character marks where you are */
+  .f-guide { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .f-guide.show { opacity: 1; pointer-events: auto; }
+  .f-guide button { width: 34px; height: 24px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; position: relative; }
+  .f-guide i { width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 2px solid #0b303d; box-sizing: border-box; }
+  .f-guide img { display: none; width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 1px 3px rgba(0,0,0,.3)); }
+  .f-guide [aria-current="true"] { height: 46px; } .f-guide [aria-current="true"] i { display: none; } .f-guide [aria-current="true"] img { display: block; }
+  @media (max-width: 1280px) { .f-guide { display: none; } }
+
+  @media (max-width: 860px) {
+    .fs { min-height: 0; }
+    .f-two, .f-open .container { grid-template-columns: minmax(0, 1fr); }
+    .f-open { padding-top: 60px; } .f-open .back { top: -36px; } .f-open h1 img { width: 78%; }
+    .f-open .f-phone { width: 66%; justify-self: center; margin-bottom: -34%; }
+    .f-peek { position: static; width: 74%; margin: 34px auto -110px; display: block; }
+    .fs.has-peek { flex-direction: column; }
+    .f-nums { grid-template-columns: minmax(0, 1fr); }
+    .fs.f-mark { min-height: 480px; } .f-mark .f-logo { margin-top: -80px; }
+    .f-paths { grid-template-columns: minmax(0, 1fr); } .f-paths li.on { grid-template-columns: 96px 1fr; }
+    .f-studies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .f-pats > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fx .f-pats .shot img { height: 74vw; } .f-pats figure:last-child { grid-column: 1 / -1; }
+    .f-hint { border-radius: 16px; }
+    .f-line.one .f-grp > div { height: 380px; } .fx .f-line.one .shot img { max-height: 380px; } .fx .f-line.one .shot:not(.ph) img { height: 300px; }
+    .f-trio { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); }
+    .f-trio .shot { flex: 0 0 68%; scroll-snap-align: center; }
+    .f-pics .shot { grid-column: 1 / -1 !important; }
+    .f-stage { --u: 44vw; flex-wrap: wrap; gap: 26px 18px; padding-inline: var(--pad); }
+  }
+  @media (prefers-reduced-motion: reduce) { .f-open .f-pat, .f-stage button.hop img { animation: none; } }
 </style>
 
 
@@ -1577,7 +1733,7 @@ const PROJECTS = [
       { h: { en: "Research", pt: "Pesquisa" }, p: [
         { en: "I interviewed the PUC-Rio professors Ana Branco and Irina Aragão and a number of vegetarians, consulted organisations such as the Brazilian Vegetarian Society (SVB), Greenpeace, PETA, IVU and Instituto Nina Rosa, and organised the health, environmental and social arguments into tables and diagrams.", pt: "Entrevistei as professoras da PUC-Rio Ana Branco e Irina Aragão e diversos vegetarianos, consultei organizações como a Sociedade Vegetariana Brasileira (SVB), Greenpeace, PETA, IVU e Instituto Nina Rosa, e organizei os argumentos de saúde, meio ambiente e sociedade em tabelas e diagramas." }
       ], quote: { en: "15,000 litres of water per kilo of beef · Livestock feed equal to the calorie needs of 8.7 billion people. Figures from the Folhas research, 2011. Sources consulted include the Brazilian Vegetarian Society (SVB), IVU, PETA, the Vegetarian Society and VIVA.", pt: "15 mil litros de água por quilo de carne bovina · Ração animal equivalente às necessidades calóricas de 8,7 bilhões de pessoas. Dados da pesquisa do Folhas, 2011. Entre as fontes consultadas estão a Sociedade Vegetariana Brasileira (SVB), a IVU, a PETA, a Vegetarian Society e a VIVA." } },
-      { h: null, cards: [
+      { h: { en: "Ideation", pt: "Ideação" }, cards: [
         { en: "In-store merchandising: a better way to display vegetarian products, which were often placed next to the meat counter.", pt: "Merchandising: uma forma melhor de expor produtos vegetarianos, que muitas vezes ficavam ao lado do balcão de carnes." },
         { en: "Children's education: vegetarian information on gum wrappers, school supplies and toys.", pt: "Educação infantil: informação vegetariana em papéis de chiclete, material escolar e brinquedos." },
         { en: "Plate Score (Pontuação do Prato): a camera app that scores a meal by the variety of colours on the plate, ranked weekly among friends.", pt: "Pontuação do Prato: um app de câmera que pontua a refeição pela variedade de cores no prato, com ranking semanal entre amigos." },
@@ -1593,7 +1749,7 @@ const PROJECTS = [
         { en: "I first shortlisted English names that would read well in any app store, such as Vegwhere and S.O.S. Veg. As the project took shape around Brazil, I chose Folhas, Portuguese for leaves. The first logo grew from the idea of leaves over concrete: nature finding its way through the city, just as the app finds something natural to eat anywhere in it. It felt too heavy, so I drew a lighter, more personal mark, and the characters grew from it.", pt: "Primeiro listei nomes em inglês que funcionassem em qualquer loja de aplicativos, como Vegwhere e S.O.S. Veg. À medida que o projeto se definiu para o Brasil, escolhi Folhas. O primeiro logo nasceu da ideia de folhas sobre o concreto: a natureza abrindo caminho na cidade, assim como o aplicativo encontra algo natural para comer em qualquer lugar dela. Ele ficou pesado demais; desenhei então uma marca mais leve e pessoal, e dela nasceram os personagens." }
       ] },
       { h: { en: "The characters", pt: "Os personagens" }, p: [
-        { en: "The characters are the heart of Folhas' identity. From the cherry mascot came a whole family — onigiri, croissant, tomato, seed and a little turnip — drawn under a single rule: flat colours and an outline, nothing more. In the app, each restaurant on the list is marked by a character, giving personality to what would otherwise be a plain list.", pt: "Os personagens são o coração da identidade do Folhas. Da cereja-mascote nasceu uma família inteira — onigiri, croissant, tomate, semente e nabinho —, desenhada sob uma única regra: cores chapadas e contorno, nada mais. No aplicativo, cada restaurante da lista é marcado por um personagem, o que dá personalidade ao que seria uma lista comum." }
+        { en: "The characters are the heart of Folhas' identity. From the little turnip mascot came a whole family — onigiri, croissant, tomato, seed and cherries — drawn under a single rule: flat colours and an outline, nothing more. In the app, each restaurant on the list is marked by a character, giving personality to what would otherwise be a plain list.", pt: "Os personagens são o coração da identidade do Folhas. Do nabinho-mascote nasceu uma família inteira — onigiri, croissant, tomate, semente e cerejas —, desenhada sob uma única regra: cores chapadas e contorno, nada mais. No aplicativo, cada restaurante da lista é marcado por um personagem, o que dá personalidade ao que seria uma lista comum." }
       ] },
       { h: { en: "The critique that changed it", pt: "A crítica que mudou tudo" }, p: [
         { en: "My first layout followed the logo literally: a concrete texture while searching, a leaf texture once a place was found. The critique was fair: it was a new skin on the standard iPhone list. I rethought the list as a mesa posta, a table set for a meal, where each dish links to its restaurant and users fill the plates with photos of what they ate. A later review showed the background patterns hurt legibility, so I softened them.", pt: "Meu primeiro layout seguia o logo ao pé da letra: textura de concreto durante a busca, textura de folhas quando um lugar era encontrado. A crítica foi justa: era só uma pele nova sobre a lista padrão do iPhone. Repensei a lista como uma mesa posta, em que cada prato leva ao seu restaurante e os usuários preenchem os pratos com fotos do que comeram. Numa revisão seguinte, as estampas de fundo prejudicavam a leitura, e eu as suavizei." }
@@ -1603,7 +1759,7 @@ const PROJECTS = [
         { en: "A semester later, I developed Folhas into a business plan: a SWOT analysis, a marketing plan, a three-person team (director, designer and programmer) and a revenue model based on paid downloads and advertising. The market case rested on two figures from the time: 9% of Brazilians called themselves vegetarian, and 14% owned a smartphone.", pt: "Um semestre depois, transformei o Folhas num plano de negócio: análise SWOT, plano de marketing, uma equipe de três funções (diretor, designer e programador) e um modelo de receita baseado em downloads pagos e publicidade. O mercado se apoiava em dois números da época: 9% dos brasileiros se declaravam vegetarianos, e 14% tinham smartphone." }
       ] }
     ],
-    credits: { en: "Research, UX, identity, illustration and business plan: Chico Morais · Interviews: Ana Branco and Irina Aragão (PUC-Rio), and vegetarian interviewees. With thanks to my friends Isabella Xavier and Melissa Ribeiro.", pt: "Pesquisa, UX, identidade, ilustração e plano de negócio: Chico Morais · Entrevistas: Ana Branco e Irina Aragão (PUC-Rio) e vegetarianos entrevistados. Agradeço às minhas amigas Isabella Xavier e Melissa Ribeiro." },
+    credits: { en: "Research, UX, identity, illustration and business plan: Chico Morais · Interviews: Ana Branco and Irina Aragão (PUC-Rio), and vegetarian interviewees. The characters were drawn by hand, and the app is Chico Morais's own design from 2011. With thanks to my friends Isabella Xavier and Melissa Ribeiro.", pt: "Pesquisa, UX, identidade, ilustração e plano de negócio: Chico Morais · Entrevistas: Ana Branco e Irina Aragão (PUC-Rio) e vegetarianos entrevistados. Os personagens foram desenhados à mão, e o aplicativo é design original de Chico Morais, de 2011. Agradeço às minhas amigas Isabella Xavier e Melissa Ribeiro." },
     motif: "frame",
     palette: ["#3c6e47", "#e9c46a", "#f6f2e6"]
   },
@@ -2229,7 +2385,7 @@ const SHOTS = {
       { s: 6, u: "src/work/folhas/logo-sketch-rabs.jpg", ar: "521/707", maxw: "420px", c: { en: "Sketchbook: the globe", pt: "Caderno: o globo" }, k: "sketch", w: "trio" },
       { s: 6, u: "src/work/folhas/logo-study.jpg", c: { en: "Studies for a lighter mark", pt: "Estudos para uma marca mais leve" }, k: "sketch", w: "pair" },
       { s: 6, u: "src/work/folhas/logo-marks.jpg", c: { en: "The final mark.", pt: "A marca final." }, k: "grid" },
-      { s: 7, u: "src/work/folhas/characters-dev.jpg", c: { en: "Developing the characters.", pt: "O desenvolvimento dos personagens." }, k: "sketch", w: "wide" },
+      { s: 7, u: "src/work/folhas/characters-dev.jpg", c: { en: "Sketchbook: Developing the characters.", pt: "Caderno: O desenvolvimento dos personagens." }, k: "sketch", w: "wide" },
       { s: 7, u: "src/work/folhas/cut-onigiri.png", ar: "800/597", c: { en: "Here I was choosing the design of the eyes", pt: "Aqui eu estava escolhendo o design dos olhos" }, k: "grid", clear: true, w: "chars" },
       { s: 7, u: "src/work/folhas/cut-nabinho.png", ar: "800/378", c: { en: "Fill study. Whether the characters would have shadow and lighting or flat colours.", pt: "Estudo do preenchimento. Se os personagens teriam sombra e iluminação ou se seriam cores chapadas." }, k: "grid", clear: true, w: "chars" },
       { s: 7, u: "src/work/folhas/cut-crossaint.png", ar: "800/580", c: { en: "I also tried variations with and without outline.", pt: "Também experimentei variações com e sem linha de contorno." }, k: "grid", clear: true, w: "chars" },
@@ -2817,7 +2973,181 @@ function wireToTop() {
   update();
 }
 
+/* ===== Folhas as slides =====
+   All text is read from PROJECTS (the same text as the current page) and the captions from SHOTS. */
+const F_IMG = "src/work/folhas/slides/";
+const F_COL = ["#6fbe44", "#f19252", "#81d4f1", "#8659a5", "#dc489a", "#f0e130", "#e9f1be", "#f6f7f8"];
+function viewFolhas(p) {
+  const S = p.sections, set = SHOTS[p.slug].items;
+  const T = (si) => esc(LL(S[si].p[0])), H = (si) => "<h2 class='reveal'>" + esc(LL(S[si].h)) + "</h2>";
+  const sent = (si) => LL(S[si].p[0]).replace(/([a-zà-ÿ)])\.\s+(?=[A-ZÀ-Þ])/g, "$1.\n").split("\n").map((s) => esc(s)); // a new sentence starts after a small letter + full stop, so "S.O.S. Veg" stays whole
+  const shot = (name) => set.filter((x) => x.u.indexOf("/" + name + ".") > -1)[0];
+  const AR = { "logo-study": "1400/1105", "characters-dev": "1200/808" }; // so the page does not jump while pictures load
+  const PH = /^(map-screen|appl-.*|layout-.*|pattern-before)$/, pic = (name) => PH.test(name) ? F_IMG + "ph-" + name + ".webp" : shot(name).u;   // phones whose reflection fades out
+  const fig = (name, cls, style, nocap, src) => { const s = shot(name); return '<figure class="shot reveal ' + (cls || "") + '"' + (style ? ' style="' + style + '"' : "") + '><div class="shot-media"><img src="' + (src || pic(name)) + '"' + (!src && (AR[name] || s.ar) ? ' style="aspect-ratio:' + (AR[name] || s.ar) + '"' : "") + ' alt="' + esc(LL(s.c)) + '" loading="lazy" decoding="async"></div>' + (nocap ? "" : '<figcaption class="f-cap">' + esc(LL(s.c)) + "</figcaption>") + "</figure>"; };
+  const ch = (name, cls) => '<img class="' + (cls || "f-ch") + '" src="' + F_IMG + "c-" + name + '.webp" alt="" decoding="async">';
+  const slide = (cls, who, html, attr) => '<section class="fs ' + cls + '" data-who="' + who + '"' + (attr || "") + '><div class="container">' + html + "</div></section>";
+
+  /* 1 opening: the Behance slide */
+  const open = '<section class="fs blue f-open" data-who="nabinho"><div class="f-pat" aria-hidden="true"></div><div class="container"><a class="back" href="#/work">' + esc(L("← All work", "← Todos os trabalhos")) + "</a><div>" +
+    '<h1><img src="' + F_IMG + 'logo.webp" alt="' + esc(projTitle(p)) + '"></h1><p class="f-sub">' + esc(LL(p.subtitle)) + '</p><p class="f-year">' + esc(p.year) + "</p></div>" +
+    '<figure class="shot f-phone"><div class="shot-media"><img src="' + F_IMG + 'phone-hero.webp" alt="' + esc(LL(shot("final-splash").c)) + '"></div></figure></div></section>';
+
+  /* 2 what it is */
+  const row = (k, v) => '<div class="meta-row"><div class="meta-k">' + esc(k) + '</div><div class="meta-v">' + esc(v) + "</div></div>";
+  const what = slide("", "nabinho", '<p class="f-big reveal">' + esc(LL(p.oneliner)) + '</p>') +
+    slide("navy f-band", "nabinho", '<div class="meta-grid reveal">' + row(L("Role", "Função"), LL(p.roles)) + row(L("Context", "Contexto"), LL(p.context)) + "</div>");
+
+  /* 3 where it started, 4 a peaceful approach */
+  const s0 = sent(0);
+  const start = slide("cream", "cereja", '<div class="f-two"><div>' + H(0) + '<p class="f-txt reveal">' + s0[0] + '</p><p class="f-big reveal">' + s0.slice(1, -1).join(" ") + '</p><p class="f-txt reveal">' + s0[s0.length - 1] + '</p></div><div class="reveal">' + ch("cereja") + "</div></div>");
+  const peace = '<section class="fs green has-peek" data-who="onigiri"><div class="container">' + H(1) + '<p class="f-big reveal" style="max-width:17em">' + T(1) + "</p></div>" + ch("onigiri", "f-peek") + "</section>";
+
+  /* 5 research: the two figures, large */
+  const q = LL(S[2].quote), cut = q.indexOf(" · "), end = q.indexOf(". ", cut), n1 = q.slice(0, cut), n2 = q.slice(cut + 3, end + 1), src = q.slice(end + 2);
+  const m1 = n1.match(/^(15,000|15 mil)\s(.*)$/), m2 = n2.match(/^(.*?)(8[.,]7 (?:billion|bilhões))(.*)$/);
+  const research = slide("orange", "semente", H(2) + '<p class="f-txt reveal" style="max-width:66ch">' + T(2) + '</p><ul class="f-nums reveal"><li>' + (m1 ? "<b>" + esc(m1[1]) + "</b> " + esc(m1[2]) : esc(n1)) + "</li><li>" + (m2 ? esc(m2[1]) + "<b>" + esc(m2[2]) + "</b>" + esc(m2[3]) : esc(n2)) + '</li></ul><p class="f-cap reveal" style="max-width:90ch;margin-top:28px">' + esc(src) + "</p>");
+
+  /* 6 four directions, one chosen */
+  const cards = S[3].cards.map((c) => LL(c)), split = (t) => { const i = t.indexOf(": "); return "<b>" + esc(t.slice(0, i)) + "</b>" + esc(t.slice(i + 2)); };
+  const paths = slide("yellow", "tomate", H(3) + '<ul class="f-paths">' + cards.slice(0, 3).map((c) => '<li class="reveal">' + split(c) + "</li>").join("") + '<li class="on reveal">' + ch("tomate") + "<span>" + esc(cards[3]) + "</span></li></ul>");
+  const s4 = sent(4);
+  const chance = slide("purple", "semente", '<div class="f-two"><div>' + H(4) + '<p class="f-big reveal">' + s4[0] + '</p><p class="f-txt reveal">' + s4.slice(1).join(" ") + '</p></div><div class="reveal" style="max-width:330px;margin:0 auto">' + ch("semente") + "</div></div>");
+
+  /* 7 every screen: in words, sketched, drawn */
+  const B = [[L("Home", "Início"), ["screen-words", "wireframe-home"]], [L("Map", "Mapa"), ["doc-map", "wireframe-map", "map-screen"]], [L("List", "Lista"), ["doc-list", "wireframe-list", "appl-list"]],
+    [L("Details", "Detalhes"), ["wireframe-local", "appl-detail-top", "appl-detail-bottom"]], [L("Filter", "Filtro"), ["doc-info", "appl-filter", "appl-filter-picked"]], [L("Suggest", "Sugerir"), ["appl-suggest", "appl-suggest-filled"]]];
+  const s5 = sent(5);
+  const structure = slide("white", "croissant", H(5) + '<p class="f-big reveal">' + s5[2] + '</p><p class="f-txt reveal">' + s5.slice(0, 2).join(" ") + " " + s5.slice(3).join(" ") + "</p>" +
+    '<div class="f-tabs" role="group">' + B.concat([[L("All", "Todas")]]).map((b, i) => '<button type="button" aria-pressed="' + (i === 1) + '">' + esc(b[0]) + "</button>").join("") + "</div>" +
+    '<div class="f-line one"><div class="phone-strip-track" tabindex="0">' + B.map((b, i) => '<div class="f-grp"' + (i === 1 ? "" : " hidden") + "><p>" + esc(b[0]) + "</p><div>" + b[1].map((n) => { const s = shot(n); return '<figure class="shot' + (n.indexOf("appl") === 0 || n === "map-screen" ? " ph" : "") + '"><div class="shot-media"><img src="' + pic(n) + '" alt="' + esc(LL(s.c)) + '"></div></figure>'; }).join("") + "</div></div>").join("") + "</div></div>" +
+    '<div class="f-go"><button type="button" data-go="-1" aria-label="' + esc(L("Previous", "Anterior")) + '">←</button><button type="button" data-go="1" aria-label="' + esc(L("Next", "Próximo")) + '">→</button></div>' +
+    '<div class="f-map">' + fig("sitemap") + "</div>");
+
+  /* 8 name and mark, 9 the mark in eight colours */
+  const s6 = sent(6);
+  const name = slide("cream", "nabinho", '<div class="f-two"><div>' + H(6) + '<p class="f-txt reveal">' + s6[0] + "</p></div>" + fig("logo-first") + '</div><p class="f-big reveal" style="margin-top:clamp(36px,5vw,64px)">' + s6[1] + '</p><p class="f-txt reveal">' + s6.slice(2).join(" ") + '</p><div class="f-pics">' +
+    fig("logo-sketch-b", "", "grid-column:1/6") + fig("logo-sketch-rabs", "", "grid-column:6/9") + fig("logo-sketch-c", "", "grid-column:9/13") + fig("logo-study", "", "grid-column:4/10") + "</div>");
+  const mark = '<section class="fs f-mark" data-who="nabinho" style="background:' + F_COL[0] + '"><div class="f-sweep" aria-hidden="true"></div><div class="container"><img class="f-logo" src="' + F_IMG + 'logo.webp" alt="' + esc(LL(shot("logo-marks").c)) + '" draggable="false"></div><div class="f-chips" role="group" aria-label="' + esc(L("Background colour", "Cor de fundo")) + '">' +
+    F_COL.map((c, i) => '<button type="button" style="--c:' + c + '" aria-pressed="' + (i === 0) + '" aria-label="' + (i + 1) + '"></button>').join("") + "</div></section>";
+
+  /* 10 the characters: drag them */
+  const P = [["onigiri", .74, 1.104], ["tomate", .86, .984], ["semente", 1.1, .63], ["nabinho", .92, .993], ["cereja", 1, 1.01], ["croissant", .6, 1.469]];
+  const NAMES = { cereja: L("Cherry", "Cereja"), onigiri: "Onigiri", tomate: L("Tomato", "Tomate"), croissant: "Croissant", semente: L("Seed", "Semente"), nabinho: L("Turnip", "Nabinho") };
+  const s7 = sent(7);
+  const chars = slide("blue f-play", "onigiri", H(7) + '<p class="f-big reveal">' + s7.slice(0, 2).join(" ") + '</p><div class="f-stage">' + P.map((c) => '<button type="button" aria-label="' + esc(NAMES[c[0]]) + '" style="--h:' + c[1] + ";--r:" + c[2] + '"><img src="' + F_IMG + "c-" + c[0] + '.webp" alt="" draggable="false"></button>').join("") + "</div>");
+  const studies = slide("green", "croissant", '<p class="f-txt reveal">' + s7.slice(2).join(" ") + '</p><div class="f-studies">' + fig("cut-onigiri", "", "", false, F_IMG + "p-onigiri.webp") + fig("cut-nabinho", "", "", false, F_IMG + "p-nabinho.webp") + fig("cut-crossaint", "", "", false, F_IMG + "p-croissant.webp") + fig("cut-moldura", "", "", false, F_IMG + "p-moldura.webp") + "</div>");
+  const pats = '<section class="fs f-pats" data-who="cereja"><div>' + fig("pat-cereja", "", "", true) + fig("pat-full", "", "", true) + fig("pat-crossaint", "", "", true) + "</div></section>";
+  const sheet = slide("yellow f-draw", "tomate", fig("characters-dev"));
+
+  /* 11 the critique */
+  const s8 = sent(8);
+  const critique = slide("plum f-small", "cereja", H(8) + '<p class="f-quote reveal">' + esc(LL(S[8].quote)) + '</p><p class="f-txt reveal">' + T(8) + '</p><div class="f-trio">' + fig("layout-concrete") + fig("layout-leaves") + fig("pattern-before") + "</div>");
+  const ba = shot("juice-mid-top");
+  const soften = slide("", "cereja", '<div class="f-two"><p class="f-big reveal">' + esc(LL(ba.c)) + '</p><div class="f-ba"><img src="' + F_IMG + 'a-sucos.webp" alt=""><img class="top" src="' + F_IMG + 'a-sucos-loud.webp" alt=""><input type="range" min="8" max="92" value="50" aria-label="' + esc(LL(ba.c)) + '"></div></div>');
+
+  /* 12 the app: the original screens, linked together */
+  const app = '<section class="fs blue f-app" data-who="tomate"><div class="f-pat" aria-hidden="true"></div><div class="container"><div class="f-two"><div>' + H(9) + '<p class="f-big f-now" aria-live="polite"></p><p class="f-hint">' + esc(L("Tap the phone: open a restaurant, scroll, go to the map.", "Toque no celular: abra um restaurante, role a tela, vá ao mapa.")) + '</p></div><div class="f-device">' +
+    ["splash", "list", "belles", "sucos", "map"].map((n, i) => '<img src="' + F_IMG + (n === "belles" || n === "sucos" ? "r-" : "a-") + n + '.webp" alt="" loading="lazy" data-s="' + n + '"' + (i ? "" : ' class="on"') + ">").join("") +
+    [["belles", "Toutes les Belles", 66.2], ["sucos", "Todos os Sucos", 68]].map((r) => '<div class="f-page" data-s="' + r[0] + '" tabindex="0" role="region" aria-label="' + r[1] + '"><div><img src="' + F_IMG + "s-" + r[0] + '.webp" alt="" loading="lazy" draggable="false"><button type="button" class="f-tomap" style="left:0;width:53%;top:' + r[2] + '%;height:3.6%" aria-label="' + esc(L("Show on the map", "Mostrar no mapa")) + '"></button></div></div>').join("") +
+    '<img class="f-glass" src="' + F_IMG + 'r-glass.webp" alt=""></div></div></div></section>';
+
+  /* 13 business, 14 credits */
+  const business = slide("white", "semente", '<div class="f-two"><div>' + H(10) + '<p class="f-txt reveal">' + T(10) + "</p></div>" + fig("swot-transparent") + "</div>");
+  const credits = slide("navy f-credits", "nabinho", '<div class="callout"><h4>' + esc(L("Credits", "Créditos")) + "</h4><p>" + esc(LL(p.credits)) + '</p></div><p class="f-cap" style="margin-top:26px"><a href="projects/folhas/">' + esc(L("One-page summary →", "Resumo em uma página →")) + "</a></p>");
+
+  const idx = PROJECTS.indexOf(p), next = PROJECTS[(idx + 1) % PROJECTS.length], prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+  const pager = '<div class="container band"><div class="pager">' + pagerLink("#/work/" + prev.slug, L("← Previous", "← Anterior"), projTitle(prev), projectCoverUrl(prev), false, null, projectCoverDarkUrl(prev)) + pagerLink("#/work/" + next.slug, L("Next →", "Próximo →"), projTitle(next), projectCoverUrl(next), true, null, projectCoverDarkUrl(next)) + "</div></div>";
+  return '<div class="fx">' + open + what + start + peace + research + paths + chance + structure + name + mark + chars + sheet + studies + pats + critique + soften + app + business + credits + '<nav class="f-guide" aria-label="' + esc(L("Slides", "Slides")) + '"></nav></div>' + pager;
+}
+
+let folhasOff = null;   // stops the listeners of the last visit
+function wireFolhas(view) {
+  if (folhasOff) { folhasOff.abort(); folhasOff = null; }
+  const fx = view.querySelector(".fx"); if (!fx) return;
+  folhasOff = new AbortController(); const live = { signal: folhasOff.signal };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const all = (s, r) => Array.prototype.slice.call((r || fx).querySelectorAll(s));
+
+  /* structure: filter the line of pictures; drag it, scroll it or use the arrows */
+  const line = fx.querySelector(".f-line"), track = line.firstElementChild, grps = all(".f-grp"), tabs = all(".f-tabs button");
+  tabs.forEach((t, i) => t.addEventListener("click", () => { tabs.forEach((x) => x.setAttribute("aria-pressed", x === t)); const every = i === grps.length; line.classList.toggle("one", !every); grps.forEach((g, k) => { g.hidden = !every && k !== i; }); track.scrollLeft = 0; }));
+  all(".f-go button").forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: +b.dataset.go * innerWidth * .7, behavior: calm ? "auto" : "smooth" })));
+  let hold = null, slid = false;
+  track.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { hold = { x: e.clientX, l: track.scrollLeft }; slid = false; } });
+  window.addEventListener("pointermove", (e) => { if (!hold) return; if (Math.abs(e.clientX - hold.x) > 6) slid = true; if (slid) track.scrollLeft = hold.l - (e.clientX - hold.x); }, live);
+  window.addEventListener("pointerup", () => { hold = null; }, live);
+  track.addEventListener("dragstart", (e) => e.preventDefault());
+  track.addEventListener("click", (e) => { if (slid) { e.stopPropagation(); e.preventDefault(); slid = false; } }, true);
+
+  /* The new colour swipes across the slide. It changes by itself until someone clicks a colour or swipes. */
+  const mark = fx.querySelector(".f-mark"), sweep = mark.querySelector(".f-sweep"), chips = all(".f-chips button"); let at = 0, busy = null, timer = null;
+  const paintMark = (n, dir) => {
+    n = (n + chips.length) % chips.length; if (n === at) return; dir = dir || (n > at ? 1 : -1);
+    if (busy) { busy.cancel(); mark.style.background = F_COL[at]; }
+    at = n; chips.forEach((x, i) => x.setAttribute("aria-pressed", i === n));
+    if (calm || !sweep.animate) { mark.style.background = F_COL[n]; return; }
+    sweep.style.background = F_COL[n];
+    busy = sweep.animate([{ transform: "translateX(" + dir * 101 + "%)" }, { transform: "none" }], { duration: 720, easing: "cubic-bezier(.7,0,.2,1)" });
+    busy.onfinish = () => { mark.style.background = F_COL[n]; busy = null; };
+  };
+  const stopAuto = () => { clearInterval(timer); timer = "off"; };
+  chips.forEach((b, i) => b.addEventListener("click", () => { stopAuto(); paintMark(i); }));
+  let sx = null;
+  mark.addEventListener("pointerdown", (e) => { sx = e.target.closest(".f-chips") ? null : e.clientX; });
+  mark.addEventListener("pointerup", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 40) { stopAuto(); paintMark(at + (e.clientX < sx ? 1 : -1), e.clientX < sx ? 1 : -1); } sx = null; });
+  live.signal.addEventListener("abort", () => clearInterval(timer));
+  if (!calm) new IntersectionObserver((en) => { if (timer === "off") return; clearInterval(timer); timer = en[0].isIntersecting ? setInterval(() => { if (!mark.isConnected) return clearInterval(timer); paintMark(at + 1, 1); }, 2400) : null; }, { threshold: .5 }).observe(mark);
+
+  /* characters: drag, or tap to make them hop */
+  const stage = fx.querySelector(".f-stage"); let top = 1;
+  all("button", stage).forEach((b) => {
+    let from = null, moved = false;
+    let dx = 0, dy = 0;
+    b.addEventListener("pointerdown", (e) => { from = { x: e.clientX - dx, y: e.clientY - dy, sx: e.clientX, sy: e.clientY }; moved = false; b.style.zIndex = ++top; b.setPointerCapture(e.pointerId); });
+    b.addEventListener("pointermove", (e) => { if (!from) return; if (Math.abs(e.clientX - from.sx) + Math.abs(e.clientY - from.sy) > 5) moved = true; if (!moved) return; dx = e.clientX - from.x; dy = e.clientY - from.y; b.style.setProperty("--dx", dx + "px"); b.style.setProperty("--dy", dy + "px"); });
+    ["pointerup", "pointercancel"].forEach((n) => b.addEventListener(n, () => { from = null; }));
+    b.addEventListener("click", () => { if (moved) return; b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop"); });
+  });
+
+  /* before and after */
+  const ba = fx.querySelector(".f-ba"), range = ba.querySelector("input");
+  range.addEventListener("input", () => ba.style.setProperty("--p", range.value + "%"));
+
+  /* the app: areas are in % of the phone picture */
+  const dev = fx.querySelector(".f-device"), now = fx.querySelector(".f-now");
+  const cap = (n) => LL(SHOTS.folhas.items.filter((x) => x.u.indexOf("/" + n + ".") > -1)[0].c);
+  const C = { splash: cap("final-splash"), list: cap("final-list"), belles: cap("final-detail"), sucos: cap("juice-scrolled"), map: cap("mapa-transparent") };
+  const lab = { list: L("List", "Lista"), map: L("Map", "Mapa"), back: L("Back to the list", "Voltar à lista"), open: L("Open the app", "Abrir o aplicativo") };
+  const bar = [["map", 29, 69.5, 14, 6.5, lab.map], ["list", 45, 69.5, 13, 6.5, lab.list]], back = ["list", 11, 18.6, 14, 4.8, lab.back];
+  const Z = { splash: [["list", 8.5, 16, 84, 59, lab.open]], list: [["belles", 8.5, 40.5, 84, 9, "Toutes les Belles"], ["sucos", 8.5, 50.5, 84, 9, "Todos os Sucos"]].concat(bar),
+    belles: [back].concat(bar), sucos: [back].concat(bar), map: bar };
+  const pages = all(".f-page", dev);
+  pages.forEach((g) => {   // wheel and touch scroll by themselves; this adds dragging with the mouse
+    let y = null, far = false;
+    g.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { y = { at: e.clientY, top: g.scrollTop }; far = false; } });
+    window.addEventListener("pointermove", (e) => { if (!y) return; if (Math.abs(e.clientY - y.at) > 5) far = true; if (far) g.scrollTop = y.top - (e.clientY - y.at); }, live);
+    window.addEventListener("pointerup", () => { y = null; }, live);
+    g.querySelector(".f-tomap").addEventListener("click", (e) => { if (!far) go("map", e.detail === 0); });
+  });
+  const go = (n, focus) => {
+    all("img[data-s], .f-page", dev).forEach((i) => i.classList.toggle("on", i.dataset.s === n)); all("button:not(.f-tomap)", dev).forEach((b) => b.remove()); pages.forEach((g) => { g.scrollTop = 0; });
+    dev.querySelector(".f-glass").classList.toggle("on", n === "belles" || n === "sucos"); now.textContent = C[n];
+    Z[n].forEach((z) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", z[5]); b.style.cssText = "left:" + z[1] + "%;top:" + z[2] + "%;width:" + z[3] + "%;height:" + z[4] + "%"; b.addEventListener("click", (e) => go(z[0], e.detail === 0)); dev.appendChild(b); });
+    if (focus) (dev.querySelector(".f-page.on") || dev.querySelector("button:not(.f-tomap)")).focus();
+  };
+  go("splash");
+
+  /* guide */
+  const slides = all(".fs"), guide = fx.querySelector(".f-guide");
+  guide.innerHTML = slides.map((s, i) => '<button type="button" aria-label="' + (i + 1) + '"><i></i><img src="' + F_IMG + "c-" + s.dataset.who + '.webp" alt=""></button>').join("");
+  const dots = all("button", guide); dots.forEach((d, i) => d.addEventListener("click", () => slides[i].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
+  const paint = () => { if (!guide.isConnected) { window.removeEventListener("scroll", paint); return; } const mid = innerHeight / 2; let k = 0; slides.forEach((s, i) => { if (s.getBoundingClientRect().top <= mid) k = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === k)); const r = fx.getBoundingClientRect(); guide.classList.toggle("show", r.bottom > mid && scrollY > 120); };
+  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); paint();
+}
+
 function viewProject(slug) {
+  if (slug === "folhas") return viewFolhas(bySlug(slug));   // its own page, as slides
   if (OLD_SLUGS[slug] && !bySlug(slug)) {
     const to = OLD_SLUGS[slug];
     setTimeout(() => { location.hash = to; }, 0);
@@ -4420,6 +4750,7 @@ function route() {
   wireMarquee(view);
   wireMX(view);
   wireBP(view);
+  wireFolhas(view);
   wireLightbox();
   wireDeck();
   wireLoopVideos(view);
