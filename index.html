@@ -1254,15 +1254,13 @@
   .m-steps button { flex: 1; min-height: 0; border: 0; padding: 0; background: none; cursor: inherit; } .m-steps button:focus-visible { outline: 3px solid #38180e; }
   .m-guide .m-here { position: absolute; z-index: 2; width: 68px; max-width: none; height: auto; transform: translate(-51%, -84%); pointer-events: none; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff); }
   @media (max-width: 1280px), (max-height: 560px) { .m-guide { display: none; } }
-  /* phones: the same guide turned 90 degrees. Her neck lies along the bottom of the screen, her head at the right end, and Tico slides towards it */
+  /* phones: her neck lies along the bottom of the screen and Tico slides along it. Only Tico moves; nothing here is redrawn while scrolling */
   @media (max-width: 860px) {
-    .m-guide { display: block; left: max(0px, calc(50% - 253px)); right: max(0px, calc(50% - 253px)); top: auto; bottom: 0; width: auto; height: 38px; transform: translateY(110px); transition: transform .35s, opacity .3s; } .m-guide.show { transform: none; }
-    .m-steps { position: absolute; left: 0; right: 115px; top: 1px; bottom: 0; width: auto; height: 37px; margin: 0; padding: 0 4px 0 28px; flex-direction: row; background: none; touch-action: pan-y; }
-    .m-steps::before { content: ""; position: absolute; left: 100%; top: 0; width: 37px; height: 390px; background: url(src/work/maite/slides/neck-tall.webp) top / 37px 390px no-repeat; transform-origin: 0 0; transform: rotate(90deg); pointer-events: none; }
-    .m-steps button { position: relative; }
-    .m-guide .top { position: absolute; right: 23px; bottom: -11px; width: 92px; transform: rotate(90deg); pointer-events: none; }
-    .m-guide .m-here { width: 50px; top: auto; bottom: 10px; transform: translateX(-50%); touch-action: pan-y; } .m-guide.show .m-here { pointer-events: auto; }
-    body:has(.m-guide.show) .to-top-float { bottom: 104px; }
+    .m-guide { display: block; left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 38px; filter: none; opacity: 1; transform: translateY(110px); transition: transform .35s; } .m-guide.show { transform: none; }
+    .m-guide .top { display: none; }
+    .m-steps { position: absolute; inset: 0; width: auto; height: auto; margin: 0; padding: 0 34px; flex-direction: row; background: url(src/work/maite/slides/guide-neck.webp) right center / cover no-repeat; touch-action: pan-y; }
+    .m-guide .m-here { content: url(src/work/maite/slides/guide-tico.webp); left: 0; top: auto; bottom: 6px; width: 58px; margin-left: -29px; filter: none; transform: none; will-change: transform; touch-action: pan-y; } .m-guide.show .m-here { pointer-events: auto; }
+    body:has(.m-guide.show) .to-top-float { bottom: 74px; }
   }
 
   @media (max-width: 860px) {
@@ -1469,9 +1467,9 @@
   @media (max-width: 1280px), (max-height: 560px) { .tp-guide { display: none; } }
   /* phones: the border of slices lies along the bottom of the screen and the cushion moves to the right */
   @media (max-width: 860px) {
-    .tp-guide { display: block; left: 0; right: 0; top: auto; bottom: -3px; width: auto; height: 42px; transform: translateY(70px); transition: transform .35s, opacity .3s; } .tp-guide.show { transform: none; }
+    .tp-guide { display: block; left: 0; right: 0; top: auto; bottom: -3px; width: auto; height: 42px; filter: none; opacity: 1; transform: translateY(70px); transition: transform .35s; } .tp-guide.show { transform: none; }
     .tp-steps { width: auto; height: 100%; padding: 0 26px; flex-direction: row; background: url(src/work/tapete/slides/border.webp) center top / auto 100% repeat-x; touch-action: pan-y; }
-    .tp-here { top: 50%; width: 34px; height: 34px; touch-action: pan-y; } .tp-guide.show .tp-here { pointer-events: auto; }
+    .tp-here { left: 0; top: 4px; width: 34px; height: 34px; margin-left: -17px; transform: none; will-change: transform; touch-action: pan-y; } .tp-guide.show .tp-here { pointer-events: auto; }
     body:has(.tp-guide.show) .to-top-float { bottom: 58px; }
   }
 
@@ -3624,8 +3622,28 @@ function wireMaite(view) {
   guide.addEventListener("pointerdown", (e) => { pull = flat.matches ? e.clientX : e.clientY; pulled = false; });
   window.addEventListener("pointermove", (e) => { if (pull === null) return; if (Math.abs((flat.matches ? e.clientX : e.clientY) - pull) > 4) pulled = true; if (!pulled) return; const r = steps.getBoundingClientRect(), b = lane(), s = span(); window.scrollTo({ top: s.top + s.len * Math.max(0, Math.min(1, flat.matches ? (e.clientX - b.left) / b.width : (e.clientY - r.top) / r.height)), behavior: "instant" }); }, live);
   window.addEventListener("pointerup", () => { pull = null; }, live); window.addEventListener("pointercancel", () => { pull = null; }, live);
-  const paint = () => { const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; if (flat.matches) { const b = lane(); mark.style.top = ""; mark.style.left = b.pad + b.width * k + "px"; dots.forEach((d, i) => { d.style.flexGrow = slides[i].offsetHeight; }); } else { mark.style.top = steps.offsetTop + steps.offsetHeight * (.02 + k * .98) + "px"; mark.style.left = steps.offsetLeft + steps.offsetWidth / 2 + "px"; dots.forEach((d) => { d.style.flexGrow = ""; }); } let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === n)); guide.classList.toggle("show", mx.getBoundingClientRect().bottom > (flat.matches ? innerHeight : mid) && scrollY > 120); };
-  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); window.addEventListener("resize", paint, live); paint();
+  const across = guideAcross(mx, guide, steps, mark, slides, dots);
+  const paint = () => { if (flat.matches) return across.paint(); const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; { mark.style.transform = ""; mark.style.top = steps.offsetTop + steps.offsetHeight * (.02 + k * .98) + "px"; mark.style.left = steps.offsetLeft + steps.offsetWidth / 2 + "px"; dots.forEach((d) => { d.style.flexGrow = ""; }); } let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === n)); guide.classList.toggle("show", mx.getBoundingClientRect().bottom > mid && scrollY > 120); };
+  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); const refit = () => { across.forget(); paint(); }; window.addEventListener("resize", refit, live); if (window.ResizeObserver) { const o = new ResizeObserver(refit); o.observe(mx); live.signal.addEventListener("abort", () => o.disconnect()); } paint();
+}
+
+/* The guide along the bottom of a phone (Maite, Tapete). The page is measured once, and again only when its height changes; while scrolling, only the marker moves. */
+function guideAcross(root, guide, steps, mark, slides, dots) {
+  let m = null, now = -1, on = null;
+  const measure = () => {
+    const r = root.getBoundingClientRect(), c = getComputedStyle(steps), a = parseFloat(c.paddingLeft), y = scrollY, high = slides.map((x) => x.offsetHeight);
+    m = { top: r.top + y, end: r.bottom + y, view: innerHeight, pad: a, w: steps.clientWidth - a - parseFloat(c.paddingRight), at: slides.map((x) => x.getBoundingClientRect().top + y) };
+    dots.forEach((d, i) => { d.style.flexGrow = high[i]; }); mark.style.left = mark.style.top = "";
+  };
+  const forget = () => { m = null; now = -1; on = null; };
+  const paint = () => {
+    if (!m) measure();
+    const y = scrollY, k = Math.max(0, Math.min(1, (y - m.top) / Math.max(1, m.end - m.top - m.view))); let n = 0; m.at.forEach((t, i) => { if (t - y <= m.view / 2) n = i; });
+    mark.style.transform = "translate3d(" + (m.pad + m.w * k).toFixed(1) + "px,0,0)";
+    if (n !== now) { if (dots[now]) dots[now].removeAttribute("aria-current"); else dots.forEach((d) => d.removeAttribute("aria-current")); dots[n].setAttribute("aria-current", "true"); now = n; }
+    const show = m.end - y > m.view && y > 120; if (show !== on) { guide.classList.toggle("show", show); on = show; }
+  };
+  return { paint, forget };
 }
 
 /* ===== A Hora do Rush as slides =====
@@ -4062,8 +4080,9 @@ function wireTapete(view) {
   guide.addEventListener("pointerdown", (e) => { pull = flat.matches ? e.clientX : e.clientY; pulled = false; });
   window.addEventListener("pointermove", (e) => { if (pull === null) return; if (Math.abs((flat.matches ? e.clientX : e.clientY) - pull) > 4) pulled = true; if (!pulled) return; const r = steps.getBoundingClientRect(), b = lane(), s = span(); window.scrollTo({ top: s.top + s.len * Math.max(0, Math.min(1, flat.matches ? (e.clientX - b.left) / b.width : (e.clientY - r.top) / r.height)), behavior: "instant" }); }, live);
   window.addEventListener("pointerup", () => { pull = null; }, live); window.addEventListener("pointercancel", () => { pull = null; }, live);
-  const paint = () => { const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; if (flat.matches) { const b = lane(); here.style.top = ""; here.style.left = b.pad + b.width * k + "px"; dots.forEach((d, i) => { d.style.flexGrow = slides[i].offsetHeight; }); } else { here.style.top = steps.offsetHeight * (.03 + k * .94) + "px"; here.style.left = ""; dots.forEach((d) => { d.style.flexGrow = ""; }); } let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === n)); guide.classList.toggle("show", tp.getBoundingClientRect().bottom > (flat.matches ? innerHeight : mid) && scrollY > 120); };
-  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); window.addEventListener("resize", paint, live); paint();
+  const across = guideAcross(tp, guide, steps, here, slides, dots);
+  const paint = () => { if (flat.matches) return across.paint(); const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; { here.style.transform = ""; here.style.top = steps.offsetHeight * (.03 + k * .94) + "px"; here.style.left = ""; dots.forEach((d) => { d.style.flexGrow = ""; }); } let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === n)); guide.classList.toggle("show", tp.getBoundingClientRect().bottom > mid && scrollY > 120); };
+  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); const refit = () => { across.forget(); paint(); }; window.addEventListener("resize", refit, live); if (window.ResizeObserver) { const o = new ResizeObserver(refit); o.observe(tp); live.signal.addEventListener("abort", () => o.disconnect()); } paint();
 }
 
 function viewProject(slug) {
@@ -6069,11 +6088,17 @@ function bootBrain() {
   }, { passive: true });
   drawBrain(performance.now());
   if (!reduced) {
-    let last = performance.now(), acc = 0;
+    let last = performance.now(), acc = 0, covered = false, page = null, clear = [];
     const loop = (now) => {
       if (!document.hidden) {
         acc += now - last;
-        if (acc > 66) { acc = 0; drawBrain(now); }
+        if (acc > 66) {   // on the slide pages the slides cover this drawing completely: nothing is drawn until it can be seen again
+          acc = 0; const fx = document.querySelector("#view .fx"), r = fx && fx.getBoundingClientRect(), vh = window.innerHeight;
+          if (fx !== page) { page = fx; clear = !fx ? [] : Array.from(fx.children).filter((e) => e.localName !== "nav" && !e.classList.contains("m-neck") && /, 0\)$/.test(getComputedStyle(e).backgroundColor)); }   // the slides without a colour of their own: the drawing shows through them
+          const under = !!r && r.top <= 0 && r.bottom >= vh && !clear.some((e) => { const c = e.getBoundingClientRect(); return c.height > 0 && c.top < vh && c.bottom > 0; });
+          if (under !== covered) { covered = under; cv.style.visibility = under ? "hidden" : ""; }
+          if (!under) drawBrain(now);
+        }
       }
       last = now;
       requestAnimationFrame(loop);
