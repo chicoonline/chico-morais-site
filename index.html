@@ -1488,6 +1488,105 @@
   }
   @media (prefers-reduced-motion: reduce) { .tp-cards img, .tp-slice, .tp-flip, .done .tp-dot { transition: none; } .done .tp-ring { animation: none; } }
 
+
+  /* ===== Pele Bruta as slides =====
+     Uses the slide styles above (.fx, .fs, .f-*). The rooms of the exhibition: red wall, white plaster, dark room, concrete floor, and paper for the drawings. */
+  .bx { --b-red: #a31b13; --b-white: #e6ddd0; --b-dark: #110c0b; --b-floor: #45413c; --f-ink: #1c1a17; }
+  .bx .fs.purple { background-color: var(--b-red); } .bx .fs.white { background-color: var(--b-white); } .bx .fs.navy { background: var(--b-dark); } .bx .fs.plum { background: var(--b-floor); } .bx .fs.cream { background: #f7f5f1; }
+  .bx .fs.white, .bx .fs.cream { --line: rgba(28,26,23,.28); --ink: #1c1a17; --ink-2: #35302a; --ink-3: #4a443c; --accent: #a31b13; --paper: #fff; color: #1c1a17; }
+  .bx .fs.purple, .bx .fs.navy, .bx .fs.plum { --ink-2: #f3ece4; --ink-3: #ded3c7; --paper: #110c0b; }
+  .bx .b-wall { background-image: url(src/work/pele-bruta/slides/plaster.webp); background-size: 945px 735px; background-blend-mode: overlay; }
+  .bx .fs.white.b-wall { background-blend-mode: soft-light; }
+  .bx .b-lit { --mx: 28%; --my: 38%; } .bx .b-lit::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 620px 520px at var(--mx) var(--my), rgba(255,214,170,.3), rgba(255,200,150,.1) 45%, transparent 72%), linear-gradient(rgba(20,0,0,.12), rgba(20,0,0,.34)); pointer-events: none; }
+  .bx a:not(.back) { color: inherit; } .bx button:focus-visible, .bx a:focus-visible, .b-guide circle:focus-visible { outline: 3px solid #f2c14b; outline-offset: 3px; }
+  .bx .f-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); } .bx .b-mid { font-size: clamp(21px, 2.05vw, 31px); line-height: 1.36; max-width: 34em; }
+  .bx .f-txt + .f-txt { margin-top: 1.2em; } .bx .f-cap { font-family: var(--sans); font-size: calc(14px * var(--text-size)); letter-spacing: 0; }
+  .bx .f-band { padding-block: clamp(34px, 4vw, 52px); } .b-top { align-items: start; }
+
+  /* room for the pictures: these rows are wider than the text, to the right (the guide lives on the left) */
+  .bx .b-show, .bx .b-wide { width: calc(100% + max(0px, min((100vw - min(100vw, var(--maxw))) / 2 + var(--pad) - 44px, 300px))); } .bx .b-show { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(28px, 4vw, 64px); }
+  .bx .b-pair { padding: 0; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; align-items: start; } .b-pair .shot-media img { display: block; width: 100%; height: auto; } .bx .b-pair .f-cap { padding: 0 24px 26px; margin-top: 14px; } .b-pair .shot:first-child .f-cap { padding-left: max(24px, calc(50vw - var(--maxw) / 2 + var(--pad))); }
+  .b-nature { display: grid; grid-template-columns: 1.51fr .662fr; gap: clamp(16px, 2.4vw, 36px); align-items: start; } .b-nature .shot-media img { width: 100%; }
+
+  /* pictures: whole screen, with paper corners, or hanging from clips */
+  .bx .shot { margin: 0; } .fx.bx .shot-media { border: 0; border-radius: 0; background: none; } .bx .shot-media img { height: auto; }
+  .bx .b-full { padding: 0; min-height: 0; display: block; } .b-full .shot-media img { display: block; width: 100%; height: min(116vh, calc(92vw / var(--r, 1.5))); object-fit: cover; } .bx .b-full .f-cap { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 70px 90px 20px max(204px, calc(50vw - var(--maxw) / 2 + var(--pad))); color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.72)); pointer-events: none; }
+  .b-full.b-contain .shot-media img { object-fit: contain; height: min(96vh, 70vw); background: #cdbb9c; } 
+  .b-taped { position: relative; padding: clamp(20px, 2.6vw, 38px); } .b-mark { position: absolute; width: clamp(38px, 5vw, 66px); height: auto; pointer-events: none; z-index: 1; } .b-mark.tl { left: 0; top: 0; } .b-mark.tr { right: 0; top: 0; } .b-mark.bl { left: 0; bottom: 0; } .b-mark.br { right: 0; bottom: 0; } .b-taped .f-cap { margin-bottom: 4px; } .f-small .b-taped { max-width: 960px; margin: 0 auto; }
+  .fx.bx .b-print { position: relative; } .fx.bx .b-print .shot-media { background: #fbfaf8; padding: clamp(8px, 1vw, 15px); box-shadow: 0 1px 2px rgba(40,20,10,.3), 0 14px 26px -12px rgba(40,20,10,.5); overflow: visible; } .b-clip { position: absolute; z-index: 2; width: clamp(10px, 1vw, 15px) !important; height: auto !important; top: 0; translate: -50% -62%; pointer-events: none; } .b-clip.l { left: 9%; } .b-clip.r { left: 91%; }
+  .b-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 46px); align-items: start; } .b-duo .shot-media img { max-height: 74vh; object-fit: contain; object-position: 0 0; }
+  .b-trio { display: grid; grid-template-columns: 1.333fr .75fr; gap: clamp(16px, 2vw, 30px); margin-top: clamp(34px, 4.6vw, 64px); align-items: start; } .b-hung-up { margin-top: 0; align-items: center; } .b-trio .shot-media img { width: 100%; }
+
+  /* 1 the room */
+  .b-open { min-height: calc(100vh - var(--head-h)); min-height: calc(100svh - var(--head-h)); align-items: flex-end; padding-block: 60px clamp(34px, 6vh, 70px); } .b-room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; } .b-open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(17,12,11,.35), transparent 24%, transparent 48%, rgba(17,12,11,.86)); }
+  .b-open .container { z-index: 1; position: static; } .b-open .back { position: absolute; z-index: 2; top: 24px; color: #fff; } .b-open h1 { margin: 0; } .b-open h1 img { display: block; width: min(100%, 860px); height: auto; } .b-open .f-sub { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 34px); line-height: 1.24; margin: clamp(16px, 2vw, 28px) 0 0; } .b-open .f-year { font-family: var(--mono); font-size: 13px; margin: 12px 0 0; }
+
+  .b-quote blockquote { margin: 0; font-family: var(--serif); font-size: clamp(32px, 5.4vw, 78px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+
+  /* 4 the first plan */
+  .bx .b-plan { padding-top: 0; } .b-planrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; } .b-map { position: relative; } .b-map img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+  .b-map button { position: absolute; width: clamp(34px, 3.7vw, 50px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 0; background: #0096d6; color: #fff; font: 600 clamp(17px, 1.6vw, 22px)/1 var(--sans); padding: 0; cursor: pointer; transition: scale .2s, background .2s; } .b-map button::before { content: ""; position: absolute; inset: -7px; } .b-map button[aria-pressed="true"] { background: var(--b-red); scale: 1.16; }
+  .b-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .b-map button { z-index: 1; } .b-map .walk { fill: none; stroke: #a31b13; stroke-opacity: .5; stroke-width: 5; stroke-dasharray: 1 19; stroke-linecap: round; } .b-map .who circle { fill: var(--b-red); stroke: #fff; stroke-width: 9; } .b-map .who path { fill: var(--b-red); opacity: .26; }
+  .b-sims { display: grid; } .b-sims .shot { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0s .8s, visibility 0s .8s; } .b-sims .shot .f-cap { visibility: hidden; } .b-sims .shot.on { opacity: 1; visibility: visible; z-index: 1; transition: opacity .8s; } .b-sims .shot.on .f-cap { visibility: visible; }
+  .fx.bx .b-sims .shot-media { overflow: hidden; } .b-sims .shot img { transition: scale 0s .8s; } .b-sims .shot.on img { scale: 1.07; transition: scale 5.4s linear; }
+  .fx.bx .b-sims .b-both img { scale: 1.3; translate: 16% 3%; transition: scale 0s .8s, translate 0s .8s; } .fx.bx .b-sims .b-both.on img { scale: 1.7; translate: 34.5% 5%; transition: scale 2.4s cubic-bezier(.4,.1,.3,1), translate 2.4s cubic-bezier(.4,.1,.3,1); } .fx.bx .b-sims .b-both.far img { translate: -9% 3%; } .fx.bx .b-sims .b-both.on.far img { translate: -34.5% 7%; }
+  .b-both .f-cap { display: grid; } .b-both .f-cap span { grid-area: 1 / 1; } .b-both.far .c3, .b-both:not(.far) .c2 { opacity: 0; } .b-sims img { width: 100%; max-height: 74vh; object-fit: cover; aspect-ratio: 1; }
+
+  /* 5 skins */
+  .b-skins .container { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 5vw, 80px); align-items: center; } .b-body svg { display: block; width: 100%; height: auto; max-height: 86vh; } .b-body g image { opacity: 0; } .b-body g image.on { opacity: 1; transition: opacity .7s; } .b-body .beam { animation: b-flick 3.1s steps(1) infinite; } @keyframes b-flick { 0%, 100% { opacity: 1; } 43% { opacity: .92; } 46% { opacity: 1; } 78% { opacity: .95; } } .bx .fs:not(.live) .beam { animation: none; }
+  .bx .b-note { margin: 0 0 16px; } .b-mosaic { display: grid; grid-template-columns: repeat(4, 1fr); } .b-mosaic button { position: relative; padding: 0; border: 0; background: none; cursor: pointer; aspect-ratio: 1; overflow: hidden; } .b-mosaic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s; } .b-mosaic button:hover img { scale: 1.09; } .b-mosaic button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px #fff; } .b-mosaic button:focus-visible { z-index: 1; }
+
+  /* 6 the six bodies of work */
+  .b-hang { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(54px, 6vw, 96px) clamp(26px, 5vw, 80px); align-items: end; } .b-hang h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(25px, 2.5vw, 38px); line-height: 1.1; margin: 22px 0 8px; } .b-hang p { margin: 0 0 6px; font-size: calc(17px * var(--text-size)); line-height: 1.5; max-width: 40ch; }
+
+  /* buttons on the walls */
+  .b-btns { display: flex; flex-wrap: wrap; gap: 10px; } .b-btns button { min-width: 54px; min-height: 46px; padding: 10px 20px; border-radius: 0; border: 1.5px solid currentColor; background: transparent; color: inherit; font: 500 calc(16px * var(--text-size))/1.1 var(--sans); cursor: pointer; } .b-btns button:hover { background: color-mix(in srgb, currentColor 14%, transparent); } .b-btns button[aria-pressed="true"] { background: #fff; color: #1c1a17; border-color: #fff; }
+  .b-turn .b-btns { margin-top: clamp(32px, 4vw, 54px); } .b-three { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); } .b-three li { display: grid; perspective: 1100px; } .b-three li > div { grid-area: 1 / 1; background: #f4eee6; color: #1c1a17; padding: clamp(18px, 2.2vw, 32px); min-height: clamp(130px, 13vw, 196px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; backface-visibility: hidden; transition: rotate .7s cubic-bezier(.4,.1,.2,1); }
+  .b-three b { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2.3vw, 34px); line-height: 1.08; } .b-three span { font-size: calc(17px * var(--text-size)); line-height: 1.4; } .b-three .y1 { rotate: y -180deg; background: #1c0f0d; color: #fff; } .b-turn.now .y0 { rotate: y 180deg; } .b-turn.now .y1 { rotate: y 0deg; } .b-three li:nth-child(2) > div { transition-delay: .12s; } .b-three li:nth-child(3) > div { transition-delay: .24s; }
+  .b-floor { display: grid; gap: clamp(40px, 5vw, 76px); } .b-floor .shot:first-child { max-width: 760px; } .b-floor .shot-media { mix-blend-mode: multiply; }
+  .b-lead { max-width: 760px; margin-bottom: clamp(26px, 3vw, 44px); } .b-widget .f-txt { color: var(--ink); }
+
+  /* 10 wall A */
+  .b-real .container { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(26px, 6vw, 100px); align-items: end; justify-content: center; } .b-scene { --H: min(72vh, 720px); position: relative; height: var(--H); width: calc(var(--H) * .92); } .b-a { position: absolute; left: 0; top: 0; height: 100%; aspect-ratio: 210 / 340; background: rgba(255,120,90,.1); box-shadow: 0 0 0 1px rgba(255,255,255,.5); }
+  .b-a > i, .b-c > i { position: absolute; font: 400 12px/1 var(--mono); opacity: .85; } .b-a > .w, .b-c > .w { left: 0; right: 0; top: -20px; text-align: center; } .b-a > .h, .b-c > .h { left: -12px; top: 50%; writing-mode: vertical-rl; rotate: 180deg; translate: -100% -50%; }
+  .b-p { position: absolute; background: #fbfaf8; padding: 1.4%; box-sizing: border-box; box-shadow: 0 3px 8px rgba(30,0,0,.45); transition: left .9s cubic-bezier(.3,.8,.3,1), top .9s cubic-bezier(.3,.8,.3,1), width .9s, height .9s, opacity .6s; } .b-p img { display: block; width: 100%; height: 100%; object-fit: cover; } .b-real[data-n="4"] .b-p.few, .b-real[data-n="1"] .b-p { opacity: 0; }
+  .b-loop { position: absolute; background: #000; opacity: 0; transition: opacity .9s .35s; box-shadow: 0 0 46px 6px rgba(255,226,196,.36); } .b-real[data-n="1"] .b-loop { opacity: 1; } .b-loop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.3s; } .b-loop img.on { opacity: 1; }
+  .b-man { position: absolute; fill: #160d0b; } .b-scene .b-man { height: 51%; right: 0; bottom: -2%; } .b-ctrl { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; } .b-now { font-family: var(--serif); font-size: clamp(21px, 2.1vw, 31px); line-height: 1.28; min-height: 2.6em; margin: 0; max-width: 18em; } .b-real .b-btns button { font-size: 24px; min-width: 62px; min-height: 56px; }
+
+  /* 11 wall C */
+  .bx .b-build { background-color: #ddd3c5; padding-top: calc(var(--head-h) + 34px); } .b-c { position: relative; width: min(100%, calc(74vh * 1.3)); aspect-ratio: 466 / 340; margin: 0 auto; box-shadow: 0 0 0 1px rgba(28,26,23,.35); } .b-spot { position: absolute; } .b-spot .b-mark { width: 23%; transition: opacity .3s; } .b-spot[data-k="forest"] .b-mark { width: 34%; } .b-spot.lit .b-mark { opacity: 0; } .b-spot .glow { position: absolute; inset: -58% -46% -50%; background: radial-gradient(closest-side, rgba(255,247,226,.95), rgba(255,240,208,.5) 48%, transparent); opacity: 0; transition: opacity .8s; } .b-spot.lit .glow { opacity: 1; }
+  .b-hung { position: absolute; z-index: 3; padding: .5%; box-sizing: border-box; border: 0; background: #fbfaf8; cursor: grab; touch-action: none; box-shadow: 0 6px 12px -3px rgba(40,20,10,.6); transition: left .55s cubic-bezier(.3,.8,.3,1), top .55s cubic-bezier(.3,.8,.3,1), rotate .4s; user-select: none; -webkit-user-select: none; } .b-hung.held { transition: rotate .2s; cursor: grabbing; z-index: 5; box-shadow: 0 22px 34px -8px rgba(40,20,10,.55); } .b-hung > img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; } .b-hung .b-clip { opacity: 0; translate: -50% -140%; transition: opacity .2s, translate .35s .3s cubic-bezier(.3,1.5,.5,1); width: clamp(6px, .75vw, 11px) !important; } .b-hung.up .b-clip { opacity: 1; translate: -50% -62%; }
+  .b-ground { position: absolute; z-index: 1; top: 100%; left: 50%; translate: -50% 0; width: 100vw; height: 60vh; background: linear-gradient(#6f685e, #57514a); } .b-c .b-man { z-index: 4; height: 51.5%; right: 1%; bottom: -4%; pointer-events: none; } .b-build { padding-bottom: 0 !important; } .b-build .b-ctrl { position: relative; z-index: 2; flex-direction: row; align-items: center; justify-content: space-between; color: #fff; width: min(100%, calc(74vh * 1.3)); margin: 0 auto; padding: 26px 0 24px; } .b-build .b-now { min-height: 2.6em; display: flex; align-items: center; } .b-build .b-btns { flex-wrap: nowrap; flex: none; } .b-build .b-btns button { white-space: nowrap; }
+
+  /* 13 the rain that never came */
+  .bx .b-rain { background: linear-gradient(#1b2733, #10171e); } .b-rain::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 900px 620px at 24% 40%, rgba(255,190,120,.34), transparent 70%), var(--b-dark); opacity: 0; transition: opacity 2.4s; } .b-rain.dry::before { opacity: 1; } .b-rain > i { position: absolute; inset: -30% -20%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='320'%3E%3Cg stroke='%23cfe3f2' stroke-width='1.3' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M20 10l-6 34M92 60l-7 40M160 14l-6 32M205 120l-7 42M54 150l-6 36M128 190l-7 40M24 246l-6 34M182 262l-6 34M96 282l-5 28'/%3E%3C/g%3E%3C/svg%3E"); transition: opacity 1.8s; animation: b-rain .62s linear infinite; } .b-rain > .r2 { background-size: 340px 494px; opacity: .5; animation-duration: .8s; } .b-rain.dry > i { opacity: 0; } .b-rain > .r2 { animation-name: b-rain2; } @keyframes b-rain { from { transform: translate(0, 0); } to { transform: translate(-56px, 320px); } } @keyframes b-rain2 { from { transform: translate(0, 0); } to { transform: translate(-86px, 494px); } } .bx .fs:not(.live).b-rain > i { animation: none; }
+  .b-dry { font-family: var(--serif); font-size: clamp(34px, 5.2vw, 74px); line-height: 1.08; margin: clamp(28px, 4vw, 54px) 0 0; opacity: 0; transition: opacity 1.4s 1.2s; } .b-rain.dry .b-dry { opacity: 1; }
+  .b-film .video-fig { margin: 0; } .b-film .video-wrap { width: min(100%, calc(84vh * 1.777)); margin: 0 auto; }
+
+  .b-said .container { display: grid; gap: clamp(46px, 7vw, 100px); } .b-said blockquote { margin: 0; max-width: 900px; } .b-said blockquote:nth-child(2) { justify-self: end; text-align: right; } .b-said p { margin: 0; font-family: var(--serif); font-size: clamp(28px, 4.1vw, 60px); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; } .b-said .tr { font-family: var(--sans); font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; letter-spacing: 0; margin-top: 16px; } .b-said cite { display: block; font: 400 calc(14px * var(--text-size))/1.5 var(--sans); margin-top: 12px; color: var(--ink-3); }
+
+  /* 15 the works at one scale: --c is one centimetre */
+  .b-scale { --c: clamp(1.55px, min(.25vw, .27vh), 4px); flex-direction: column; padding-block: calc(var(--head-h) + 26px) 30px; justify-content: center; align-items: stretch; } .bx .b-scale .f-line { margin: 0; width: 100%; } .bx .b-scale .f-line::after { content: ""; position: absolute; left: 0; right: 0; bottom: 104px; height: 3px; background: rgba(28,26,23,.32); pointer-events: none; } .b-scale .phone-strip-track { position: relative; align-items: flex-start; gap: calc(var(--c) * 46); height: calc(var(--c) * 236 + 104px); padding-block: 0; box-sizing: border-box; scrollbar-color: #1c1a17 transparent; }
+  .b-scale .b-man { position: relative; flex: none; height: calc(var(--c) * 175); margin-top: calc(var(--c) * 63); overflow: visible; } .fx.bx .b-scale .shot { mix-blend-mode: normal; box-sizing: content-box; width: calc(var(--c) * var(--w)); margin-top: calc(var(--c) * (92 - var(--v) / 2)); } .fx.bx .b-scale .shot .shot-media { padding: 0; outline: calc(var(--c) * 4) solid #fbfaf8; height: calc(var(--c) * var(--v)); } .fx.bx .b-scale .shot:not(.ph) img { width: 100%; height: 100%; max-height: none; object-fit: cover; } .fx.bx .b-scale .light .shot-media { outline: 0; box-shadow: 0 0 60px 12px #fff8ea; } .b-scale .b-clip { top: calc(var(--c) * -4); width: calc(var(--c) * 4.6) !important; } .b-scale .light .shot-media { position: relative; } .fx.bx .b-scale .light .shot-media img { position: absolute; inset: 0; opacity: 0; transition: opacity 1.3s; } .fx.bx .b-scale .light .shot-media img.on { opacity: 1; } .bx .b-scale .f-cap { position: absolute; left: 0; width: max(100%, 168px); top: calc(var(--c) * (144 + var(--v) / 2) + 16px); margin: 0; }
+  .b-scale .container { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; margin-top: 26px; } .b-scale .container p { margin: 0; }
+
+  .bx .b-end { min-height: max(100vh, 58vw); align-items: flex-start; } .bx .b-end { padding-top: calc(var(--head-h) + clamp(24px, 6vh, 70px)); } .b-end > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; } .bx .b-end .b-mid { font-size: clamp(21px, 2.65vw, 50px); line-height: 1.3; max-width: 29em; text-wrap: pretty; text-shadow: 0 0 20px rgba(6,10,30,.7); }
+
+  /* guide: the floor plan of the exhibition */
+  .b-guide { position: fixed; z-index: 40; left: 18px; bottom: 18px; width: 164px; padding: 6px; background: rgba(247,245,241,.93); box-shadow: 0 4px 18px rgba(0,0,0,.28); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .35s, transform .35s, visibility 0s .35s; } .b-guide.show { opacity: 1; visibility: visible; transform: none; transition: opacity .35s, transform .35s; } .b-guide svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .b-guide .walls { fill: none; stroke: #1c1a17; stroke-width: 9; } .b-guide .lake { fill: #cfe9f6; } .b-guide .way { fill: none; stroke: #b9b1a5; stroke-width: 2.5; stroke-dasharray: 1 7; stroke-linecap: round; } .b-guide .done { fill: none; stroke: var(--b-red); stroke-width: 3; } .b-guide .stops circle { fill: #f7f5f1; stroke: #1c1a17; stroke-width: 2; cursor: pointer; } .b-guide .stops circle:hover { fill: var(--b-red); } .b-guide .me { fill: var(--b-red); pointer-events: none; }
+
+  @media (max-width: 1360px) { .b-guide { width: 116px; left: 10px; bottom: 10px; } }
+  @media (max-width: 860px) {
+    .bx .f-two, .bx .b-show { grid-template-columns: minmax(0, 1fr); } .bx .b-show, .bx .b-wide { width: 100%; } .bx .b-pair, .b-nature { grid-template-columns: minmax(0, 1fr); } .bx .b-pair .f-cap, .b-pair .shot:first-child .f-cap { padding: 0 var(--pad) 20px; margin-top: 12px; }
+    .b-duo, .b-planrow, .b-skins .container, .b-floor, .b-real .container { grid-template-columns: minmax(0, 1fr); } .f-two .b-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); } .b-trio { grid-template-columns: minmax(0, 1fr); }
+    .b-full .shot-media img { height: 74vw; } .bx .b-full .f-cap { position: static; padding: 12px var(--pad) 20px; background: none; } .b-full.b-contain .shot-media img { height: auto; } .b-room { object-position: 52% 50%; }
+    .b-hang { grid-template-columns: minmax(0, 1fr); } .b-three { grid-template-columns: minmax(0, 1fr); } .b-three li > div { min-height: 104px; } .b-body svg { max-height: 64svh; } .b-map button { width: 38px; }
+    .b-scene { --H: min(62svh, 92vw); margin: 14px 0 0 20px; } .b-real .container { justify-items: center; } .b-real .b-ctrl { width: 100%; flex-direction: column-reverse; } .b-real .b-btns { width: 100%; } .b-real .b-btns button { flex: 1; } .b-now { min-height: 3.9em; }
+    .b-c { width: calc(100% - 14px); margin-right: 0; } .b-build .b-ctrl { flex-direction: column; align-items: stretch; gap: 6px; padding: 30px 0 34px; } .b-build .b-btns button { flex: 1; padding-inline: 8px; }
+    .b-said blockquote:nth-child(2) { text-align: left; justify-self: start; } .bx .b-end { min-height: max(100svh, 760px); } .b-end > img { object-position: 60% 0; } .b-guide { width: 104px; left: 10px; bottom: 10px; pointer-events: none; box-shadow: none; border: 1px solid rgba(28,26,23,.3); } .b-guide .stops { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .b-rain > i { display: none; } .b-body .beam { animation: none; } .b-sims .shot, .b-sims .shot.on, .b-sims .shot img, .b-sims .shot.on img, .fx.bx .b-sims .b-both img, .fx.bx .b-sims .b-both.on img, .b-three li > div, .b-hung, .b-p, .b-loop, .b-loop img { transition: none; } }
 </style>
 
 
@@ -1886,8 +1985,8 @@ const PROJECTS = [
         { t: { en: "Portraits, as a looping projection, 170 × 113 cm.", pt: "Retratos, em projeção contínua, 170 × 113 cm." }, u: "src/work/pele-bruta/exhibition/projection-143.jpg", k: "exhibition" },
         { t: { en: "Desconstrução do Gênero: print, 175 × 99.9 cm, the largest piece in the show.", pt: "Desconstrução do Gênero: impressão, 175 × 99,9 cm, a maior peça da exposição." }, u: "src/work/pele-bruta/exhibition/doorway-140.jpg", k: "print" },
         { t: { en: "Reflexão — lake: print, 96 × 63.6 cm.", pt: "Reflexão — lago: impressão, 96 × 63,6 cm." }, u: "src/work/pele-bruta/works/work-nature-lake.jpg", k: "print" },
-        { t: { en: "Reflexão — forest: print, 60 × 90.5 cm.", pt: "Reflexão — mata: impressão, 60 × 90,5 cm." }, u: "src/work/pele-bruta/works/work-nature-forest.jpg", k: "print" },
-        { t: { en: "Reflexão — desert: print, 112 × 78.3 cm.", pt: "Reflexão — deserto: impressão, 112 × 78,3 cm." }, u: "src/work/pele-bruta/works/work-nature-desert.jpg", k: "print", ar: "2/3" }
+        { t: { en: "Reflexão — forest: print, 60 × 90.5 cm.", pt: "Reflexão — mata: impressão, 60 × 90,5 cm." }, u: "src/work/pele-bruta/works/work-nature-desert.jpg", k: "print", ar: "2/3" },
+        { t: { en: "Reflexão — desert: print, 112 × 78.3 cm.", pt: "Reflexão — deserto: impressão, 112 × 78,3 cm." }, u: "src/work/pele-bruta/works/work-nature-forest.jpg", k: "print" }
       ], galleryLink: { en: "More photographs → Photography", pt: "Mais fotografias → Fotografia" } }
     ],
     videos: [
@@ -2551,7 +2650,7 @@ const SHOTS = {
       { s: 2, u: "src/work/pele-bruta/process/deck-interacao.jpg", c: { en: "A slide from the Interação com Arte concept deck, 2012", pt: "Um slide do deck conceitual Interação com Arte, 2012" }, k: "slide", w: "wide" },
       { s: 4, u: "src/work/pele-bruta/process/sketch-manequim.jpg", c: { en: "Sketch of the mannequin, 2012", pt: "Esboço do manequim, 2012" }, k: "sketch", w: "pair", ar: "3/4" },
       { s: 4, u: "src/work/pele-bruta/process/sketch-mosaico.jpg", c: { en: "Sketch of the skin mosaic", pt: "Esboço do mosaico de peles" }, k: "sketch", ar: "3/4" },
-      { s: 4, u: "src/work/pele-bruta/process/plan-botafogo.jpg", c: { en: "The first floor plan, drawn for a gallery in Botafogo", pt: "A primeira planta, desenhada para uma galeria em Botafogo" }, k: "map", w: "full" },
+      { s: 4, u: { en: "src/work/pele-bruta/process/plan-botafogo-en.jpg", pt: "src/work/pele-bruta/process/plan-botafogo.jpg" }, c: { en: "The first floor plan, drawn for a gallery in Botafogo", pt: "A primeira planta, desenhada para uma galeria em Botafogo" }, k: "map", w: "full" },
       { s: 4, u: "src/work/pele-bruta/process/sim-entrada.jpg", c: { en: "Simulation of the entrance, with the exhibition text", pt: "Simulação da entrada, com o texto da exposição" }, k: "exhibition", w: "pair" },
       { s: 4, u: "src/work/pele-bruta/process/sim-manequins.jpg", c: { en: "Simulation: mannequins changing skins through projection mapping", pt: "Simulação: manequins trocando de pele por projeção mapeada" }, k: "exhibition" },
       { s: 4, u: "src/work/pele-bruta/process/sim-painel-peles.jpg", c: { en: "Simulation: the video skin panel", pt: "Simulação: o painel de peles em vídeo" }, k: "exhibition", w: "pair" },
@@ -3390,7 +3489,7 @@ function viewFolhas(p) {
 let folhasOff = null;   // stops the listeners of the last visit
 function wireFolhas(view) {
   if (folhasOff) { folhasOff.abort(); folhasOff = null; }
-  const fx = view.querySelector(".fx:not(.mx):not(.hx):not(.tp)"); if (!fx) return;
+  const fx = view.querySelector(".fx:not(.mx):not(.hx):not(.tp):not(.bx)"); if (!fx) return;
   folhasOff = new AbortController(); const live = { signal: folhasOff.signal };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const all = (s, r) => Array.prototype.slice.call((r || fx).querySelectorAll(s));
@@ -4106,8 +4205,212 @@ function wireTapete(view) {
   window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); const refit = () => { across.forget(); paint(); }; window.addEventListener("resize", refit, live); if (window.ResizeObserver) { const o = new ResizeObserver(refit); o.observe(tp); live.signal.addEventListener("abort", () => o.disconnect()); } paint(); guideRests(guide, live);
 }
 
+// ===== Pele Bruta as slides (Dec 2026) =====
+// The page is the exhibition: Sante's red wall, white plaster, dark room and concrete floor.
+const B_IMG = "src/work/pele-bruta/slides/";
+const B_SIZE = {"doorway-140": [1600, 1059], "hero-142": [1631, 1080], "projection-143": [1631, 1080], "stairs-144": [1600, 1059], "build-1": [1400, 1050], "build-2": [1400, 1050], "chico-cambridge": [960, 640], "clips": [900, 1200], "contact-sheet-dan": [1236, 1100], "deck-interacao": [1500, 1125], "display-1": [1050, 1400], "display-2": [1050, 1400], "mdf-seam": [1050, 1400], "mounting-large": [1400, 1050], "plan-botafogo": [1800, 1350], "plan-sante": [1800, 1595], "playlist": [1400, 990], "projtest-1": [1400, 1050], "projtest-4": [1400, 1050], "schedule-2014-en": [1944, 657], "schedule-2014": [1944, 657], "sim-entrada": [1600, 1600], "sim-fotos-documentario": [1600, 1600], "sim-manequins": [1600, 1600], "sim-painel-peles": [1600, 1600], "sim-saida-espelho": [1600, 1600], "sketch-kinect": [1280, 707], "sketch-manequim": [1200, 1600], "sketch-mosaico": [720, 960], "type-test": [1400, 1050], "wall-a2": [1050, 735], "wall-a3": [1050, 735], "wall-b6": [1050, 735], "wall-c10": [1050, 735], "walltext-mount": [1400, 1050], "whiteboard": [1050, 735], "work-nature-desert": [927, 1400], "work-nature-lake": [1400, 927]};   // so the page keeps its shape while the pictures load
+const B_BODY = "M315 192L360 180L408 195L420 215L455 240L497 250L520 275L533 305L541 360L539 450L528 560L531 590L522 680L508 770L510 820L498 865L480 880L460 872L458 835L466 790L468 740L470 680L478 600L478 575L470 520L468 440L478 350L462 430L440 510L442 560L450 640L455 720L452 800L445 870L425 960L425 1010L431 1090L423 1170L432 1240L434 1285L410 1303L375 1300L362 1275L372 1210L382 1150L368 1090L378 1040L374 990L362 900L358 830L350 822L340 835L330 900L320 990L308 1040L308 1110L295 1195L303 1240L312 1290L290 1308L255 1305L243 1280L250 1240L260 1200L248 1090L246 1020L243 930L233 850L235 740L243 650L262 560L265 500L258 410L228 340L236 400L230 440L212 520L210 575L213 650L205 720L192 790L202 830L203 880L180 900L158 885L143 850L150 800L146 700L143 620L150 560L153 500L153 400L147 290L165 268L230 240L290 220Z";   // outline of the mannequin in the 2012 sketch
+const B_MAN = '<svg class="b-man" viewBox="0 0 298 869" aria-hidden="true"><path d="M196 0L169 2L146 15L140 16L138 19L136 38L140 46L140 53L134 68L135 120L133 133L149 146L153 164L148 175L126 200L109 208L92 280L84 286L8 319L3 326L0 358L4 362L66 375L70 379L71 400L80 415L86 417L90 413L96 412L102 418L102 533L92 546L92 575L101 582L102 590L119 615L123 627L134 792L131 799L130 814L95 831L90 837L90 842L100 843L135 838L153 846L173 844L178 849L178 861L184 867L190 869L220 869L249 863L282 865L296 852L298 842L287 822L277 811L270 703L248 628L242 616L243 607L248 599L244 418L254 392L267 377L267 363L271 349L271 335L267 327L272 287L272 262L277 252L278 229L276 217L265 188L251 172L236 150L232 140L232 121L244 90L244 64L248 44L241 33L220 12L206 1Z"/></svg>';   // Chico in front of the wall, from a photo of 3 May 2014
+
+function bGuide(n) {   // the floor plan of Sante, with the visitor's way through the room
+  return '<nav class="b-guide" aria-label="' + esc(L("Slides", "Slides")) + '"><svg viewBox="-16 -8 342 252"><rect class="lake" x="153" y="8" width="146" height="93"/><path class="walls" d="M0 4H310M305 0V228M5 0V28M5 81V146M5 200V228M0 224H112M147 224H187M220 224H259M291 224H310"/><path class="way" d="M-12 173C24 173 44 142 36 113S58 192 112 194 262 204 268 152 196 122 142 92 104 38 66 36 22 54-12 55"/><path class="done"/><g class="stops"></g><circle class="me" r="11"/></svg></nav>';
+}
+
+function viewPele(p) {
+  const S = p.sections, set = SHOTS[p.slug].items, G = S[S.length - 1].gallery, pt = L("en", "pt") === "pt";
+  const T = (si, k) => esc(LL(S[si].p[k || 0])), H = (si) => "<h2 class='reveal'>" + esc(LL(S[si].h)) + "</h2>";
+  const shot = (name) => set.concat([SHOTS[p.slug].cover], G.map((g) => ({ u: g.u, c: g.t }))).filter((x) => (x.u && x.u.en ? [x.u.en, x.u.pt] : [x.u]).some((u) => u.indexOf("/" + name + ".") > -1))[0];
+  const url = (s) => s.u && s.u.en ? LL(s.u) : s.u;
+  const fig = (name, cls, show) => { const s = shot(name), c = esc(LL(s.c)); return '<figure class="shot ' + (cls || "") + '"><div class="shot-media"><img src="' + url(s) + '"' + (B_SIZE[name] ? ' width="' + B_SIZE[name][0] + '" height="' + B_SIZE[name][1] + '"' : "") + ' alt="' + c + '" loading="lazy" decoding="async"></div>' + (show === false ? "" : '<figcaption class="f-cap">' + c + "</figcaption>") + "</figure>"; };
+  const slide = (cls, html, after) => '<section class="fs ' + cls + '"><div class="container">' + html + "</div>" + (after || "") + "</section>";
+  const FOUR3 = ["mounting-large", "walltext-mount"];   // the other full-screen photographs are 3:2
+  const full = (name, cls) => '<section class="fs navy b-full ' + (cls || "") + '" style="--r:' + (FOUR3.indexOf(name) > -1 ? 1.333 : 1.5) + '">' + fig(name) + "</section>";
+  const marks = ["tl", "tr", "bl", "br"].map((m) => '<img class="b-mark ' + m + '" src="' + B_IMG + "mark-" + m + '.webp" alt="" loading="lazy">').join("");
+  const taped = (html) => '<div class="b-taped">' + marks + html + "</div>";
+  const clips = '<img class="b-clip l" src="' + B_IMG + 'clip.webp" alt=""><img class="b-clip r" src="' + B_IMG + 'clip.webp" alt="">';
+  const big = (t) => '<p class="f-big reveal">' + t + "</p>", txt = (t) => '<p class="f-txt reveal">' + t + "</p>", mid = (t) => '<p class="f-big b-mid reveal">' + t + "</p>", m = (v) => L(v, v.replace(".", ",")) + " m";
+  const btns = (list, on) => '<div class="b-btns" role="group">' + list.map((b, i) => '<button type="button" data-v="' + b[0] + '"' + (on === undefined ? "" : ' aria-pressed="' + (i === on) + '"') + ">" + esc(b[1]) + "</button>").join("") + "</div>";
+
+  /* 1 the room on the opening night */
+  const open = '<section class="fs navy b-open"><video class="b-room" muted loop playsinline preload="metadata" poster="' + B_IMG + 'room.webp" aria-hidden="true" tabindex="-1"><source src="' + B_IMG + 'room.mp4" type="video/mp4"></video><div class="container"><a class="back" href="#/work">' + esc(L("← All work", "← Todos os trabalhos")) + '</a><h1><img src="' + B_IMG + 'title.webp" width="1725" height="260" alt="' + esc(projTitle(p)) + '"></h1><p class="f-sub">' + esc(LL(p.subtitle)) + '</p><p class="f-year">' + esc(p.year) + "</p></div></section>";
+
+  /* 2 what it is */
+  const row = (k, v) => '<div class="meta-row"><div class="meta-k">' + esc(k) + '</div><div class="meta-v">' + esc(v) + "</div></div>";
+  const what = slide("", big(esc(LL(p.oneliner)))) + full("hero-142") + slide("plum f-band", '<div class="meta-grid reveal">' + row(L("Role", "Função"), LL(p.roles)) + row(L("Context", "Contexto"), LL(p.context)) + "</div>");
+
+  /* 3 how it began */
+  const theme = slide("purple b-wall b-lit", big(T(0)));
+  const before = slide("", big(T(1)));
+  const deck = slide("white b-wall", H(2) + '<div class="f-two b-top b-show"><div>' + txt(T(2)) + txt(T(2, 1)) + "</div>" + taped(fig("deck-interacao")) + "</div>");
+  const research = slide("plum", H(3) + mid(T(3)));
+  const quote = slide("b-quote", '<blockquote class="reveal">' + esc(LL(S[3].quote)) + "</blockquote>");
+
+  /* 4 the 2012 plan: the numbers on the floor plan open the simulations */
+  const Z = [[1, "sim-entrada", 27.1, 41.3], [2, "sim-fotos-documentario", 4.4, 56], [3, "sim-fotos-documentario", 42.8, 94.2], [4, "sim-manequins", 80.8, 67.8], [5, "sim-painel-peles", 51.4, 41], [6, "sim-saida-espelho", 38.6, 38.5]];
+  const both = esc(L("Simulation: Characterisation and documentary photographs", "Simulação: Caracterização e fotos documentário"));   // one simulation of 2012 shows walls 2 and 3: the wall at the back and the wall on the left
+  const plan = slide("cream", H(4) + mid(T(4))) + slide("cream b-plan", '<div class="b-planrow b-wide"><div><div class="b-map"><img src="' + url(shot("plan-botafogo")) + '" alt="' + esc(LL(shot("plan-botafogo").c)) + '">' + Z.map((z, i) => '<button type="button" data-i="' + i + '" style="left:' + z[2] + "%;top:" + z[3] + '%" aria-label="' + (z[0] === 2 ? both : esc(LL(shot(z[1]).c))) + '">' + z[0] + "</button>").join("") + '<svg viewBox="0 0 1800 1350" aria-hidden="true"><path class="walk" d="M300 520C300 580 300 620 310 670S340 750 400 800 610 960 770 960 1010 960 1080 915 1040 850 940 850 640 880 500 830 300 760 300 640 330 455 405 455 320 460 300 520"/><g class="who"><path d="M0 0L190 -92A211 211 0 0 1 190 92Z"/><circle r="38"/></g></svg></div><p class="f-cap">' + esc(LL(shot("plan-botafogo").c)) + '</p></div><div class="b-sims">' + Z.filter((z) => z[0] !== 2).map((z) => z[0] !== 3 ? fig(z[1]) : fig(z[1], "b-both").replace(/<figcaption[^>]*>([\s\S]*)<\/figcaption>/, (all, c) => '<figcaption class="f-cap"><span class="c2">' + both + '</span><span class="c3">' + c + "</span></figcaption>")).join("") + "</div></div>");
+
+  /* 5 the mannequin and the mosaic of skins */
+  const SK = [["chest", "peito"], ["tattooed arm", "braço tatuado"], ["chest", "peito"], ["skin", "pele"], ["knee", "joelho"], ["chest", "peito"], ["shoulder", "ombro"], ["bark", "casca de árvore"], ["leaves", "folhas"], ["lake", "lago"], ["sand", "areia"], ["night sky", "céu noturno"]], sk = (i) => B_IMG + "skin-" + ("0" + (i + 1)).slice(-2) + ".webp";
+  const skins = '<section class="fs navy b-skins"><div class="container"><div class="b-body"><svg viewBox="100 150 850 1180" role="img" aria-label="' + esc(LL(shot("sketch-manequim").c)) + '"><defs><mask id="bBody"><path d="' + B_BODY + '" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/></mask><linearGradient id="bBeam" x1="1" y1=".5" x2="0" y2=".5"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".07"/></linearGradient></defs><path class="beam" d="M640 916 686 892 526 236 372 1306Z" fill="url(#bBeam)"/><g mask="url(#bBody)"><image class="a on" href="' + sk(0) + '" x="130" y="172" width="425" height="1145" preserveAspectRatio="xMidYMid slice"/><image class="b" x="130" y="172" width="425" height="1145" preserveAspectRatio="xMidYMid slice"/></g><image href="' + B_IMG + 'mannequin.webp" x="100" y="150" width="850" height="1180"/></svg></div><div class="b-side"><p class="b-note f-cap">' + esc(L("My 2012 sketch, wearing details of the photographs I made later. Choose a skin.", "Meu esboço de 2012, vestindo detalhes das fotografias que fiz depois. Escolha uma pele.")) + '</p><div class="b-mosaic" role="group" aria-label="' + esc(LL(shot("sketch-mosaico").c)) + '">' + SK.map((s, i) => '<button type="button" data-i="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="' + esc(L(s[0], s[1])) + '"><img src="' + sk(i) + '" alt="" loading="lazy"></button>').join("") + '</div></div></div></section>' + slide("cream", '<div class="b-duo">' + fig("sketch-manequim") + fig("sketch-mosaico") + "</div>");
+
+  /* 6 Cambridge */
+  const year = slide("white b-wall", '<div class="f-two b-show"><div>' + H(5) + mid(T(5)) + "</div>" + taped(fig("chico-cambridge")) + "</div>");
+  const crits = slide("navy", '<div class="f-two b-show"><div>' + H(6) + txt(T(6)) + "</div>" + fig("contact-sheet-dan") + "</div>");
+  const brought = slide("", H(7) + big(T(7)));
+  const works = slide("white b-wall b-works", '<div class="b-hang">' + S[8].grid.map((g) => '<div class="reveal"><figure class="shot b-print">' + clips + '<div class="shot-media"><img src="' + g.img + '" alt="' + esc(LL(g.t)) + '" loading="lazy" decoding="async"></div></figure><h3>' + esc(LL(g.t)) + "</h3><p>" + esc(LL(g.line)) + "</p>" + (g.link ? '<p><a href="' + esc(g.link) + '">' + esc(L("See the Florist project →", "Ver o projeto \"The Florist\" →")) + "</a></p>" : "") + "</div>").join("") + "</div>");
+
+  /* 7 from the plan to the exhibition: the three moments stay, what fills them changes */
+  const MO = pt ? [["Caracterização", "as pessoas fotografadas", "Caracterização", "Retratos"], ["Desconstrução", "manequim e mosaico de peles", "Desconstrução", "Gênero e Abstrato"], ["Autoconhecimento", "espelho", "Reflexão", "Sono e Natureza"]] : [["Characterisation", "the people photographed", "Characterisation", "Portraits"], ["Deconstruction", "mannequin and skin mosaic", "Deconstruction", "Gender and Abstract"], ["Self-knowledge", "mirror", "Reflection", "Sleeping and Nature"]];
+  const turn = slide("purple b-wall b-lit b-turn", H(9) + mid(T(9)) + btns([["0", L("2012 · Plan", "2012 · Plano")], ["1", L("2014 · Exhibition", "2014 · Exposição")]], 0) + '<ol class="b-three">' + MO.map((m) => "<li>" + [0, 1].map((k) => '<div class="y' + k + '"><b>' + esc(m[k * 2]) + "</b><span>" + esc(m[k * 2 + 1]) + "</span></div>").join("") + "</li>").join("") + "</ol>");
+  const sante = slide("cream", '<div class="b-floor">' + fig("plan-sante") + fig(pt ? "schedule-2014" : "schedule-2014-en") + "</div>");
+
+  /* 8 the parallel strand */
+  const strand = slide("navy", '<div class="f-two b-show"><div>' + H(10) + txt(T(10)) + "</div>" + fig("sketch-kinect") + "</div>") + slide("b-widget", '<div class="b-lead">' + txt(T(11)) + "</div>" + bpHTML());
+
+  /* 9 the name */
+  const name = slide("white b-wall", H(12) + mid(T(12))) + full("whiteboard", "b-contain");
+
+  const LOOP = ["window", "tone", "room", "dan", "eneko", "dean"];   // the six portraits of the projection
+
+  /* 10 wall A at real size: 210 x 340 cm. Positions from the 2014 drawing of the wall */
+  const A = [["eneko", 25.5, 151.8], ["tone", 83.9, 151.8], ["dean", 142.2, 151.8], ["window", 25.5, 196.7, 42.2, 144.7], ["room", 83.9, 196.7, 119.5, 144.7], ["dan", 142.2, 196.7, 119.7, 198.9]]; A[1].push(42.4, 198.8);
+  const at = (x, y, w, h) => "left:" + (x / 2.1).toFixed(2) + "%;top:" + (y / 3.4).toFixed(2) + "%;width:" + (w / 2.1).toFixed(2) + "%;height:" + (h / 3.4).toFixed(2) + "%";
+  const wallA = slide("purple b-wall b-lit", H(13) + mid(T(13))) + '<section class="fs navy b-pair">' + fig("projtest-1") + fig("projtest-4") + "</section>" + '<section class="fs purple b-wall b-real" data-n="6"><div class="container"><div class="b-scene"><div class="b-a"><i class="w">' + m("2.10") + '</i><i class="h">' + m("3.40") + '</i>' + A.map((a) => '<div class="b-p' + (a[3] ? "" : " few") + '" data-six="' + at(a[1] - 4, a[2] - 2.7, 48, 32) + '" data-four="' + (a[3] ? at(a[3] - 4.4, a[4] - 2.9, 59, 38.9) : at(a[1] - 4, a[2] - 2.7, 48, 32)) + '"><img src="' + B_IMG + "p-" + a[0] + '.webp" alt=""></div>').join("") + '<div class="b-loop" style="' + at(20, 100, 170, 113) + '">' + LOOP.map((n, i) => '<img src="' + B_IMG + "loop-" + n + '.jpg" alt=""' + (i ? "" : ' class="on"') + ">").join("") + "</div></div>" + B_MAN + '</div><div class="b-ctrl">' + btns([["6", "6"], ["4", "4"], ["1", "1"]], 0) + '<p class="b-now" aria-live="polite" data-6="' + esc(LL(shot("wall-a2").c)) + '" data-4="' + esc(LL(shot("wall-a3").c)) + '" data-1="' + esc(LL(G[0].t)) + '"></p></div></div></section>';
+  const walls = slide("cream", '<div class="b-duo">' + ["wall-a2", "wall-a3", "wall-b6", "wall-c10"].map((n) => fig(n)).join("") + "</div>");
+
+  /* 11 building it, and hanging wall C: 466 x 340 cm */
+  const build = slide("plum", H(14) + mid(T(14)) + '<div class="b-trio b-wide">' + ["build-2", "mdf-seam"].map((n) => fig(n)).join("") + "</div>") + full("mounting-large");
+  const C = [["lake", 92.3, 204.2, 96, 63.6, 318, 3], ["forest", 211.9, 192.2, 60, 90.5, 214, -3], ["desert", 356.7, 192.3, 112, 78.3, 34, 2]], pic = { lake: G[2], forest: G[3], desert: G[4] };
+  const box = (x, y, w, h) => "left:" + (x / 4.66).toFixed(2) + "%;top:" + (y / 3.4).toFixed(2) + "%;width:" + (w / 4.66).toFixed(2) + "%;height:" + (h / 3.4).toFixed(2) + "%";
+  const hang = '<section class="fs white b-wall b-build"><div class="container"><div class="b-c" role="group" aria-label="' + esc(LL(shot("wall-c10").c)) + '"><i class="w">' + m("4.66") + '</i><i class="h">' + m("3.40") + '</i>' + C.map((c) => '<div class="b-spot" data-k="' + c[0] + '" style="' + box(c[1] - c[3] / 2, c[2] - c[4] / 2, c[3], c[4]) + '"><i class="glow"></i>' + marks + "</div>").join("") + C.map((c) => '<button type="button" class="b-hung" data-k="' + c[0] + '" data-x="' + c[1] + '" data-y="' + c[2] + '" data-w="' + c[3] + '" data-h="' + c[4] + '" data-x0="' + c[5] + '" data-r="' + c[6] + '" style="width:' + (c[3] / 4.66).toFixed(2) + "%;height:" + (c[4] / 3.4).toFixed(2) + '%" aria-label="' + esc(LL(pic[c[0]].t)) + '"><img src="' + pic[c[0]].u + '" alt="" draggable="false">' + clips + "</button>").join("") + '<div class="b-ground"></div>' + B_MAN + '</div><div class="b-ctrl"><p class="b-now" aria-live="polite"></p>' + btns([["plan", L("Follow the plan", "Seguir a planta")], ["down", L("Take them down", "Desmontar")]]) + "</div></div></section>" + slide("white b-wall", '<div class="b-trio b-hung-up b-wide">' + taped(fig("build-1")) + fig("clips") + "</div>");
+
+  /* 12 the text on the wall, the display and the sound */
+  const text = slide("white b-wall", '<div class="f-two b-show"><div>' + H(15) + txt(T(15)) + "</div>" + taped(fig("type-test")) + "</div>") + full("walltext-mount") + full("stairs-144");
+  const extra = slide("plum", '<div class="f-two b-show"><div>' + H(16) + txt(T(16)) + '</div><div class="b-duo">' + fig("display-1", "", false) + fig("display-2") + "</div></div>") + slide("navy", '<div class="f-two b-show"><div>' + H(17) + txt(T(17)) + "</div>" + fig("playlist") + "</div>");
+
+  /* 13 the opening night: the rain of the forecast, which never came */
+  const parts = LL(S[18].p[0]).match(/^([\s\S]*[.!?])\s+([^.!?]+[.!?])$/);
+  const night = '<section class="fs navy b-rain"><i class="r1"></i><i class="r2"></i><div class="container">' + H(18) + mid(esc(parts[1])) + '<p class="b-dry">' + esc(parts[2]) + "</p></div></section>" + full("projection-143");
+  const film = slide("navy b-film", '<figure class="video-fig"><div class="video-wrap" style="aspect-ratio:16/9"><iframe src="https://player.vimeo.com/video/' + p.videos[0].id + '?dnt=1" title="' + esc(p.videos[0].title) + '" loading="lazy" allow="fullscreen; picture-in-picture; clipboard-write" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption class="f-cap">' + esc(p.videos[0].title) + " — " + esc(LL(p.videos[0].note)) + "</figcaption></figure>");
+
+  /* 14 what people said */
+  const said = (q) => '<blockquote class="reveal" lang="pt"><p>“' + esc(q.pt) + '”</p>' + (pt ? "" : '<p class="tr" lang="en">' + esc(q.en_t) + "</p>") + "<cite" + (pt ? "" : ' lang="en"') + ">" + esc(LL(q.by)) + "</cite></blockquote>";
+  const quotes = slide("purple b-wall b-lit b-said", S[19].quotes.slice(0, 3).map(said).join("")) + full("doorway-140") + slide("purple b-wall b-lit b-said", said(S[19].quotes[3]));
+
+  /* 15 the works, side by side, at the same scale */
+  const W = [["loop-window", 170, 113], ["g1", 175, 99.9], ["g2", 96, 63.6], ["g3", 60, 90.5], ["g4", 112, 78.3]];
+  const scale = '<section class="fs white b-wall b-scale"><div class="f-line"><div class="phone-strip-track" tabindex="0">' + B_MAN + W.map((w, i) => '<figure class="shot b-print' + (i ? "" : " light") + '" style="--w:' + w[1] + ";--v:" + w[2] + '">' + (i ? clips : "") + '<div class="shot-media"><img src="' + (i ? (i === 1 ? S[8].grid[1].img : G[i].u) : B_IMG + w[0] + ".jpg") + '" alt="' + esc(LL(G[i].t)) + '" loading="lazy" decoding="async">' + (i ? "" : LOOP.slice(1).map((n) => '<img src="' + B_IMG + "loop-" + n + '.jpg" alt="" loading="lazy" decoding="async">').join("")) + '</div><figcaption class="f-cap">' + esc(LL(G[i].t)) + "</figcaption></figure>").join("") + '</div></div><div class="container"><div class="f-go"><button type="button" data-go="-1" aria-label="' + esc(L("Previous", "Anterior")) + '">←</button><button type="button" data-go="1" aria-label="' + esc(L("Next", "Próximo")) + '">→</button></div><p><a href="#/photography">' + esc(LL(S[S.length - 1].galleryLink)) + "</a></p></div></section>";
+
+  const nature = slide("navy", '<div class="b-nature b-wide">' + fig("work-nature-lake") + fig("work-nature-desert") + "</div>");
+
+  /* 16 what stayed, credits */
+  const end = '<section class="fs navy b-end"><img src="' + B_IMG + 'desert.jpg" alt="" loading="lazy" decoding="async"><div class="container">' + mid(T(20)) + "</div></section>";
+  const credits = slide("plum f-credits", '<div class="callout"><h4>' + esc(L("Credits", "Créditos")) + "</h4><p>" + esc(LL(p.credits)) + '</p></div><p><a href="projects/pele-bruta/">' + esc(L("One-page summary →", "Resumo em uma página →")) + "</a></p>");
+
+  const idx = PROJECTS.indexOf(p), next = PROJECTS[(idx + 1) % PROJECTS.length], prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+  const pager = '<div class="container band"><div class="pager">' + pagerLink("#/work/" + prev.slug, L("← Previous", "← Anterior"), projTitle(prev), projectCoverUrl(prev), false, null, projectCoverDarkUrl(prev)) + pagerLink("#/work/" + next.slug, L("Next →", "Próximo →"), projTitle(next), projectCoverUrl(next), true, null, projectCoverDarkUrl(next)) + "</div></div>";
+  return '<div class="fx bx">' + open + what + theme + before + deck + research + quote + plan + skins + year + crits + brought + works + turn + sante + strand + name + wallA + walls + build + hang + text + extra + night + film + quotes + scale + nature + end + credits + bGuide() + "</div>" + pager;
+}
+
+let peleOff = null;   // stops the listeners of the last visit
+function wirePele(view) {
+  if (peleOff) { peleOff.abort(); peleOff = null; }
+  const bx = view.querySelector(".bx"); if (!bx) return;
+  peleOff = new AbortController(); const live = { signal: peleOff.signal }, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const one = (s, r) => (r || bx).querySelector(s), all = (s, r) => Array.prototype.slice.call((r || bx).querySelectorAll(s)), slides = all(".fs"), timers = []; live.signal.addEventListener("abort", () => timers.forEach(clearInterval));
+  const seen = (el) => el.closest(".fs").classList.contains("live");
+
+  /* things move only while their slide is on the screen */
+  const film = one(".b-room");
+  const eye = new IntersectionObserver((en) => en.forEach((e) => { e.target.classList.toggle("live", e.isIntersecting); if (e.target.contains(film)) { if (e.isIntersecting && !calm) { const g = film.play(); if (g) g.catch(() => {}); } else film.pause(); } }), { rootMargin: "40px" }); slides.forEach((s) => eye.observe(s)); live.signal.addEventListener("abort", () => eye.disconnect());
+
+  /* the lamp follows the hand */
+  all(".b-lit").forEach((s) => s.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const r = s.getBoundingClientRect(); s.style.setProperty("--mx", (e.clientX - r.left) / r.width * 100 + "%"); s.style.setProperty("--my", e.clientY - r.top + "px"); }));
+
+  /* the 2012 plan */
+  const dots = all(".b-map button"), rooms = all(".b-sims .shot"), sims = [0, 1, 1, 2, 3, 4], sim = (i) => { dots.forEach((b, k) => b.setAttribute("aria-pressed", k === i)); rooms.forEach((s, k) => { s.classList.toggle("on", k === sims[i]); s.inert = k !== sims[i]; }); if (sims[i] === 1) rooms[1].classList.toggle("far", i === 1); };
+  /* a visitor walks through the plan and the simulation changes on the way. Choose a number and the visitor goes there and stays */
+  const trail = one(".b-map .walk"), who = one(".b-map .who"), total = trail.getTotalLength(), looks = [[505, 645], [205, 770], [770, 1140], [1320, 918], [938, 672], [580, 520]], stands = [[300, 520], [400, 800], [770, 960], [1080, 915], [940, 850], [405, 455]];
+  const stops6 = stands.map((s) => { let best = 0, d0 = 1e9; for (let l = 0; l < total; l += 4) { const q = trail.getPointAtLength(l), d = Math.hypot(q.x - s[0], q.y - s[1]); if (d < d0) { d0 = d; best = l; } } return best; }); stops6[0] = 0;
+  let where = 0, facing = 0, room = 0, picked = false, step = 0; const wrap = (v) => ((v % total) + total) % total, near = (a, b) => a + ((b - a + 540) % 360 + 360) % 360 - 180;
+  const stand = () => { const q = trail.getPointAtLength(where); who.setAttribute("transform", "translate(" + q.x.toFixed(1) + " " + q.y.toFixed(1) + ") rotate(" + facing.toFixed(1) + ")"); return q; };
+  const aim = (i) => { const q = trail.getPointAtLength(stops6[i]); return Math.atan2(looks[i][1] - q.y, looks[i][0] - q.x) * 180 / Math.PI; };
+  const walkTo = (i, now0) => {
+    room = i; dots.forEach((b, k) => b.setAttribute("aria-pressed", k === i)); cancelAnimationFrame(step);
+    let way = wrap(stops6[i] - where); if (way > total / 2) way -= total; const from = where, dur = calm ? 0 : Math.min(1900, 500 + Math.abs(way) * 1.5), t0 = performance.now(); let shown = !!now0, turned = null; if (now0) sim(i);
+    const go = (now) => {
+      const k = dur ? Math.min(1, (now - t0) / dur) : 1, w = Math.min(1, k / .78), e = w * w * (3 - 2 * w); where = wrap(from + way * e);
+      if (k < .78 && Math.abs(way) > 8) { const a = trail.getPointAtLength(where), b = trail.getPointAtLength(wrap(where + (way > 0 ? 12 : -12))), to = near(facing, Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI); facing += (to - facing) * .16; }
+      else { if (turned === null) turned = facing; const r = k < 1 ? (k - .78) / .22 : 1; facing = turned + (near(turned, aim(i)) - turned) * Math.max(0, r); }
+      stand(); if (!shown && k >= .6) { shown = true; sim(i); } if (k < 1) step = requestAnimationFrame(go);
+    }; go(t0);
+  };
+  dots.forEach((b, i) => b.addEventListener("click", () => { picked = true; walkTo(i, true); })); facing = aim(0); stand(); sim(0); live.signal.addEventListener("abort", () => cancelAnimationFrame(step));
+  if (!calm) timers.push(setInterval(() => { if (!picked && seen(dots[0]) && !one(".b-planrow").contains(document.activeElement)) walkTo((room + 1) % dots.length); }, 4600));
+
+  /* the mannequin changes skins by itself until someone chooses one */
+  const skins = all(".b-mosaic button"), layers = all(".b-body g image"); let top = 0, worn = 0, mine = false;
+  const wear = (i) => { if (i === worn) return; worn = i; const a = layers[top], b = layers[1 - top]; b.setAttribute("href", one("img", skins[i]).getAttribute("src")); b.parentNode.appendChild(b); void b.getBoundingClientRect(); b.classList.add("on"); setTimeout(() => { if (layers[top] === b) a.classList.remove("on"); }, 750); top = 1 - top; skins.forEach((s, k) => s.setAttribute("aria-pressed", k === i)); };
+  skins.forEach((s, i) => s.addEventListener("click", () => { mine = true; wear(i); }));
+  if (!calm) timers.push(setInterval(() => { if (!mine && seen(skins[0])) wear((worn + 1) % skins.length); }, 2400));
+
+  /* 2012 and 2014 */
+  const turn = one(".b-turn"), years = all(".b-btns button", turn), when = (k) => { turn.classList.toggle("now", k === 1); years.forEach((b, i) => b.setAttribute("aria-pressed", i === k)); all(".b-three .y0, .b-three .y1", turn).forEach((d) => { d.inert = !d.classList.contains("y" + k); }); };
+  years.forEach((b, i) => b.addEventListener("click", () => when(i))); when(0);
+
+  /* wall A: six, four, one */
+  const real = one(".b-real"), nums = all(".b-btns button", real), loops = [all(".b-loop img", real), all(".b-scale .light img")], say = one(".b-now", real); let turnNo = 0, touched = false;
+  const layout = (n) => { real.dataset.n = n; nums.forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === n)); say.textContent = say.getAttribute("data-" + n); all(".b-p", real).forEach((d) => { d.style.cssText = d.dataset[n === "6" ? "six" : "four"]; }); };
+  nums.forEach((b) => b.addEventListener("click", () => { touched = true; layout(b.dataset.v); })); layout("6");
+  if (!calm) loops.forEach((g) => timers.push(setInterval(() => { if (!seen(g[0]) || (g === loops[0] && real.dataset.n !== "1")) return; turnNo = (turnNo + 1) % g.length; g.forEach((i, k) => i.classList.toggle("on", k === turnNo)); }, 3200)));
+  loops[1][0].classList.add("on"); one(".b-scale .light .shot-media").addEventListener("click", () => { const g = loops[1], now = g.filter((i) => i.classList.contains("on"))[0]; g[0].setAttribute("data-full", now.getAttribute("src")); }, true);   // opens the portrait that is on the wall
+  if (!calm) { const go = new IntersectionObserver((en) => { if (!en[0].isIntersecting) return; go.disconnect(); ["4", "1"].forEach((n, i) => setTimeout(() => { if (!touched) layout(n); }, 2600 * (i + 1))); }, { threshold: .7 }); go.observe(one(".b-scene")); live.signal.addEventListener("abort", () => go.disconnect()); }
+
+  /* wall C: the prints wait on the floor. Drag them to the wall, or tap one to follow the plan */
+  const wall = one(".b-c"), prints = all(".b-hung", wall), read = one(".b-build .b-now"), hint = L("Drag the photographs to the wall.", "Arraste as fotografias para a parede."), num = (v) => String(Math.round(v)); let hold = null;
+  const spot = (k) => one('.b-spot[data-k="' + k + '"]', wall), put = (b, x, y, r) => { b.cx = x; b.cy = y; b.style.left = (x - b.dataset.w / 2) / 4.66 + "%"; b.style.top = (y - b.dataset.h / 2) / 3.4 + "%"; b.style.rotate = (r || 0) + "deg"; };
+  const state = (b, up, right) => { b.classList.toggle("up", up); spot(b.dataset.k).classList.toggle("lit", right); };
+  const floor = (b) => { state(b, false, false); put(b, +b.dataset.x0 + b.dataset.w / 2, 346 - b.dataset.h / 2, +b.dataset.r); };
+  const toPlan = (b) => { put(b, +b.dataset.x, +b.dataset.y); state(b, true, true); };
+  const tell = (b) => { read.textContent = b ? L("Centre at " + num(b.cx) + " cm from the left and " + num(340 - b.cy) + " cm from the floor", "Centro a " + num(b.cx) + " cm da esquerda e " + num(340 - b.cy) + " cm do chão") : hint; };
+  const point = (e) => { const r = wall.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * 466, y: (e.clientY - r.top) / r.width * 466 }; };
+  prints.forEach((b) => {
+    floor(b);
+    b.addEventListener("pointerdown", (e) => { if (e.button) return; const q = point(e); hold = { b: b, dx: b.cx - q.x, dy: b.cy - q.y, sx: e.clientX, sy: e.clientY, moved: false }; b.setPointerCapture(e.pointerId); });
+    b.addEventListener("pointermove", (e) => { if (!hold || hold.b !== b) return; if (!hold.moved && Math.hypot(e.clientX - hold.sx, e.clientY - hold.sy) < 5) return; if (!hold.moved) { hold.moved = true; b.classList.add("held"); state(b, false, false); } const q = point(e), w = b.dataset.w / 2, h = b.dataset.h / 2; put(b, Math.max(w, Math.min(466 - w, q.x + hold.dx)), Math.max(h, Math.min(346 - h, q.y + hold.dy))); tell(b); });
+    const drop = () => { if (!hold || hold.b !== b) return; const was = hold; hold = null; b.classList.remove("held"); if (!was.moved) return; b.skip = true; setTimeout(() => { b.skip = false; }, 60); if (Math.hypot(b.cx - b.dataset.x, b.cy - b.dataset.y) < 24) toPlan(b); else if (b.cy > 340 - b.dataset.h / 2 - 26) floor(b); else state(b, true, false); tell(b.classList.contains("up") ? b : null); };
+    b.addEventListener("pointerup", drop); b.addEventListener("pointercancel", drop); b.addEventListener("dragstart", (e) => e.preventDefault());
+    b.addEventListener("click", () => { if (b.skip) return; if (spot(b.dataset.k).classList.contains("lit")) { floor(b); tell(); } else { toPlan(b); tell(b); } });
+  });
+  one('.b-build [data-v="plan"]').addEventListener("click", () => { prints.forEach((b, i) => setTimeout(() => toPlan(b), calm ? 0 : i * 260)); tell(); read.textContent = wall.getAttribute("aria-label"); });
+  one('.b-build [data-v="down"]').addEventListener("click", () => { prints.forEach(floor); tell(); }); tell();
+
+  /* the rain of the forecast stops */
+  const rain = one(".b-rain"); if (calm) rain.classList.add("dry"); else { const go = new IntersectionObserver((en) => { if (en[0].isIntersecting) { go.disconnect(); setTimeout(() => rain.classList.add("dry"), 4200); } }, { threshold: .55 }); go.observe(rain); live.signal.addEventListener("abort", () => go.disconnect()); }
+
+  /* the works side by side: drag, scroll or use the arrows */
+  const track = one(".b-scale .phone-strip-track"); let pull = null, slid = false;
+  all(".b-scale .f-go button").forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: +b.dataset.go * innerWidth * .6, behavior: calm ? "auto" : "smooth" })));
+  track.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { pull = { x: e.clientX, l: track.scrollLeft }; slid = false; } });
+  window.addEventListener("pointermove", (e) => { if (!pull) return; if (Math.abs(e.clientX - pull.x) > 6) slid = true; if (slid) track.scrollLeft = pull.l - (e.clientX - pull.x); }, live);
+  window.addEventListener("pointerup", () => { pull = null; }, live);
+  track.addEventListener("dragstart", (e) => e.preventDefault()); track.addEventListener("click", (e) => { if (slid) { e.stopPropagation(); e.preventDefault(); slid = false; } }, true);
+
+  /* guide: you walk through the floor plan with the page. Click a point to go there */
+  const guide = one(".b-guide"), way = one(".way", guide), done = one(".done", guide), me = one(".me", guide), stops = one(".stops", guide), len = way.getTotalLength(); done.setAttribute("d", way.getAttribute("d")); done.style.strokeDasharray = len;
+  const heads = slides.map((s, i) => ({ s: s, i: i, h: one("h1, h2", s) })).filter((x) => x.h);
+  const span = () => { const r = bx.getBoundingClientRect(); return { top: r.top + scrollY, len: Math.max(1, r.height - innerHeight) }; }, clamp = (v) => Math.max(0, Math.min(1, v));
+  const pts = heads.map((x) => { const g = document.createElementNS("http://www.w3.org/2000/svg", "circle"), label = one("img", x.h) ? one("img", x.h).alt : x.h.textContent; g.setAttribute("r", "4.5"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", label); g.innerHTML = "<title>" + esc(label) + "</title>"; const go = () => x.s.scrollIntoView({ behavior: calm ? "auto" : "smooth" }); g.addEventListener("click", go); g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); stops.appendChild(g); return g; });
+  let head0 = 0, room0 = 1, foot = 0;   // measured only when the page changes size, so that scrolling stays light
+  const measure = () => { const s = span(); head0 = s.top; room0 = s.len; foot = bx.getBoundingClientRect().bottom + scrollY; heads.forEach((x, i) => { const q = way.getPointAtLength(clamp((x.s.getBoundingClientRect().top + scrollY - head0) / room0) * len); pts[i].setAttribute("cx", q.x); pts[i].setAttribute("cy", q.y); }); paint(); };
+  const paint = () => { const k = clamp((scrollY - head0) / room0), at = way.getPointAtLength(k * len); me.setAttribute("cx", at.x); me.setAttribute("cy", at.y); done.style.strokeDashoffset = len * (1 - k); guide.classList.toggle("show", foot - scrollY > innerHeight * .9 && scrollY > 160); };
+  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); window.addEventListener("resize", measure, live); if (window.ResizeObserver) { const o = new ResizeObserver(measure); o.observe(bx); live.signal.addEventListener("abort", () => o.disconnect()); } measure(); guideRests(guide, live);
+}
+
 function viewProject(slug) {
   if (slug === "tapete-para-misturar-o-mundo-com-brinquedo-emprestado") return viewTapete(bySlug(slug));
+  if (slug === "pele-bruta") return viewPele(bySlug(slug));
   if (slug === "folhas") return viewFolhas(bySlug(slug));   // its own page, as slides
   if (slug === "maite") return viewMaite(bySlug(slug));
   if (slug === "a-hora-do-rush") return viewRush(bySlug(slug));
@@ -5715,6 +6018,7 @@ function route() {
   wireBP(view);
   wireFolhas(view);
   wireMaite(view);
+  wirePele(view);
   wireRush(view);
   wireTapete(view);
   wireLightbox();
