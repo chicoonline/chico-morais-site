@@ -175,6 +175,8 @@
   *, *::before, *::after { box-sizing: border-box; }
 
   :root {
+    /* Size of all reading text (Inter and captions). 1 = the old size, 1.1 = 10% bigger */
+    --text-size: 1.1;
     color-scheme: light dark;
     --paper: #faf8f3;
     --paper-2: #f0ebe2;
@@ -202,7 +204,7 @@
     background: var(--paper);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 17px;
+    font-size: calc(17px * var(--text-size));
     line-height: 1.65;
     font-weight: 400;
     text-align: left;
@@ -256,7 +258,7 @@
 
   .nav { display: flex; gap: 4px; }
   .nav a {
-    font-size: 14px; padding: 8px 14px; border-radius: 999px; color: var(--ink-2);
+    font-size: calc(14px * var(--text-size)); padding: 8px 14px; border-radius: 999px; color: var(--ink-2);
     transition: color .25s, background-color .25s;
   }
   .nav a:hover { color: var(--ink); }
@@ -294,7 +296,7 @@
 
   .lede { font-size: clamp(19px, 2.3vw, 25px); line-height: 1.5; font-family: var(--serif); color: var(--ink); max-width: 46ch; }
   .prose { max-width: 68ch; }
-  .prose p { color: var(--ink-2); font-size: 17.5px; }
+  .prose p { color: var(--ink-2); font-size: calc(17.5px * var(--text-size)); }
   .prose p:last-child { margin-bottom: 0; }
   .prose p a:not(.btn) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .prose p a:not(.btn):hover { text-decoration-thickness: 2px; }
@@ -354,7 +356,7 @@
   .card-tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
   .card h3 { font-size: clamp(22px, 2.6vw, 30px); }
-  .card .card-sub { font-size: 15px; color: var(--ink-2); max-width: 52ch; }
+  .card .card-sub { font-size: calc(15px * var(--text-size)); color: var(--ink-2); max-width: 52ch; }
   .card a.card-link:hover h3 { color: var(--accent); }
   .card-ext { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; color: var(--ink-3); margin-top: 2px; transition: color .3s; }
   .card a.card-link:hover .card-ext { color: var(--accent); }
@@ -380,7 +382,7 @@
   .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); margin-top: clamp(34px, 5vw, 56px); border-top: 1px solid var(--line); }
   .meta-row { display: grid; grid-template-columns: 130px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line-2); }
   .meta-k { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
-  .meta-v { font-size: 15.5px; }
+  .meta-v { font-size: calc(15.5px * var(--text-size)); }
   .detail-cover { margin-top: clamp(36px, 6vw, 72px); }
 
   .story { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); padding-block: clamp(30px, 5vw, 54px); border-top: 1px solid var(--line-2); }
@@ -392,7 +394,7 @@
   .callout { margin: 0 0 16px; padding: 20px 22px; border-radius: 4px; background: var(--paper-2); border-left: 2px solid var(--accent-2); }
   .callout.note { border-left-color: var(--accent); }
   .callout h4 { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
-  .callout p { font-size: 15px; color: var(--ink-2); margin: 0; }
+  .callout p { font-size: calc(15px * var(--text-size)); color: var(--ink-2); margin: 0; }
 
   .photoband { margin-top: clamp(28px, 4vw, 54px); }
   .prow { display: grid; gap: clamp(8px, 1vw, 18px); margin-bottom: clamp(8px, 1vw, 18px); }
@@ -421,7 +423,7 @@
   .feat-n b { color: var(--accent); font-weight: 500; }
   .feat-n::after { content: ""; flex: 1; height: 1px; background: var(--line-2); }
   .feat h3 { font-size: clamp(25px, 3.1vw, 42px); margin: 14px 0 10px; }
-  .feat .card-sub { font-size: 15.5px; max-width: 46ch; }
+  .feat .card-sub { font-size: calc(15.5px * var(--text-size)); max-width: 46ch; }
   .feat-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--line); padding-bottom: 3px; transition: color .25s, border-color .25s; }
   .feat-media:hover ~ .feat-body h3, .feat-body:hover h3 { color: var(--accent); }
   .feat-body:hover .feat-more { color: var(--accent); border-color: var(--accent); }
@@ -433,7 +435,7 @@
   .video-fig:last-child { margin-bottom: 0; }
   .video-wrap { position: relative; border-radius: 3px; overflow: hidden; background: #000; border: 1px solid var(--line-2); }
   .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-  .video-fig figcaption { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-3); margin-top: 12px; }
+  .video-fig figcaption { font-family: var(--mono); font-size: calc(11px * var(--text-size)); letter-spacing: .04em; color: var(--ink-3); margin-top: 12px; }
 
   .pgal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); align-items: start; }
   .pgal .pf { margin: 0; position: relative; }
@@ -488,7 +490,7 @@
   .mx-full { max-width: 1020px; margin: clamp(10px, 2.5vw, 30px) auto clamp(40px, 5.5vw, 84px); }
   .mx-panel { background: var(--card); border: 1px solid var(--line-2); border-radius: 3px; padding: clamp(16px, 2.4vw, 26px); color: var(--ink); box-shadow: var(--shadow); }
   .mx-panel h2 { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 27px); letter-spacing: -0.01em; line-height: 1.15; color: var(--ink); margin: 0 0 6px; font-weight: 400; text-transform: none; }
-  .mx-h2sub { font-size: 15px; color: var(--ink-2); margin: 0 0 16px; max-width: 68ch; }
+  .mx-h2sub { font-size: calc(15px * var(--text-size)); color: var(--ink-2); margin: 0 0 16px; max-width: 68ch; }
   .mx-h2sub code { font-family: var(--mono); background: var(--paper-2); padding: 1px 5px; border-radius: 4px; font-size: .92em; color: var(--accent); border: 1px solid var(--line-2); }
   .mx-stage { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
   @media (min-width: 760px) { .mx-stage { grid-template-columns: minmax(0, 2.4fr) minmax(210px, 0.85fr); } }
@@ -513,7 +515,7 @@
   .mx-btnrow { display: flex; gap: 8px; flex-wrap: wrap; } .mx-btnrow button { flex: 1 1 auto; }
   .mx-modes { display: grid; grid-template-columns: 1fr; gap: 6px; }
   .mx-modes button { text-align: left; }
-  .mx-cuenote { font-size: 12px; color: var(--ink-3); margin: 0; line-height: 1.5; }
+  .mx-cuenote { font-size: calc(12px * var(--text-size)); color: var(--ink-3); margin: 0; line-height: 1.5; }
   .mx-panel label { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); display: flex; justify-content: space-between; margin-bottom: 4px; }
   .mx-panel input[type=range] { width: 100%; accent-color: var(--accent); }
   .mx-meter { height: 64px; background: #0f1513; border: 1px solid #233029; border-radius: 7px; position: relative; overflow: hidden; }
@@ -745,7 +747,7 @@
   .plan-diagram { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; max-width: var(--maxw); margin: 0 auto clamp(30px, 4.4vw, 58px); padding-inline: var(--pad); }
   .plan-col { display: flex; flex-direction: column; gap: 10px; }
   .plan-h { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0; }
-  .plan-cell { border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; font-size: 14px; color: var(--ink-2); margin: 0; }
+  .plan-cell { border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; font-size: calc(14px * var(--text-size)); color: var(--ink-2); margin: 0; }
   .plan-arrow { align-self: center; font-size: 22px; color: var(--ink-3); }
   .knob-svg { width: 100%; height: auto; display: block; }
   .knob-svg .knob-box { fill: none; stroke-width: 1.5; stroke: var(--ink-3); }
@@ -756,7 +758,7 @@
   .filmstrip .frame { flex: 0 0 auto; width: clamp(110px, 14vw, 160px); margin: 0; }
   .filmstrip .frame .fn { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
   @media (max-width: 720px) { .plan-diagram { grid-template-columns: 1fr; } .plan-arrow { transform: rotate(90deg); justify-self: center; } }
-  .deck-cap { display: flex; align-items: baseline; gap: 10px; margin-top: 11px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-3); line-height: 1.5; }
+  .deck-cap { display: flex; align-items: baseline; gap: 10px; margin-top: 11px; font-family: var(--mono); font-size: calc(11px * var(--text-size)); letter-spacing: .04em; color: var(--ink-3); line-height: 1.5; }
   .deck-cap .k { text-transform: uppercase; letter-spacing: .13em; color: var(--accent); white-space: nowrap; opacity: .92; flex: 0 0 auto; }
   .deck-cap .t { min-width: 0; overflow-wrap: break-word; }
   .deck-cap .n { color: var(--ink-3); opacity: .65; white-space: nowrap; }
@@ -790,7 +792,7 @@
   .focus-grid a.focus:hover h3 { color: var(--accent); }
   .focus .v-open { color: var(--accent); }
   .focus h3 { font-size: 20px; margin-bottom: 8px; }
-  .focus p { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+  .focus p { font-size: calc(14.5px * var(--text-size)); color: var(--ink-2); margin: 0; }
   .focus-img { aspect-ratio: 3 / 2; overflow: hidden; border-radius: 2px; background: var(--paper-2); border: 1px solid var(--line-2); margin-bottom: 14px; }
   .focus-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .focus-img-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
@@ -808,7 +810,7 @@
   .tl-row { display: grid; grid-template-columns: 150px 1fr; gap: clamp(16px, 3vw, 40px); padding: 20px 0; border-bottom: 1px solid var(--line-2); }
   .tl-year { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: .04em; }
   .tl-main h3 { font-size: 19px; }
-  .tl-main p { font-size: 14px; color: var(--ink-2); margin: 4px 0 0; }
+  .tl-main p { font-size: calc(14px * var(--text-size)); color: var(--ink-2); margin: 4px 0 0; }
 
   .langs { display: flex; flex-direction: column; gap: 14px; }
   .skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 30px) clamp(24px, 4vw, 56px); }
@@ -816,7 +818,7 @@
   .awards { display: flex; flex-direction: column; }
   .award { display: grid; grid-template-columns: 92px 1fr; gap: clamp(16px, 3vw, 40px); padding: 15px 0; border-bottom: 1px solid var(--line-2); align-items: baseline; }
   .aw-year { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: .04em; }
-  .aw-text { font-size: 15.5px; color: var(--ink-2); }
+  .aw-text { font-size: calc(15.5px * var(--text-size)); color: var(--ink-2); }
   .lang { display: grid; grid-template-columns: 120px 1fr 84px; align-items: center; gap: 16px; }
   .lang-name { font-family: var(--serif); font-size: 19px; }
   .lang-bar { height: 3px; background: var(--line-2); border-radius: 999px; overflow: hidden; }
@@ -836,13 +838,13 @@
   .foot-grid { display: grid; grid-template-columns: 1fr auto; gap: 32px; padding-bottom: 40px; }
   .foot-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .foot-col, .foot-col p, .foot-col a { overflow-wrap: anywhere; }
-  .foot-col a { font-size: 15px; color: var(--ink-2); }
+  .foot-col a { font-size: calc(15px * var(--text-size)); color: var(--ink-2); }
   .foot-col a:hover { color: var(--accent); }
   #footLinks { display: flex; flex-flow: row wrap; align-items: center; gap: 10px 22px; min-width: 0; }
   #footLinks a { white-space: nowrap; }
   .foot-name { font-family: var(--serif); font-size: 22px; margin: 0; }
   .foot-label { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 4px; }
-  .foot-base { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-block: 22px; border-top: 1px solid var(--line-2); font-size: 13px; }
+  .foot-base { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-block: 22px; border-top: 1px solid var(--line-2); font-size: calc(13px * var(--text-size)); }
 
   .reveal { opacity: 1; transform: none; }
   .reveal-ready .reveal { opacity: 0; transform: translateY(16px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
@@ -958,12 +960,17 @@
   .hero .eyebrow::before { background: var(--ink-3); }
   .hero .hero-role { margin: 26px 0 0; font-family: var(--serif); font-size: clamp(22px, 2.6vw, 36px); line-height: 1.25; letter-spacing: -.01em; text-transform: none; color: var(--ink); }
   .hero .hero-role .rot { color: var(--accent); }
-  .hero-lede { margin: 18px 0 0; max-width: 52ch; font-family: var(--sans); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; color: var(--ink-2); }
+  .hero-lede { margin: 18px 0 0; max-width: 52ch; font-family: var(--sans); font-size: calc(clamp(17px, 1.5vw, 20px) * var(--text-size)); line-height: 1.6; color: var(--ink-2); }
   .hero-lede b { color: var(--ink); font-weight: 500; }
+  /* Home: the "Since 2008" sentence between the projects and "What I do" */
+  .path-text { margin: 0; max-width: 30ch; font-family: var(--serif); font-size: clamp(26px, 3.6vw, 50px); line-height: 1.25; letter-spacing: -.01em; color: var(--ink); }
+  .do-lede { margin: 0 0 clamp(28px, 4vw, 48px); }
+  @media (min-width: 861px) { .focus-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* Labels in Martian Mono are wider: keep buttons and photo-strip controls inside small screens */
   @media (max-width: 480px) {
     .btn { max-width: 100%; white-space: normal; }
     .phone-strip-bar { flex-wrap: wrap; }
+    .hero .hero-hud { letter-spacing: .04em; }
   }
   .hero-cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
   .hero .marquee { margin-top: clamp(36px, 5vw, 60px); border-top-color: var(--line-2); border-bottom-color: var(--line-2); }
@@ -2371,7 +2378,16 @@ function pbandEl(s) {
 /* "Chico Morais" drawn from Young Serif: h and i joined at the foot, Morais slanted 14 degrees (Dec 2026) */
 const NAME_MARK = '<svg class="name-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3560 1764" fill="currentColor"><path d="M725 560Q731 563 735 565.5Q739 568 739 573Q739 575 737 581Q721 620 693.5 660.5Q666 701 625.5 736Q585 771 529.5 792Q474 813 402 813Q282 813 199 763Q116 713 73 626.5Q30 540 30 433Q30 383 41 328.5Q52 274 77 222Q102 170 144.5 128.5Q187 87 250 62.5Q313 38 399 38Q471 38 523 56Q575 74 610 101.5Q645 129 666 159Q687 189 696 215Q705 241 705 254Q705 268 688 274L566 317Q556 321 548 321Q536 321 536 311Q536 309 537 296Q538 283 538 278Q538 242 525 205Q512 168 480 142.5Q448 117 391 117Q337 117 300.5 143Q264 169 242 211Q220 253 210.5 300Q201 347 201 389Q201 486 224 559.5Q247 633 295.5 674.5Q344 716 418 716Q492 716 539.5 690Q587 664 615.5 626.5Q644 589 660 553Q666 540 677 540Q682 540 690 544ZM1366 740Q1381 740 1381 755V785Q1381 800 1366 800H1094Q1079 800 1079 785V755Q1079 740 1094 740H1097Q1125 740 1137 712.5Q1149 685 1149 645V474Q1149 424 1136 399.5Q1123 375 1077 375Q1040 375 1004.5 397Q969 419 955 451V645Q955 685 973.5 712.5Q992 740 1029 740H1031Q1046 740 1046 755V785Q1046 800 1031 800H740Q725 800 725 785V755Q725 740 740 740H742Q779 740 797 712.5Q815 685 815 645V270Q815 243 811.5 218Q808 193 796 175.5Q784 158 756 155Q744 154 744 142V108Q744 102 747.5 99.5Q751 97 758 95Q805 79 853.5 57Q902 35 946 2Q949 0 951 0H952Q954 0 954 2V386Q963 368 984.5 345Q1006 322 1040 304.5Q1074 287 1120 287Q1167 287 1205.5 302Q1244 317 1267 354.5Q1290 392 1290 460V645Q1290 685 1308 712.5Q1326 740 1363 740ZM1676 740Q1691 740 1691 755V785Q1691 800 1674 800H1391Q1374 800 1374 785V755Q1374 740 1389 740H1391Q1428 740 1445.5 712.5Q1463 685 1463 645V539Q1463 516 1459.5 493Q1456 470 1444 453Q1432 436 1404 433Q1392 432 1392 420V386Q1392 380 1396 377.5Q1400 375 1407 373Q1486 347 1528.5 319.5Q1571 292 1591 271Q1593 269 1595 269H1598Q1600 269 1600 271V644Q1600 684 1618 712Q1636 740 1673 740ZM1533 60Q1559 60 1584 85Q1609 110 1609 135Q1609 160 1584 185Q1559 210 1533 210Q1509 210 1483 185Q1458 161 1458 135Q1458 110 1483 85Q1508 60 1533 60ZM2148 665Q2156 671 2156 678Q2156 680 2154 686Q2125 750 2068.5 781.5Q2012 813 1945 813Q1889 813 1843 788.5Q1797 764 1765 723Q1733 682 1718 631Q1703 580 1707 526Q1714 443 1753 390Q1792 337 1847.5 312Q1903 287 1959 287Q2025 287 2066 307Q2107 327 2129 359Q2151 391 2159 426Q2160 430 2160 433Q2160 441 2148 444L2033 474Q2027 476 2024 476Q2017 476 2017 469Q2017 465 2017.5 461Q2018 457 2018 450Q2018 418 1998 393Q1978 368 1936 368Q1898 368 1876 392Q1854 416 1844.5 453.5Q1835 491 1835 532Q1835 581 1848 625Q1861 669 1890.5 696.5Q1920 724 1971 724Q2011 724 2045 704.5Q2079 685 2101 651Q2105 644 2113 644Q2118 644 2122 647ZM2435 287Q2492 287 2540.5 309.5Q2589 332 2624 370.5Q2659 409 2678.5 456.5Q2698 504 2698 555Q2698 629 2663 687.5Q2628 746 2571 779.5Q2514 813 2447 813Q2390 813 2342 791Q2294 769 2258.5 731.5Q2223 694 2203.5 645.5Q2184 597 2184 544Q2184 471 2218 413Q2252 355 2309 321Q2366 287 2435 287ZM2478 732Q2497 732 2520 722Q2543 712 2560.5 687Q2578 662 2578 618Q2578 583 2564.5 540.5Q2551 498 2527.5 458.5Q2504 419 2472.5 393.5Q2441 368 2404 368Q2363 368 2333 398.5Q2303 429 2303 482Q2303 516 2316.5 559Q2330 602 2353.5 641.5Q2377 681 2409 706.5Q2441 732 2478 732ZM1350 800V740H1404V800Z"/><path d="M922.7 1595Q912.7 1635 924.3 1662.5Q936 1690 973 1690Q988 1690 984.2 1705L976.7 1735Q973 1750 958 1750H711Q696 1750 699.7 1735L707.2 1705Q711 1690 726 1690Q763 1690 787.8 1662.5Q812.7 1635 822.7 1595L917.1 1216L562 1694Q554.2 1705 542.2 1705H450.2Q438.2 1705 435 1694L319.1 1216L224.7 1595Q214.7 1635 225.8 1662.5Q237 1690 274 1690Q289 1690 285.2 1705L277.7 1735Q274 1750 259 1750H12Q-3 1750 0.7 1735L8.2 1705Q12 1690 27 1690Q64 1690 89.3 1662.5Q114.7 1635 124.7 1595L254.3 1075Q242.3 1067 227.7 1063.5Q213 1060 196 1060Q181 1060 184.8 1045L192.3 1015Q196 1000 211 1000H399Q413 1000 414.8 1009L541.1 1525L924.8 1009Q931 1000 945 1000H1133Q1148 1000 1144.3 1015L1136.8 1045Q1133 1060 1118 1060Q1102 1060 1085.2 1063.5Q1068.3 1067 1052.3 1075ZM1385.9 1237Q1442.9 1237 1485.8 1259.5Q1528.7 1282 1554.1 1320.5Q1579.5 1359 1587.2 1406.5Q1594.8 1454 1582.1 1505Q1563.6 1579 1514.1 1637.5Q1464.5 1696 1399.1 1729.5Q1333.8 1763 1266.8 1763Q1209.8 1763 1167.3 1741Q1124.7 1719 1098.6 1681.5Q1072.4 1644 1065 1595.5Q1057.6 1547 1070.8 1494Q1089 1421 1137.5 1363Q1186 1305 1251.4 1271Q1316.9 1237 1385.9 1237ZM1318 1682Q1337 1682 1362.5 1672Q1387.9 1662 1411.7 1637Q1435.4 1612 1446.4 1568Q1455.1 1533 1452.2 1490.5Q1449.3 1448 1435.7 1408.5Q1422 1369 1396.9 1343.5Q1371.7 1318 1334.7 1318Q1293.7 1318 1256.1 1348.5Q1218.5 1379 1205.3 1432Q1196.8 1466 1199.6 1509Q1202.4 1552 1216 1591.5Q1229.7 1631 1255.3 1656.5Q1281 1682 1318 1682ZM1854.5 1355Q1896 1297 1951.4 1267Q2006.9 1237 2059.9 1237Q2106.9 1237 2133.4 1263Q2159.9 1289 2147.2 1340Q2141.7 1362 2133.5 1379Q2125.3 1396 2105.3 1404L2001.8 1442Q1995.3 1444 1992.3 1444Q1983.3 1444 1985.5 1435Q1986.3 1432 1989.8 1426Q1999.3 1412 2004 1399Q2008.8 1386 2011.3 1376Q2018 1349 2007.6 1336.5Q1997.2 1324 1977.2 1324Q1954.2 1324 1930.7 1338Q1907.2 1352 1887.3 1372Q1867.3 1392 1855.5 1411L1809.7 1595Q1799.7 1635 1810.8 1662.5Q1822 1690 1859 1690H1861Q1876 1690 1872.2 1705L1864.7 1735Q1861 1750 1846 1750H1555Q1540 1750 1543.7 1735L1551.2 1705Q1555 1690 1570 1690H1572Q1609 1690 1633.8 1662.5Q1658.7 1635 1668.7 1595L1700.1 1469Q1706.8 1442 1709.5 1417Q1712.3 1392 1704.6 1374.5Q1697 1357 1669.7 1354Q1658 1353 1661 1341L1669.5 1307Q1672 1297 1687.7 1294Q1761.4 1283 1820.9 1259Q1880.4 1235 1902.9 1221Q1906.4 1219 1908.4 1219H1910.4Q1912.4 1219 1911.9 1221Q1911.7 1222 1905.7 1236Q1899.7 1250 1890.8 1271.5Q1881.9 1293 1871.8 1315.5Q1861.7 1338 1854.5 1355ZM2614.1 1565Q2605.2 1601 2609.1 1629.5Q2612.9 1658 2648.7 1663Q2660.4 1664 2657.5 1676L2649.2 1709Q2645.7 1723 2630.7 1723Q2581.7 1723 2547.9 1728.5Q2514 1734 2488.4 1742.5Q2462.8 1751 2437.3 1761Q2432.8 1763 2429.8 1763H2426.8Q2424.8 1763 2425.8 1759Q2426.8 1755 2432.6 1739.5Q2438.5 1724 2445.9 1704.5Q2453.2 1685 2458.7 1671Q2450.5 1684 2428.5 1706Q2406.5 1728 2370.6 1745.5Q2334.8 1763 2283.8 1763Q2249.8 1763 2214.8 1749Q2179.7 1735 2153.5 1704Q2127.2 1673 2118.3 1622.5Q2109.4 1572 2127.6 1499Q2150.8 1406 2198.6 1348.5Q2246.4 1291 2306.7 1264Q2366.9 1237 2426.9 1237Q2475.9 1237 2513.2 1252Q2550.4 1267 2574.5 1295Q2603.2 1284 2624.1 1274.5Q2644.9 1265 2660.4 1255Q2666.4 1251 2672.9 1247Q2679.4 1243 2687.4 1239Q2690.9 1237 2692.9 1237H2693.9Q2695.9 1237 2695.4 1239ZM2513.3 1408Q2515.3 1388 2509.9 1363.5Q2504.5 1339 2485.8 1321.5Q2467.2 1304 2428.2 1304Q2380.2 1304 2347.3 1327.5Q2314.5 1351 2294.8 1388Q2275 1425 2264.6 1467Q2240.6 1563 2265.2 1619Q2289.7 1675 2350.7 1675Q2386.7 1675 2411.1 1659.5Q2435.4 1644 2448.4 1628Q2461.4 1612 2463.2 1609ZM2988 1690Q3003 1690 2999.2 1705L2991.7 1735Q2988 1750 2971 1750H2688Q2671 1750 2674.7 1735L2682.2 1705Q2686 1690 2701 1690H2703Q2740 1690 2764.3 1662.5Q2788.7 1635 2798.7 1595L2825.1 1489Q2830.8 1466 2833.1 1443Q2835.3 1420 2827.5 1403Q2819.8 1386 2792.5 1383Q2780.8 1382 2783.8 1370L2792.2 1336Q2793.7 1330 2798.3 1327.5Q2803 1325 2810.5 1323Q2896 1297 2945.3 1269.5Q2994.7 1242 3019.9 1221Q3022.4 1219 3024.4 1219H3027.4Q3029.4 1219 3028.9 1221L2935.9 1594Q2925.9 1634 2936.9 1662Q2948 1690 2985 1690ZM3014.5 1010Q3040.5 1010 3059.3 1035Q3078 1060 3071.8 1085Q3065.6 1110 3034.3 1135Q3003.1 1160 2977.1 1160Q2953.1 1160 2933.3 1135Q2914.3 1111 2920.8 1085Q2927 1060 2958.3 1035Q2989.5 1010 3014.5 1010ZM3523 1405Q3516.3 1408 3512.3 1408Q3505.3 1408 3501 1401Q3470.2 1344 3427 1321Q3383.7 1298 3347.7 1298Q3321.7 1298 3297 1309Q3272.2 1320 3265 1349Q3259.5 1371 3272.4 1385.5Q3285.3 1400 3309 1409Q3332.8 1418 3358 1425Q3394.8 1434 3431.3 1446Q3467.8 1458 3495.9 1477.5Q3524.1 1497 3537.4 1526Q3550.6 1555 3539.7 1599Q3527.9 1646 3493.2 1683Q3458.5 1720 3406.1 1741.5Q3353.8 1763 3288.8 1763Q3257.8 1763 3230.1 1755.5Q3202.5 1748 3179.5 1736Q3174.2 1733 3171.2 1733Q3164.2 1733 3162.5 1740Q3162 1742 3162.5 1748Q3163 1754 3162.5 1756Q3160.5 1764 3148.5 1764H3112.5Q3101.5 1764 3098 1754L3052.2 1593Q3050.6 1587 3051.4 1584Q3053.1 1577 3062.4 1572L3097.9 1554Q3104.6 1551 3107.6 1551Q3113.6 1551 3116.4 1560Q3147.2 1633 3197.9 1664Q3248.7 1695 3309.7 1695Q3405.7 1695 3419.9 1638Q3426.4 1612 3407.2 1595Q3387.9 1578 3356.1 1567Q3324.4 1556 3291.4 1548Q3231.4 1532 3198.5 1511.5Q3165.6 1491 3152.4 1467.5Q3139.3 1444 3138.7 1420.5Q3138 1397 3143.5 1375Q3158.5 1315 3214.2 1276Q3269.9 1237 3348.9 1237Q3395.9 1237 3428.8 1249.5Q3461.7 1262 3473.7 1270Q3477.2 1272 3479.2 1272Q3482.2 1272 3483.2 1268Q3483.9 1265 3483.2 1256Q3483.4 1251 3483.5 1248.5Q3483.7 1246 3484.2 1244Q3486.7 1234 3499.7 1234H3525.7Q3538.7 1234 3539.9 1245L3558.3 1372Q3559.8 1378 3558.8 1382Q3557 1389 3548 1393Z"/></svg>';
 
+/* The intro text, spread over the home page: first sentence at the top, last sentence under "What I do",
+   everything between them after the projects. The text itself is SITE.intro, in one piece. */
+function introParts() {
+  const s = LL(SITE.intro).match(/[^.]+\.\s*/g) || [LL(SITE.intro)];
+  if (s.length < 3) return { top: LL(SITE.intro), path: "", today: "" };
+  return { top: s[0].trim(), path: s.slice(1, -1).join("").trim(), today: s[s.length - 1].trim() };
+}
+
 function viewHome() {
+  const intro = introParts();
   const ser = PHOTOGRAPHY.series;
   const band =
     '<div class="prow one">' + pbandEl(ser[0]) + "</div>" +
@@ -2383,20 +2399,23 @@ function viewHome() {
     '<div class="container hero-inner">' +
     '<h1 style="margin-top:18px"><span class="name-text">Chico Morais</span>' + NAME_MARK + "</h1>" +
     '<p class="hero-role">' + esc(LL(SITE.heroLine)) + "</p>" +
-    '<p class="hero-lede">' + esc(LL(SITE.intro)) + "</p>" +
+    '<p class="hero-lede">' + esc(intro.top) + "</p>" +
     '<p class="hero-cta"><a class="btn" href="#/work">' + esc(L("View selected work", "Ver trabalhos selecionados")) + ' <span class="arrow">→</span></a><a class="btn ghost" href="#/contact">' + esc(L("Get in touch", "Vamos conversar")) + "</a></p>" +
     "</div>" +
     '<div class="container hero-foot"><span class="hero-scroll">' + esc(L("Scroll to explore", "Role para explorar")) + ' <span class="hs-arrow">↓</span></span><span class="hero-hud" id="heroHud"></span></div>' +
     "</section>" +
 
     '<section class="section"><div class="container">' +
-    '<div class="sec-head"><div><p class="eyebrow">' + esc(L("Practice", "Atuação")) + '</p><h2 class="sec-title" style="margin-top:16px">' + L("What I <em>do</em>", "O que <em>faço</em>") + "</h2></div></div>" +
-    '<div class="focus-grid">' + SITE.practice.map((f, i) => '<div class="focus reveal"><h3>' + pad2(i + 1) + " · " + esc(LL(f.title)) + "</h3><p>" + esc(LL(f.text)) + "</p></div>").join("") + "</div>" +
-    "</div></section>" +
-
-    '<section class="section"><div class="container">' +
     '<div class="sec-head"><div><p class="eyebrow">' + esc(L("Work", "Trabalhos")) + '</p><h2 class="sec-title" style="margin-top:16px">' + L("Selected <em>work</em>", "Trabalhos <em>selecionados</em>") + '</h2></div><a class="btn ghost" href="#/work">' + esc(L("All projects →", "Todos os projetos →")) + "</a></div>" +
     '<div class="feat-list">' + PROJECTS.map((p, i) => featEl(p, i, PROJECTS.length)).join("") + "</div>" +
+    "</div></section>" +
+
+    (intro.path ? '<section class="section path"><div class="container"><p class="path-text reveal">' + esc(intro.path) + "</p></div></section>" : "") +
+
+    '<section class="section"><div class="container">' +
+    '<div class="sec-head"><div><p class="eyebrow">' + esc(L("Practice", "Atuação")) + '</p><h2 class="sec-title" style="margin-top:16px">' + L("What I <em>do</em>", "O que <em>faço</em>") + "</h2></div></div>" +
+    (intro.today ? '<p class="lede do-lede">' + esc(intro.today) + "</p>" : "") +
+    '<div class="focus-grid four">' + SITE.practice.map((f, i) => '<div class="focus reveal"><h3>' + pad2(i + 1) + " · " + esc(LL(f.title)) + "</h3><p>" + esc(LL(f.text)) + "</p></div>").join("") + "</div>" +
     "</div></section>" +
 
     '<section class="section"><div class="container">' +
