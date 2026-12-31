@@ -1108,12 +1108,13 @@
   .f-small h2 { font-size: clamp(24px, 2.6vw, 37px); margin-bottom: clamp(14px, 1.6vw, 22px); }
   .f-quote { font-family: var(--serif); font-size: clamp(34px, 6vw, 88px); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 clamp(28px, 4vw, 54px); max-width: 13em; }
   .f-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: space-between; gap: clamp(16px, 4vw, 60px); margin-top: clamp(36px, 5vw, 70px); }
-  .f-ba { position: relative; width: min(100%, 331px); margin: 0 auto; }
+  .f-ba { position: relative; width: min(100%, 331px); margin: 0 auto; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .f-ba img { display: block; width: 100%; height: auto; }
+  .f-ba img:not(.top) { clip-path: inset(0 0 0 calc(var(--p, 50%) - 1.5px)); }   /* each side shows one picture only, so the reflections do not add up */
   .f-ba .top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p, 50%)) 0 0); }
   .f-ba::after { content: ""; position: absolute; top: 17%; height: 58%; left: var(--p, 50%); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35); pointer-events: none; }
   .f-ba::before { content: "\2194"; position: absolute; z-index: 1; top: 46%; left: var(--p, 50%); width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: #fff; color: #0b303d; box-shadow: 0 0 0 1px rgba(0,0,0,.35); display: grid; place-items: center; font: 20px/1 var(--sans); pointer-events: none; }
-  .f-ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .f-ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
   .f-ba:focus-within { outline: 2px solid currentColor; outline-offset: 8px; }
 
   /* 12 the app */
@@ -1150,6 +1151,8 @@
     .fs.has-peek { flex-direction: column; }
     .f-nums { grid-template-columns: minmax(0, 1fr); }
     .fs.f-mark { min-height: 480px; } .f-mark .f-logo { margin-top: -80px; }
+    .fx .f-two .f-ch { width: auto; max-width: 56vw; max-height: 220px; margin: 0 auto; }
+    .f-chips { flex-wrap: nowrap; gap: 9px; } .f-chips button { flex: 0 1 38px; min-width: 0; width: auto; height: auto; aspect-ratio: 1; } .f-chips button[aria-pressed="true"] { transform: scale(1.06); box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0b303d; }
     .f-paths { grid-template-columns: minmax(0, 1fr); } .f-paths li.on { grid-template-columns: 96px 1fr; }
     .f-studies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .f-pats > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fx .f-pats .shot img { height: 74vw; } .f-pats figure:last-child { grid-column: 1 / -1; }
@@ -3044,7 +3047,7 @@ function viewFolhas(p) {
   const s8 = sent(8);
   const critique = slide("plum f-small", "cereja", H(8) + '<p class="f-quote reveal">' + esc(LL(S[8].quote)) + '</p><p class="f-txt reveal">' + T(8) + '</p><div class="f-trio">' + fig("layout-concrete") + fig("layout-leaves") + fig("pattern-before") + "</div>");
   const ba = shot("juice-mid-top");
-  const soften = slide("", "cereja", '<div class="f-two"><p class="f-big reveal">' + esc(LL(ba.c)) + '</p><div class="f-ba"><img src="' + F_IMG + 'a-sucos.webp" alt=""><img class="top" src="' + F_IMG + 'a-sucos-loud.webp" alt=""><input type="range" min="8" max="92" value="50" aria-label="' + esc(LL(ba.c)) + '"></div></div>');
+  const soften = slide("", "cereja", '<div class="f-two"><p class="f-big reveal">' + esc(LL(ba.c)) + '</p><div class="f-ba"><img src="' + F_IMG + 'a-sucos.webp" alt=""><img class="top" src="' + F_IMG + 'a-sucos-loud.webp" alt=""><input type="range" min="3" max="97" value="50" aria-label="' + esc(LL(ba.c)) + '"></div></div>');
 
   /* 12 the app: the original screens, linked together */
   const app = '<section class="fs blue f-app" data-who="tomate"><div class="f-pat" aria-hidden="true"></div><div class="container"><div class="f-two"><div>' + H(9) + '<p class="f-big f-now" aria-live="polite"></p><p class="f-hint">' + esc(L("Tap the phone: open a restaurant, scroll, go to the map.", "Toque no celular: abra um restaurante, role a tela, vá ao mapa.")) + '</p></div><div class="f-device">' +
@@ -3112,7 +3115,14 @@ function wireFolhas(view) {
 
   /* before and after */
   const ba = fx.querySelector(".f-ba"), range = ba.querySelector("input");
-  range.addEventListener("input", () => ba.style.setProperty("--p", range.value + "%"));
+  const wipe = (v) => { range.value = v; ba.style.setProperty("--p", Math.max(3, Math.min(97, v)) + "%"); };
+  range.addEventListener("input", () => wipe(range.value));
+  let rub = null;   // drag anywhere on the picture: the line stays under the finger
+  const rubTo = (e) => { const r = ba.getBoundingClientRect(); wipe((e.clientX - r.left) / r.width * 100); };
+  ba.addEventListener("dragstart", (e) => e.preventDefault());
+  ba.addEventListener("pointerdown", (e) => { rub = { x: e.clientX, go: e.pointerType === "mouse" }; ba.setPointerCapture(e.pointerId); if (rub.go) rubTo(e); });
+  ba.addEventListener("pointermove", (e) => { if (!rub) return; if (Math.abs(e.clientX - rub.x) > 3) rub.go = true; if (rub.go) rubTo(e); });
+  ba.addEventListener("pointerup", (e) => { if (rub) rubTo(e); rub = null; }); ba.addEventListener("pointercancel", () => { rub = null; });
 
   /* the app: areas are in % of the phone picture */
   const dev = fx.querySelector(".f-device"), now = fx.querySelector(".f-now");
