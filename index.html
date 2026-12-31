@@ -1164,6 +1164,107 @@
     .f-stage { --u: 44vw; flex-wrap: wrap; gap: 26px 18px; padding-inline: var(--pad); }
   }
   @media (prefers-reduced-motion: reduce) { .f-open .f-pat, .f-stage button.hop img { animation: none; } }
+
+  /* ===== Maite as slides =====
+     Uses the slide styles above (.fx, .fs, .f-*). The colours come from Chico's own photos: the clinic's blue cabinets and green wall, Maite's yellow, Tico's brown. */
+  .mx { --f-ink: #38180e; }
+  .mx .fs.blue { background: #8fc6da; } .mx .fs.green { background: #dfe5ae; } .mx .fs.orange { background: #f2a06b; } .mx .fs.yellow { background: #fdd323; }
+  .mx .fs.cream { background: #f8edcf; } .mx .fs.white { background: #f7f6f2; } .mx .fs.navy { background: #57230f; } .mx .fs.purple { background: #23221f; } .mx .fs.plum { background: #8c351d; }
+  .mx .fs.blue, .mx .fs.green, .mx .fs.orange, .mx .fs.yellow, .mx .fs.cream, .mx .fs.white { --line: rgba(56,24,14,.28); --ink-2: #4a261a; --ink-3: #553024; --ink: #38180e; --accent: #38180e; }
+  .mx .f-big { text-wrap: pretty; }
+
+  /* opening: her neck runs off the slide */
+  .m-open { min-height: calc(100vh - var(--head-h)); min-height: calc(100svh - var(--head-h)); padding-block: 40px 0; align-items: stretch; }
+  .m-open .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 20px; align-items: center; }
+  .m-open h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(76px, 13.5vw, 214px); line-height: .92; letter-spacing: -.04em; margin: 0; }
+  .m-open .f-sub { font-family: var(--serif); font-size: clamp(22px, 2.5vw, 36px); line-height: 1.22; margin: clamp(20px, 2.6vw, 36px) 0 0; max-width: 15em; }
+  .m-open .f-year { font-family: var(--mono); font-size: 13px; margin: 16px 0 0; }
+  .m-open .back { position: absolute; top: 0; left: var(--pad); color: var(--f-ink); }
+  .m-open .m-hero { align-self: end; justify-self: end; margin-right: -4%; } .fx .m-open .m-hero img { width: auto; max-width: 100%; max-height: calc(100svh - var(--head-h) - 30px); }
+
+  /* her neck, seen from above, as a border: the idea of the 2009 presentation */
+  .m-edge { padding-bottom: 0; flex-direction: column; justify-content: space-between; gap: clamp(50px, 7vw, 100px); } .m-edge > .container { margin-block: auto; }
+  .m-neck { width: 100%; height: clamp(96px, 11vw, 190px); background: url(src/work/maite/slides/neck.webp) right center / auto 100% repeat-x; }
+
+  .m-photos { padding: 0; min-height: 0; } .m-photos > div { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); width: 100%; }
+  .fx .m-photos .shot, .fx .m-photos .shot-media { height: 100%; } .fx .m-photos .shot img { width: 100%; height: var(--ph, min(72vh, 620px)); object-fit: cover; }
+  .m-photos.m-finalists > div { grid-template-columns: 64fr 36fr; } .fx .m-finalists .shot:first-child img { object-position: 12% 50%; }
+  .m-photos .tall { grid-row: span 2; } .fx .m-photos .tall img { height: 100%; min-height: calc(var(--ph) * 2); }
+
+  /* what the nurses said */
+  .m-said { list-style: none; margin: clamp(36px, 5vw, 70px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 34px); }
+  .m-said li { background: #fffdf6; padding: clamp(22px, 2.6vw, 38px); font-family: var(--serif); font-size: clamp(24px, 2.9vw, 42px); line-height: 1.16; box-shadow: 0 2px 10px rgba(56,24,14,.16); transform: rotate(var(--t, 0deg)); }
+  .m-said small { display: block; font: 400 calc(15.5px * var(--text-size))/1.5 var(--sans); margin-top: 12px; color: var(--ink-2); }
+
+  /* the word cards: real paper on the table. When the sentence is complete the other cards fall, Maite comes up and Tico hops in. */
+  .m-words { --k: .315px; overflow: clip; user-select: none; -webkit-user-select: none; }
+  .m-words h2 { margin-bottom: clamp(22px, 3vw, 40px); }
+  .m-game { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 76px); align-items: center; }
+  .m-line { font-family: var(--serif); font-size: clamp(20px, 2.1vw, 30px); line-height: 1; display: flex; flex-wrap: wrap; align-items: center; gap: .5em .38em; margin: clamp(24px, 3vw, 40px) 0 0; }
+  .m-slot, .m-seat { position: relative; display: grid; place-items: center; width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); }
+  .m-slot > span { width: 100%; height: calc(100% - 6px); box-sizing: border-box; display: grid; place-items: center; border: 1.5px dashed rgba(255,255,255,.42); font-size: .52em; color: rgba(255,255,255,.7); }
+  .m-slot.full > span { visibility: hidden; }
+  .m-tray { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px 9px; }
+  .m-card { display: block; position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: grab; touch-action: pan-y; -webkit-touch-callout: none; transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--t, 0deg)); filter: drop-shadow(0 1px 1px rgba(0,0,0,.55)) drop-shadow(0 4px 5px rgba(0,0,0,.4)); transition: filter .2s; }
+  .m-card img { display: block; width: 100%; height: 100%; pointer-events: none; } .m-card:hover { filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)) drop-shadow(0 9px 10px rgba(0,0,0,.5)); } .m-card:active { cursor: grabbing; } .m-card:focus-visible { outline: 3px solid #fdd323; outline-offset: 2px; }
+  .m-slot .m-card { cursor: pointer; }
+  .m-card.back { animation: m-no .34s; } @keyframes m-no { 25% { margin-left: -7px; margin-right: 7px; } 60% { margin-left: 7px; margin-right: -7px; } }
+  .m-mean { margin-top: clamp(16px, 2vw, 26px); } .m-turn { margin-top: clamp(20px, 2.4vw, 32px) !important; } .mx .m-turn { background: none; border: 0; padding: 0; color: #fdd323; min-height: 44px; }
+  .m-again, .m-sum { display: inline-block; font: 500 calc(15px * var(--text-size))/1 var(--sans); color: #fff; background: none; border: 1.5px solid #fff; border-radius: 999px; padding: 12px 20px; cursor: pointer; text-decoration: none; }
+  .mx .f-credits a.m-sum:hover, .m-again:hover { background: #fff; color: #57230f; }
+  .m-win { position: absolute; bottom: 0; right: max(calc(var(--pad) + 40px), calc(50vw - var(--maxw) / 2 + var(--pad) + 10px)); height: min(80%, 660px); aspect-ratio: 1000 / 1512; pointer-events: none; visibility: hidden; transition: visibility 0s .5s; }
+  .m-win img { position: absolute; bottom: 0; height: auto; max-width: none; } .m-win-maite { right: 0; width: 100%; transform: translateY(104%); transition: transform .5s ease-in; } .m-win-tico { z-index: 1; right: 53%; bottom: 4% !important; width: 46%; transform: translate(-40%, 190%); transition: transform .5s ease-in; }
+  .done .m-win { visibility: visible; transition-delay: 0s; }
+  .done .m-win-maite { transform: none; transition: transform 1s .55s cubic-bezier(.2, 1.35, .4, 1); animation: m-nod .5s 2.3s 3 ease-in-out; transform-origin: 40% 100%; }
+  .done .m-win-tico { transform: none; animation: m-in .8s 1.25s backwards cubic-bezier(.3, .7, .4, 1), m-laugh .42s 2.15s 5 ease-in-out; transform-origin: 50% 100%; }
+  @keyframes m-in { 0% { transform: translate(-60%, 190%); } 60% { transform: translate(-6%, -26%) rotate(-7deg); } 100% { transform: none; } }
+  @keyframes m-laugh { 0%, 100% { transform: none; } 30% { transform: translateY(-9%) rotate(-5deg); } 65% { transform: translateY(-3%) rotate(5deg); } }
+  @keyframes m-nod { 0%, 100% { transform: none; } 50% { transform: rotate(-2.2deg); } }
+  .done .m-tray { pointer-events: none; } .done .m-tray .m-card { animation: m-fall .85s calc(var(--i) * 17ms) forwards cubic-bezier(.5, 0, .9, .6); }
+  @keyframes m-fall { to { transform: translateY(75vh) rotate(calc(var(--t) * 22)); opacity: 0; } }
+  .done .m-line { color: #fdd323; transition: color .5s; } .done .m-slot .m-card { animation: m-hop .5s calc(var(--i) * 80ms + .15s) 1 ease-out; }
+  @keyframes m-hop { 40% { transform: translateY(-14px) rotate(-3deg); } }
+
+  /* ideas set aside */
+  .m-ideas { margin-top: clamp(40px, 6vw, 84px); } .m-ideas li b { font-size: clamp(26px, 3vw, 44px); margin-bottom: 14px; }
+  .m-lead { font-family: var(--serif); font-size: clamp(23px, 2.5vw, 37px); line-height: 1.26; margin: 0; }
+  .m-draw { display: grid; grid-template-columns: 1.15fr .85fr .95fr; gap: clamp(24px, 5vw, 80px); align-items: end; } .mx .m-draw .shot img, .mx .m-plan .shot img { mix-blend-mode: multiply; max-height: 76vh; width: auto; max-width: 100%; margin: 0 auto; }
+
+  .m-plan { text-align: center; }
+
+  /* the object, without the white cardboard */
+  .m-object .container { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(34px, 5vw, 80px) clamp(30px, 8vw, 130px); align-items: end; } .m-object .long { grid-column: 1 / -1; margin-inline: -4% -2% !important; } .m-object .one { max-width: 380px; justify-self: center; }
+
+  /* making */
+  .fx.mx .f-line .shot { mix-blend-mode: normal; } .fx.mx .f-line .shot:not(.ph) img { height: min(56vh, 470px); max-height: none; } .mx .f-line { margin-top: clamp(30px, 4vw, 56px); } .mx .f-line .phone-strip-track { gap: clamp(10px, 1.4vw, 20px); align-items: stretch; }
+
+  /* Tico slides along the ruler. The measure is read from the real tape in the photo. */
+  .m-meet .f-two { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .m-cm { font-family: var(--serif); font-size: clamp(64px, 10vw, 156px); line-height: 1; letter-spacing: -.03em; margin: clamp(20px, 3vw, 44px) 0 clamp(16px, 2vw, 26px); font-variant-numeric: tabular-nums; } .m-cm small { font-size: .36em; letter-spacing: 0; margin-left: .18em; }
+  .m-rule { position: relative; width: min(100%, 640px, calc(84vh * 1159 / 1395)); aspect-ratio: 1159 / 1395; margin: 0 auto; }
+  .m-rule > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .m-tico { position: absolute; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; transform-origin: 23.81% 92.6%; filter: drop-shadow(0 3px 3px rgba(40,16,6,.34)); }
+  .m-tico img { display: block; width: 100%; height: auto; pointer-events: none; } .m-tico:active { cursor: grabbing; } .m-tico:focus-visible { outline: 3px solid #38180e; outline-offset: 4px; border-radius: 6px; }
+
+  /* guide: Tico goes down her neck while you read */
+  .m-guide { position: fixed; right: 18px; top: calc(50% - 250px); width: 92px; z-index: 40; opacity: 0; pointer-events: none; transition: opacity .3s; filter: drop-shadow(0 1px 4px rgba(40,16,6,.42)); user-select: none; }
+  .m-guide.show { opacity: 1; } .m-guide.show .m-steps { pointer-events: auto; }
+  .m-guide .top { position: relative; z-index: 1; display: block; width: 92px; height: auto; }
+  .m-steps { position: relative; margin: -9px 1px 0 auto; width: 37px; height: 390px; background: url(src/work/maite/slides/neck-tall.webp) top / 37px 390px no-repeat; display: flex; flex-direction: column; cursor: grab; touch-action: none; }
+  .m-steps button { flex: 1; min-height: 0; border: 0; padding: 0; background: none; cursor: inherit; } .m-steps button:focus-visible { outline: 3px solid #38180e; }
+  .m-guide .m-here { position: absolute; z-index: 2; width: 68px; max-width: none; height: auto; transform: translate(-51%, -84%); pointer-events: none; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff); }
+  @media (max-width: 1280px), (max-height: 560px) { .m-guide { display: none; } }
+
+  @media (max-width: 860px) {
+    .m-open .container { grid-template-columns: minmax(0, 1fr); align-content: space-between; } .m-open { padding-top: 60px; } .m-open .back { top: -36px; } .m-open .m-hero { margin: 24px 0 0; justify-self: center; } .fx .m-open .m-hero img { max-height: 58svh; }
+    .m-said, .m-draw { grid-template-columns: minmax(0, 1fr); }
+    .m-photos > div { grid-template-columns: repeat(var(--m, 1), minmax(0, 1fr)); } .fx .m-photos .shot img { height: auto; aspect-ratio: 3/2; } .fx .m-finalists .shot img { aspect-ratio: auto !important; height: 58vw; } .m-photos .tall { grid-row: auto; } .fx .m-photos .tall img { min-height: 0; height: auto; } .m-photos .full { grid-column: 1 / -1; }
+    .m-words { --k: .235px; } .m-game { grid-template-columns: minmax(0, 1fr); gap: 30px; } .m-tray { gap: 5px 6px; } .m-win { right: 6%; height: min(400px, 60%); }
+    .m-object .container { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 34px 20px; }
+    .m-meet .f-two { grid-template-columns: minmax(0, 1fr); } .m-cm { margin-block: 14px; }
+    .fx.mx .f-line .shot:not(.ph) img { height: 300px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .m-card.back, .done .m-slot .m-card, .done .m-win img { animation: none; transition: none; } .done .m-tray .m-card { animation: none; opacity: 0; } }
 </style>
 
 
@@ -2365,7 +2466,7 @@ const SHOTS = {
       { s: 7, u: "src/work/maite/maite-head.jpg", full: "src/work/maite/maite-head-full.jpg", ar: "1071/974", c: { en: "Maitê's head, with Tico on her neck", pt: "A cabeça da Maitê, com o Tico no pescoço" }, k: "detail", w: "pair" },
       { s: 8, u: "src/work/maite/in-use-measuring.jpg", c: { en: "Measuring with Maitê", pt: "Medindo com a Maitê" }, k: "photo", w: "full" },
       { s: 8, u: "src/work/maite/in-use-table.jpg", c: { en: "Maitê beside the examination table", pt: "A Maitê ao lado da maca" }, k: "photo", w: "pair" },
-      { s: 8, u: "src/work/maite/in-use-nurse.jpg", c: { en: "With the nurses Luiza Cordeiro and Janeide Cunha during the experiments.", pt: "Com as enfermeiras Luiza Cordeiro e Janeide Cunha durante os experimentos." }, k: "photo" },
+      { s: 8, u: "src/work/maite/in-use-nurse.jpg", c: { en: "Maitê in the nurses' routine.", pt: "A Maitê na rotina das enfermeiras." }, k: "photo" },
       { s: 8, u: "src/work/maite/crying.jpg", ar: "3/2", c: { en: "On the scale, a child cries to go back to Maitê and Tico, on the other side of the picture", pt: "Na balança, uma criança chora para voltar para a Maitê e o Tico, do outro lado da foto" }, k: "photo", w: "wide" },
       { s: 8, u: "src/work/maite/nurses-final.jpg", ar: "3/2", c: { en: "Maitê's handover day at the public health centre. Left to right: Nurse Janeide Cunha, me, Nurse Luiza Cordeiro, Maitê and Tico", pt: "Dia da entrega da Maitê no Posto de Saúde. Esses são, em ordem: Enfermeira Janeide Cunha, eu, Enfermeira Luiza Cordeiro, Maitê e Tico" }, k: "photo", w: "wide" }
     ]
@@ -3067,7 +3168,7 @@ function viewFolhas(p) {
 let folhasOff = null;   // stops the listeners of the last visit
 function wireFolhas(view) {
   if (folhasOff) { folhasOff.abort(); folhasOff = null; }
-  const fx = view.querySelector(".fx"); if (!fx) return;
+  const fx = view.querySelector(".fx:not(.mx)"); if (!fx) return;
   folhasOff = new AbortController(); const live = { signal: folhasOff.signal };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const all = (s, r) => Array.prototype.slice.call((r || fx).querySelectorAll(s));
@@ -3156,8 +3257,158 @@ function wireFolhas(view) {
   window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); paint();
 }
 
+/* ===== Maite as slides =====
+   All text is read from PROJECTS and SHOTS (the same text as before). The pictures in slides/ are cut from Chico's own photos. */
+const M_IMG = "src/work/maite/slides/";
+function viewMaite(p) {
+  const S = p.sections, set = SHOTS[p.slug].items;
+  const T = (si) => esc(LL(S[si].p[0])), H = (si) => "<h2 class='reveal'>" + esc(LL(S[si].h)) + "</h2>";
+  const sent = (si) => LL(S[si].p[0]).replace(/([a-zà-ÿ)])\.\s+(?=[A-ZÀ-Þ])/g, "$1.\n").split("\n").map((s) => esc(s));
+  const shot = (name) => set.filter((x) => x.u.indexOf("/" + name + ".") > -1)[0], cap = (name) => esc(LL(shot(name).c));
+  const fig = (name, cls, show, eager) => { const s = shot(name); return '<figure class="shot ' + (cls || "") + '"><div class="shot-media"><img src="' + s.u + '" alt="' + cap(name) + '"' + (s.ar ? ' style="aspect-ratio:' + s.ar + '"' : "") + (eager ? "" : ' loading="lazy"') + ' decoding="async"></div>' + (show ? '<figcaption class="f-cap">' + cap(name) + "</figcaption>" : "") + "</figure>"; };
+  const slide = (cls, html, after) => '<section class="fs ' + cls + '"><div class="container">' + html + "</div>" + (after || "") + "</section>";
+  const photos = (names, style, cls) => '<section class="fs m-photos white"' + (style ? ' style="' + style + '"' : "") + "><div>" + names.map((n, i) => fig(n, cls ? cls[i] : "")).join("") + "</div></section>";
+  const neck = '<div class="m-neck" aria-hidden="true"></div>';
+
+  const open = '<section class="fs blue m-open"><div class="container"><a class="back" href="#/work">' + esc(L("← All work", "← Todos os trabalhos")) + "</a><div><h1>" + esc(projTitle(p)) + '</h1><p class="f-sub">' + esc(LL(p.subtitle)) + '</p><p class="f-year">' + esc(p.year) + "</p></div>" +
+    '<figure class="shot m-hero"><div class="shot-media"><img src="' + M_IMG + 'hero.webp" width="1560" height="1545" alt="' + esc(LL(SHOTS[p.slug].cover.c)) + '"></div></figure></div></section>';
+  const row = (k, v) => '<div class="meta-row"><div class="meta-k">' + esc(k) + '</div><div class="meta-v">' + esc(v) + "</div></div>";
+  const what = slide("", '<p class="f-big reveal">' + esc(LL(p.oneliner)) + "</p>") + slide("navy f-band", '<div class="meta-grid reveal">' + row(L("Role", "Função"), LL(p.roles)) + row(L("Context", "Contexto"), LL(p.context)) + "</div>");
+  const intro = slide("cream m-edge", '<p class="f-big reveal">' + T(0) + '</p><p class="f-txt reveal">' + esc(LL(S[0].p[1])) + "</p>", neck);
+
+  /* the place, and listening there */
+  const s1 = sent(1);
+  const place = slide("blue", '<div class="f-two"><div>' + H(1) + '<p class="f-big reveal">' + s1[0] + '</p></div><div class="reveal">' + fig("miguel-couto", "", true) + '</div></div><p class="f-txt reveal" style="margin-top:clamp(30px,4vw,56px)">' + s1.slice(1).join(" ") + "</p>");
+  const tilt = ["-1.2deg", ".8deg", ".6deg", "-.7deg"];
+  const said = slide("green", H(2) + '<p class="f-txt reveal">' + T(2) + '</p><ul class="m-said">' + LL(S[2].quote).split("\n").map((q, i) => { const c = q.split(" — "); return '<li class="reveal" style="--t:' + tilt[i % 4] + '">' + esc(c[0]) + (c[1] ? "<small>" + esc(c.slice(1).join(" — ")) + "</small>" : "") + "</li>"; }).join("") + "</ul>");
+  const wait = photos(["waiting-01", "waiting-02", "waiting-03", "waiting-04"], "--n:2;--m:2;--ph:min(54vh,500px)");
+
+  /* the word cards of 2009, cut from the photo of the table: [name, width, height, word]. Seven of them make the nurses' sentence. */
+  const D = [["tenizinho", 237, 147, "“tenizinho”"], ["sorridente", 303, 168, "sorridente"], ["temperatura", 311, 160, "temperatura"], ["internado", 324, 158, "internado"], ["pequenininho", 339, 163, "pequenininho"], ["deitar", 260, 156, "deitar"],
+    ["chorar", 291, 173, "chorar"], ["rocinha", 311, 164, "rocinha"], ["naotem", 322, 168, "não tem"], ["solicitar", 327, 181, "solicitar"], ["cabeca", 261, 157, "cabeça"], ["febre", 292, 151, "febre"],
+    ["gente", 302, 152, "gente"], ["mundo", 323, 178, "mundo"], ["transcrevo", 327, 167, "transcrevo"], ["cadernetas", 256, 144, "cadernetas"], ["rir", 284, 159, "rir"], ["muita", 272, 192, "muita"],
+    ["medico", 322, 170, "médico"], ["pessoas", 244, 158, "pessoas"], ["pediatria", 286, 165, "pediatria"], ["aqui", 285, 160, "aqui"], ["porta", 265, 163, "porta"], ["nao", 319, 167, "não"],
+    ["desistem", 235, 135, "desistem"], ["termometro", 282, 167, "termômetro"], ["bateu", 284, 158, "bateu"], ["quem", 307, 151, "quem"], ["vaoembora", 244, 153, "“vão embora”"], ["atendida", 271, 131, "atendida"],
+    ["bebe", 257, 159, "bebê"], ["numeros", 315, 124, "números"]];
+  const plain = (w) => w.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "").replace("pequenininha", "pequenininho");
+  const said3 = LL(S[3].quote).split(" — "), size = (k) => { const d = D.filter((x) => x[0] === k)[0]; return "--w:" + d[1] + ";--h:" + d[2]; };
+  const KEYS = ["pediatria", "medico", "gente", "pequenininho", "rir", "nao", "chorar"], lean = [-1.4, .8, 1.6, -.6, -1.9, 1.1, -.9];
+  const line = said3[0].split(" ").map((w) => KEYS.indexOf(plain(w)) > -1 ? '<span class="m-slot" data-w="' + plain(w) + '" style="' + size(plain(w)) + '"><span>' + esc(w.replace(".", "")) + "</span></span>" : "<span>" + esc(w) + "</span>").join(" ");
+  const words = slide("purple m-words", H(3) + '<div class="m-game"><div><p class="f-txt reveal">' + T(3) + '</p><p class="m-line">' + line + "</p>" + (said3[1] ? '<p class="f-txt m-mean">' + esc(said3[1]) + "</p>" : "") + '<p class="f-hint m-turn">' + esc(L("Your turn: find the nurses' sentence in their cards.", "Sua vez: encontre a frase das enfermeiras nos cartões.")) + "</p></div>" +
+    '<div class="m-tray">' + D.map((d, i) => '<span class="m-seat" style="' + size(d[0]) + ";--t:" + lean[i % 7] + "deg;--i:" + (i * 7 % 32) + '"><button type="button" class="m-card" data-w="' + d[0] + '"><img src="' + M_IMG + "p-" + d[0] + '.webp" width="' + d[1] + '" height="' + d[2] + '" alt="' + d[3] + '" loading="lazy" draggable="false"></button></span>').join("") + "</div></div>",
+    '<div class="m-win" aria-hidden="true"><img class="m-win-tico" src="' + M_IMG + 'tico.webp" alt="" loading="lazy"><img class="m-win-maite" src="' + M_IMG + 'win.webp" alt="" loading="lazy"></div>');
+  const fear = slide("plum", H(4) + '<p class="f-big reveal" style="max-width:24em">' + T(4) + "</p>");
+
+  /* ideas set aside, the old board, the two finalists */
+  const s5 = sent(5), at = s5[0].indexOf(": "), ideas = s5[0].slice(at + 2).split("; ");
+  const tests = slide("white", H(5) + '<p class="m-lead reveal">' + s5[0].slice(0, at + 1) + '</p><ul class="f-paths m-ideas">' + ideas.map((t) => { const k = t.indexOf(", "), a = t.slice(0, k), b = t.slice(k + 2).replace(/\.$/, ""); return '<li class="reveal"><b>' + a.charAt(0).toUpperCase() + a.slice(1) + "</b> " + b.charAt(0).toUpperCase() + b.slice(1) + ".</li>"; }).join("") + "</ul>");
+  const board = slide("navy", '<div class="f-two"><div><p class="f-big reveal">' + s5[1] + '</p><p class="f-txt reveal">' + s5.slice(2).join(" ") + '</p></div><div class="reveal">' + fig("old-board", "", true) + "</div></div>");
+  const two = photos(["proto-foam", "proto-snake"], "--n:2;--m:2;--ph:min(84vh,780px)").replace("m-photos", "m-photos m-finalists") + slide("orange", '<p class="f-big reveal">' + cap("sketches") + ".</p>").replace("fs orange", "fs orange f-band");
+  const draw = slide("white", '<div class="m-draw">' + fig("sketches") + fig("tico-sketch", "", true) + fig("proto-ruler", "", true) + "</div>");
+
+  /* making */
+  const s6 = sent(6), B = ["workshop-02", "workshop-01", "workshop-04", "workshop-03", "workshop-05", "workshop-06", "workshop-07", "build-home-01", "build-home-02"];
+  const make = slide("yellow", H(6) + '<p class="f-txt reveal">' + s6[0] + '</p><p class="f-big reveal">' + s6.slice(1).join(" ") + '</p><div class="f-line"><div class="phone-strip-track" tabindex="0">' + B.map((n) => fig(n)).join("") + "</div></div>" +
+    '<div class="f-go"><button type="button" data-go="-1" aria-label="' + esc(L("Previous", "Anterior")) + '">←</button><button type="button" data-go="1" aria-label="' + esc(L("Next", "Próximo")) + '">→</button></div>');
+  const plan = slide("white", '<div class="m-plan">' + fig("construction-scheme", "", true) + "</div>");
+
+  /* meet Maite: slide Tico along the ruler */
+  const meet = '<section class="fs blue m-meet"><div class="container"><div class="f-two"><div>' + H(7) + '<p class="f-big reveal">' + T(7) + '</p><p class="m-cm" aria-hidden="true"><span>75</span><small>cm</small></p><p class="f-hint">' + esc(L("Slide Tico along her neck.", "Deslize o Tico pelo pescoço dela.")) + '</p></div><div class="m-rule"><img src="' + M_IMG + 'maite.webp" alt="' + cap("ruler-full") + '" loading="lazy" draggable="false"><button type="button" class="m-tico" role="slider" aria-label="Tico" aria-valuemin="14" aria-valuemax="107"><img src="' + M_IMG + 'tico.webp" alt="" draggable="false"></button></div></div></div></section>';
+  const obj = (name, file, w, h, cls) => '<figure class="shot reveal ' + cls + '"><div class="shot-media"><img src="' + M_IMG + file + '.webp" width="' + w + '" height="' + h + '" alt="' + cap(name) + '" loading="lazy" decoding="async"></div></figure>';
+  const object = slide("white m-object", obj("ruler-full", "o-ruler", 2357, 595, "long") + obj("tico-front", "o-tico", 870, 980, "one") + obj("maite-head", "o-head", 1182, 1002, "two"));
+
+  /* in the ward */
+  const ward = slide("green", H(8) + '<p class="f-big reveal">' + T(8) + "</p>").replace("fs green", "fs green f-band m-ward") + photos(["in-use-measuring", "in-use-table", "in-use-nurse"], "--n:2;--m:2;--ph:min(46vh,430px)", ["tall full", "", ""]);
+  const cry = slide("cream", '<div class="f-two"><div class="reveal">' + fig("crying") + '</div><p class="m-lead reveal">' + cap("crying") + ".</p></div>");
+  const team = slide("yellow", '<div class="f-two"><div class="reveal">' + fig("nurses-final") + '</div><p class="m-lead reveal">' + cap("nurses-final") + ".</p></div>");
+  const credits = slide("navy f-credits m-edge", '<div class="callout"><h4>' + esc(L("Credits", "Créditos")) + "</h4><p>" + esc(LL(p.credits)) + '</p></div><p style="margin:30px 0 0"><a class="m-sum" href="projects/maite/">' + esc(L("One-page summary →", "Resumo em uma página →")) + "</a></p>", neck);
+
+  const idx = PROJECTS.indexOf(p), next = PROJECTS[(idx + 1) % PROJECTS.length], prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+  const pager = '<div class="container band"><div class="pager">' + pagerLink("#/work/" + prev.slug, L("← Previous", "← Anterior"), projTitle(prev), projectCoverUrl(prev), false, null, projectCoverDarkUrl(prev)) + pagerLink("#/work/" + next.slug, L("Next →", "Próximo →"), projTitle(next), projectCoverUrl(next), true, null, projectCoverDarkUrl(next)) + "</div></div>";
+  return '<div class="fx mx">' + open + what + intro + place + said + wait + words + fear + tests + board + two + draw + make + plan + meet + object + ward + cry + team + credits +
+    '<nav class="m-guide" aria-label="' + esc(L("Slides", "Slides")) + '"><img class="top" src="' + M_IMG + 'head.webp" alt=""><div class="m-steps"></div><img class="m-here" src="' + M_IMG + 'tico.webp" alt="" draggable="false"></nav></div>' + pager;
+}
+
+let maiteOff = null;   // stops the listeners of the last visit
+function wireMaite(view) {
+  if (maiteOff) { maiteOff.abort(); maiteOff = null; }
+  const mx = view.querySelector(".mx"); if (!mx) return;
+  maiteOff = new AbortController(); const live = { signal: maiteOff.signal };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const all = (s, r) => Array.prototype.slice.call((r || mx).querySelectorAll(s));
+
+  /* making: drag the line of pictures, scroll it or use the arrows */
+  const track = mx.querySelector(".phone-strip-track"); let hold = null, slid = false;
+  all(".f-go button").forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: +b.dataset.go * innerWidth * .7, behavior: calm ? "auto" : "smooth" })));
+  track.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { hold = { x: e.clientX, l: track.scrollLeft }; slid = false; } });
+  window.addEventListener("pointermove", (e) => { if (!hold) return; if (Math.abs(e.clientX - hold.x) > 6) slid = true; if (slid) track.scrollLeft = hold.l - (e.clientX - hold.x); }, live);
+  window.addEventListener("pointerup", () => { hold = null; }, live);
+  track.addEventListener("dragstart", (e) => e.preventDefault());
+  track.addEventListener("click", (e) => { if (slid) { e.stopPropagation(); e.preventDefault(); slid = false; } }, true);
+
+  /* the word cards: tap a card or drag it to its place in the sentence. Tap a placed card to take it out again. */
+  const words = mx.querySelector(".m-words"); let z = 1;
+  const again = document.createElement("button"); again.type = "button"; again.className = "m-again"; again.textContent = L("Start again", "Começar de novo");
+  const turn = words.querySelector(".m-turn"), hint = turn.textContent;
+  const cards = all(".m-card", words); cards.forEach((c) => { c.seat = c.parentNode; });
+  const home = (c) => words.querySelector('.m-slot[data-w="' + c.dataset.w + '"]');
+  const move = (card, to) => {   // the card flies from where it is to its new place
+    const a = card.getBoundingClientRect(); card.style.removeProperty("--dx"); card.style.removeProperty("--dy"); if (card.parentNode !== to) to.appendChild(card);
+    const b = card.getBoundingClientRect(); card.style.zIndex = ++z;
+    if (!calm && card.animate) card.animate([{ translate: (a.left - b.left) + "px " + (a.top - b.top) + "px" }, { translate: "0 0" }], { duration: 420, easing: "cubic-bezier(.3,.8,.3,1)" });
+  };
+  const shake = (c) => { c.classList.remove("back"); void c.offsetWidth; c.classList.add("back"); };
+  const check = () => { const slots = all(".m-slot", words); slots.forEach((s) => s.classList.toggle("full", !!s.querySelector(".m-card"))); const done = slots.every((s) => s.classList.contains("full")); words.classList.toggle("done", done); turn.textContent = done ? "" : hint; if (done) turn.appendChild(again); slots.forEach((s, i) => s.style.setProperty("--i", i)); };
+  again.addEventListener("click", () => { cards.forEach((c) => { if (c.parentNode !== c.seat) move(c, c.seat); }); check(); });
+  cards.forEach((c) => {
+    let from = null, far = false;
+    c.addEventListener("pointerdown", (e) => { from = { x: e.clientX, y: e.clientY }; far = false; c.style.zIndex = ++z; c.setPointerCapture(e.pointerId); });
+    c.addEventListener("pointermove", (e) => { if (!from) return; if (Math.abs(e.clientX - from.x) + Math.abs(e.clientY - from.y) > 6) far = true; if (far) { c.style.setProperty("--dx", e.clientX - from.x + "px"); c.style.setProperty("--dy", e.clientY - from.y + "px"); } });
+    const drop = (e) => { if (!from) return; from = null; if (!far) return;
+      const m = c.getBoundingClientRect(), x = m.left + m.width / 2, y = m.top + m.height / 2, over = all(".m-slot", words).filter((s) => { const q = s.getBoundingClientRect(); return x > q.left - 20 && x < q.right + 20 && y > q.top - 20 && y < q.bottom + 20; });
+      if (e.type === "pointerup" && over.indexOf(home(c)) > -1) move(c, home(c)); else { move(c, c.seat); if (over.length) shake(c); } check(); };
+    c.addEventListener("pointerup", drop); c.addEventListener("pointercancel", drop);
+    c.addEventListener("click", () => { if (far) { far = false; return; } if (c.parentNode !== c.seat) move(c, c.seat); else if (home(c)) move(c, home(c)); else shake(c); check(); });
+  });
+
+  /* Tico: the photo's perspective, measured on the tape itself. cm -> height in the photo, and back. */
+  const rule = mx.querySelector(".m-rule"), tico = rule.querySelector(".m-tico"), read = mx.querySelector(".m-cm span"), LOW = 14, TOP = 107;
+  const PA = 2.39193, PB = 1588, PD = -.00333878, yOf = (c) => (PA * c + PB) / (1 + PD * c), cOf = (y) => (y - PB) / (PA - PD * y);
+  let cm = 0, run = 0;
+  const put = (c) => {   // the two rails of Tico's base stay on the two edges of the neck
+    cm = Math.max(LOW, Math.min(TOP, c)); const y = yOf(cm), x = 987 + (y - 1588) * .785, m = -.096 - .035 * (y - 1588) / 1272, at = (X, Y, k) => { const a = (X + (y - m * x - Y) * k) / (1 - m * k); return [a, y + m * (a - x)]; };
+    const l = at(832, 1590, .7378), r = at(1103, 1574, .8585), w = (r[0] - l[0]) / .647;
+    tico.style.width = w / 1870 * 100 + "%"; tico.style.left = (l[0] - .2381 * w - 360) / 1870 * 100 + "%"; tico.style.top = (l[1] - .926 * w * 725 / 700 - 720) / 2250 * 100 + "%"; tico.style.transform = "skewY(" + Math.atan(m + .1249) + "rad)";
+    read.textContent = Math.round(cm); tico.setAttribute("aria-valuenow", Math.round(cm)); tico.setAttribute("aria-valuetext", Math.round(cm) + " cm");
+  };
+  const glide = (to, ms) => { cancelAnimationFrame(run); if (calm) return put(to); const a = cm, t0 = performance.now(); const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / ms)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; put(a + (to - a) * e); if (k < 1 && tico.isConnected) run = requestAnimationFrame(step); }; run = requestAnimationFrame(step); };
+  const toCm = (e, off) => { const r = rule.getBoundingClientRect(), x = 360 + (e.clientX - r.left) / r.width * 1870 - off.x, y = 720 + (e.clientY - r.top) / r.height * 2250 - off.y; return cOf(1588 + ((x - 987) * .785 + (y - 1588)) / (1 + .785 * .785)); };
+  let grip = null;
+  tico.addEventListener("pointerdown", (e) => { cancelAnimationFrame(run); const r = rule.getBoundingClientRect(), y = yOf(cm); grip = { x: 360 + (e.clientX - r.left) / r.width * 1870 - (987 + (y - 1588) * .785), y: 720 + (e.clientY - r.top) / r.height * 2250 - y }; tico.setPointerCapture(e.pointerId); e.stopPropagation(); });
+  tico.addEventListener("pointermove", (e) => { if (grip) put(toCm(e, grip)); });
+  ["pointerup", "pointercancel"].forEach((n) => tico.addEventListener(n, () => { grip = null; }));
+  tico.addEventListener("click", (e) => e.stopPropagation());
+  tico.addEventListener("keydown", (e) => { const s = { ArrowRight: 1, ArrowDown: 1, ArrowUp: -1, ArrowLeft: -1, PageDown: 10, PageUp: -10 }[e.key]; const to = e.key === "Home" ? LOW : e.key === "End" ? TOP : s ? cm + s : null; if (to === null) return; e.preventDefault(); cancelAnimationFrame(run); put(Math.round(to)); });
+  rule.addEventListener("click", (e) => { const c = toCm(e, { x: 0, y: 0 }); if (c > 0) glide(Math.max(LOW, Math.min(TOP, c)), 500); });
+  put(calm ? 75 : 20);
+  if (!calm) { const seen = new IntersectionObserver((en) => { if (en[0].isIntersecting) { seen.disconnect(); if (cm === 20) glide(75, 1500); } }, { threshold: .45 }); seen.observe(rule); live.signal.addEventListener("abort", () => seen.disconnect()); }
+
+  /* guide: Tico goes down her neck with the page. Click the neck, or drag him, to move. */
+  const slides = all(".fs"), guide = mx.querySelector(".m-guide"), steps = guide.querySelector(".m-steps");
+  steps.innerHTML = slides.map((s, i) => '<button type="button" aria-label="' + (i + 1) + '"></button>').join("");
+  const dots = all("button", steps), mark = guide.querySelector(".m-here"), span = () => { const r = mx.getBoundingClientRect(); return { top: r.top + scrollY, len: Math.max(1, r.height - innerHeight) }; };
+  let pull = null, pulled = false;
+  dots.forEach((d, i) => d.addEventListener("click", (e) => { if (pulled) { pulled = false; return; } slides[i].scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }));
+  steps.addEventListener("pointerdown", (e) => { pull = e.clientY; pulled = false; });
+  window.addEventListener("pointermove", (e) => { if (pull === null) return; if (Math.abs(e.clientY - pull) > 4) pulled = true; if (!pulled) return; const r = steps.getBoundingClientRect(), s = span(); window.scrollTo({ top: s.top + s.len * Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)), behavior: "instant" }); }, live);
+  window.addEventListener("pointerup", () => { pull = null; }, live);
+  const paint = () => { const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; mark.style.top = steps.offsetTop + steps.offsetHeight * (.02 + k * .98) + "px"; mark.style.left = steps.offsetLeft + steps.offsetWidth / 2 + "px"; let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === n)); guide.classList.toggle("show", mx.getBoundingClientRect().bottom > mid && scrollY > 120); };
+  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); window.addEventListener("resize", paint, live); paint();
+}
+
 function viewProject(slug) {
   if (slug === "folhas") return viewFolhas(bySlug(slug));   // its own page, as slides
+  if (slug === "maite") return viewMaite(bySlug(slug));
   if (OLD_SLUGS[slug] && !bySlug(slug)) {
     const to = OLD_SLUGS[slug];
     setTimeout(() => { location.hash = to; }, 0);
@@ -4761,6 +5012,7 @@ function route() {
   wireMX(view);
   wireBP(view);
   wireFolhas(view);
+  wireMaite(view);
   wireLightbox();
   wireDeck();
   wireLoopVideos(view);
