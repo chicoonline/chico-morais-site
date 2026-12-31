@@ -1473,6 +1473,9 @@
     body:has(.tp-guide.show) .to-top-float { bottom: 58px; }
   }
 
+  /* all the slide pages: the guide is there only while the page is moving */
+  .fx nav.idle { opacity: 0; transition: opacity .5s; } .fx nav.idle, .fx nav.idle * { pointer-events: none !important; }
+
   @media (max-width: 860px) {
     .tp-open { padding-top: 74px; } .tp-open .back { top: -46px; } .tp-open .container, .tp-letter, .tp-proto { grid-template-columns: minmax(0, 1fr); } .fx .tp-open .shot { margin: 10px -4% 0; }
     .tp-photos > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tp-three > div { grid-template-columns: 1fr 1fr; } .fx .tp-three .shot img { height: 62vw; } .tp-three .shot:first-child { grid-column: 1 / -1; }
@@ -3473,7 +3476,7 @@ function wireFolhas(view) {
   guide.innerHTML = slides.map((s, i) => '<button type="button" aria-label="' + (i + 1) + '"><i></i><img src="' + F_IMG + "c-" + s.dataset.who + '.webp" alt=""></button>').join("");
   const dots = all("button", guide); dots.forEach((d, i) => d.addEventListener("click", () => slides[i].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
   const paint = () => { if (!guide.isConnected) { window.removeEventListener("scroll", paint); return; } const mid = innerHeight / 2; let k = 0; slides.forEach((s, i) => { if (s.getBoundingClientRect().top <= mid) k = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === k)); const r = fx.getBoundingClientRect(); guide.classList.toggle("show", r.bottom > mid && scrollY > 120); };
-  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); paint();
+  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); paint(); guideRests(guide, live);
 }
 
 /* ===== Maite as slides =====
@@ -3624,7 +3627,25 @@ function wireMaite(view) {
   window.addEventListener("pointerup", () => { pull = null; }, live); window.addEventListener("pointercancel", () => { pull = null; }, live);
   const across = guideAcross(mx, guide, steps, mark, slides, dots);
   const paint = () => { if (flat.matches) return across.paint(); const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; { mark.style.transform = ""; mark.style.top = steps.offsetTop + steps.offsetHeight * (.02 + k * .98) + "px"; mark.style.left = steps.offsetLeft + steps.offsetWidth / 2 + "px"; dots.forEach((d) => { d.style.flexGrow = ""; }); } let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === n)); guide.classList.toggle("show", mx.getBoundingClientRect().bottom > mid && scrollY > 120); };
-  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); const refit = () => { across.forget(); paint(); }; window.addEventListener("resize", refit, live); if (window.ResizeObserver) { const o = new ResizeObserver(refit); o.observe(mx); live.signal.addEventListener("abort", () => o.disconnect()); } paint();
+  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); const refit = () => { across.forget(); paint(); }; window.addEventListener("resize", refit, live); if (window.ResizeObserver) { const o = new ResizeObserver(refit); o.observe(mx); live.signal.addEventListener("abort", () => o.disconnect()); } paint(); guideRests(guide, live);
+}
+
+/* The guides hide a moment after the scrolling stops and come back with the next scroll. They stay while they are being dragged, while the mouse is on them, or while they are used with the keyboard. */
+const GUIDE_REST = 1200;   // how long they stay after the last movement, in thousandths of a second
+function guideRests(guide, live) {
+  const mouse = window.matchMedia("(hover: hover)"); let last = 0, timer = 0, held = false;
+  const rest = () => {
+    timer = 0; const left = last + GUIDE_REST - performance.now();
+    if (left > 0) timer = setTimeout(rest, left);
+    else if (held || (mouse.matches && guide.matches(":hover")) || guide.querySelector(":focus-visible")) timer = setTimeout(rest, 300);
+    else guide.classList.add("idle");
+  };
+  const wake = () => { last = performance.now(); if (!timer) { guide.classList.remove("idle"); timer = setTimeout(rest, GUIDE_REST); } };
+  guide.classList.add("idle");
+  window.addEventListener("scroll", wake, { passive: true, signal: live.signal });
+  guide.addEventListener("focusin", wake); guide.addEventListener("pointerdown", () => { held = true; wake(); });
+  ["pointerup", "pointercancel"].forEach((e) => window.addEventListener(e, () => { if (held) { held = false; wake(); } }, live));
+  live.signal.addEventListener("abort", () => clearTimeout(timer));
 }
 
 /* The guide along the bottom of a phone (Maite, Tapete). The page is measured once, and again only when its height changes; while scrolling, only the marker moves. */
@@ -3822,7 +3843,7 @@ function wireRush(view) {
   guide.addEventListener("pointerdown", (e) => { pull = e.clientX; pulled = false; });
   window.addEventListener("pointermove", (e) => { if (pull === null) return; if (Math.abs(e.clientX - pull) > 4) pulled = true; if (pulled) ride(e); }, live);
   window.addEventListener("pointerup", () => { pull = null; }, live); window.addEventListener("pointercancel", () => { pull = null; }, live);
-  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); window.addEventListener("resize", paint, live); paint();
+  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); window.addEventListener("resize", paint, live); paint(); guideRests(guide, live);
 }
 
 /* the platform: a small version of the game's rules, without a clock. Everyone in a blue area: the train comes, people get off, then everyone boards. */
@@ -4082,7 +4103,7 @@ function wireTapete(view) {
   window.addEventListener("pointerup", () => { pull = null; }, live); window.addEventListener("pointercancel", () => { pull = null; }, live);
   const across = guideAcross(tp, guide, steps, here, slides, dots);
   const paint = () => { if (flat.matches) return across.paint(); const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; { here.style.transform = ""; here.style.top = steps.offsetHeight * (.03 + k * .94) + "px"; here.style.left = ""; dots.forEach((d) => { d.style.flexGrow = ""; }); } let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === n)); guide.classList.toggle("show", tp.getBoundingClientRect().bottom > mid && scrollY > 120); };
-  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); const refit = () => { across.forget(); paint(); }; window.addEventListener("resize", refit, live); if (window.ResizeObserver) { const o = new ResizeObserver(refit); o.observe(tp); live.signal.addEventListener("abort", () => o.disconnect()); } paint();
+  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); const refit = () => { across.forget(); paint(); }; window.addEventListener("resize", refit, live); if (window.ResizeObserver) { const o = new ResizeObserver(refit); o.observe(tp); live.signal.addEventListener("abort", () => o.disconnect()); } paint(); guideRests(guide, live);
 }
 
 function viewProject(slug) {
