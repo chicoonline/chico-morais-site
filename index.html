@@ -1379,6 +1379,96 @@
     .h-chips button { flex: 1; min-width: 0; padding-inline: 4px; }
   }
   @media (prefers-reduced-motion: reduce) { .h-in b, .h-man b, .h-one-man b, .hx .h-sp, .h-frame, .h-metre .p { animation: none !important; } .h-pass { animation: none; } .h-open .h-pass { transform: translateX(12vw); } .h-door > i { transition: none; } }
+
+  /* ===== Tapete as slides =====
+     Uses the slide styles above (.fx, .fs, .f-*). The colours are the mat's own: eight coloured slices on one side, yellow on the other. */
+  .tp { --f-ink: #211a1c; }
+  .tp .fs.blue { background: #8fb4e8; } .tp .fs.green { background: #b9d23f; } .tp .fs.orange { background: #f78a3c; } .tp .fs.yellow { background: #fdd02c; }
+  .tp .fs.cream { background: #f3e9dc; } .tp .fs.white { background: #f7f5f1; } .tp .fs.navy { background: #2f4197; } .tp .fs.purple { background: #100d11; } .tp .fs.plum { background: #b52d2f; } .tp .fs.pink { background: #f190b8; }
+  .tp .fs.blue, .tp .fs.green, .tp .fs.orange, .tp .fs.yellow, .tp .fs.cream, .tp .fs.white, .tp .fs.pink { --line: rgba(33,26,28,.3); --ink-2: #33282b; --ink-3: #3c3034; --ink: #211a1c; --accent: #211a1c; --paper: #fff; color: #211a1c; text-shadow: none !important; }
+  .tp .f-big { text-wrap: pretty; } .tp .f-hint { background: none; border-radius: 0; padding: 0; }
+
+  /* opening */
+  .tp-open { min-height: calc(100vh - var(--head-h)); min-height: calc(100svh - var(--head-h)); padding-block: 56px 40px; }
+  .tp-open .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(20px, 4vw, 64px); align-items: center; }
+  .tp-open h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5.3vw, 84px); line-height: 1; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+  .tp-open .f-sub { font-family: var(--serif); font-size: clamp(20px, 2vw, 30px); line-height: 1.24; margin: clamp(18px, 2.2vw, 32px) 0 0; max-width: 17em; } .tp-open .f-year { font-family: var(--mono); font-size: 13px; margin: 16px 0 0; }
+  .tp-open .back { position: absolute; top: -34px; left: var(--pad); color: var(--f-ink); }
+  .fx .tp-open .shot { margin-right: -7%; } .fx .tp-open .shot img { filter: drop-shadow(0 14px 16px rgba(70,45,0,.34)); }
+
+  /* the border Chico designed in 2008 with the slices, one up and one down */
+  .tp-edge { padding-bottom: 0; flex-direction: column; justify-content: space-between; gap: clamp(50px, 7vw, 100px); } .tp-edge > .container { margin-block: auto; }
+  .tp-border { width: 100%; height: clamp(92px, 11.5vw, 196px); background: url(src/work/tapete/slides/border.webp) center top / auto 100% repeat-x; filter: drop-shadow(0 4px 5px rgba(0,0,0,.26)); margin-bottom: clamp(-34px, -2vw, -14px); }
+
+  /* photos edge to edge */
+  .tp-photos { padding: 0; min-height: 0; } .tp-photos > div { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); grid-auto-flow: dense; width: 100%; }
+  .fx .tp-photos .shot, .fx .tp-photos .shot-media { height: 100%; } .fx .tp-photos .shot img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .tp-photos .tall { grid-row: span 2; } .tp-photos .big { grid-column: span 2; grid-row: span 2; } .fx .tp-photos .tall img { aspect-ratio: auto !important; min-height: 100%; height: 0; }
+  .tp-three > div { grid-template-columns: 37fr 27fr 36fr; } .fx .tp-three .shot img { height: min(74vh, 620px); aspect-ratio: auto !important; }
+  .tp-one > div { grid-template-columns: minmax(0, 1fr) !important; } .fx .tp-one .shot img { height: min(92vh, 62vw); aspect-ratio: auto; }
+
+  /* lines of pictures to drag */
+  .fx.tp .f-line .shot { mix-blend-mode: normal; } .fx.tp .f-line .shot:not(.ph) img { height: min(58vh, 480px); max-height: none; } .tp .f-line { margin-top: clamp(30px, 4vw, 56px); } .tp .f-line .phone-strip-track { gap: clamp(10px, 1.4vw, 20px); align-items: flex-start; }
+  .tp .f-line .f-cap { width: 0; min-width: 100%; } .tp .purple .f-line .phone-strip-track { gap: clamp(18px, 3vw, 44px); } .tp .purple .f-go button, .tp .plum .f-go button, .tp .navy .f-go button { color: #fff; border-color: #fff; }
+  .tp .f-go { margin-top: 14px; }
+
+  /* the sentence, with the real cards */
+  .tp-cards { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(8px, 1.2vw, 18px); margin: 0 0 clamp(34px, 5vw, 70px); }
+  .tp-cards img { width: calc(var(--w) * clamp(.27px, .029vw, .46px)); height: auto; filter: drop-shadow(0 2px 2px rgba(60,10,30,.3)) drop-shadow(0 7px 9px rgba(60,10,30,.22)); transform: rotate(var(--t)); transition: transform .9s calc(var(--i) * .13s) cubic-bezier(.2, 1.1, .4, 1), opacity .35s calc(var(--i) * .13s); }
+  .tp-cards.wait img { transform: translate(var(--x), var(--y)) rotate(calc(var(--t) * 14)); opacity: 0; }
+  .tp .tp-say { font-family: var(--serif); font-size: clamp(38px, 6.6vw, 104px); line-height: 1; letter-spacing: -.03em; margin: 0 0 clamp(26px, 4vw, 54px); max-width: 11em; text-wrap: balance; }
+
+  .tp-found { margin-top: clamp(36px, 5vw, 70px); } .tp-found li { border: 0; padding: clamp(20px, 2.2vw, 32px); color: #211a1c; font-size: calc(17.5px * var(--text-size)); }
+  .tp-found li:nth-child(1) { background: #f78a3c; } .tp-found li:nth-child(2) { background: #b9d23f; } .tp-found li:nth-child(3) { background: #fdd02c; }
+  .tp-lead { font-family: var(--serif); font-size: clamp(23px, 2.5vw, 37px); line-height: 1.26; margin: 0; }
+  .tp-lures { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: clamp(30px, 8vw, 130px); align-items: center; justify-content: center; } .tp .tp-lures .shot img { width: 400px !important; } .tp-draw { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 8vw, 130px); align-items: end; } .tp .white .shot img[src*="/s-"] { mix-blend-mode: multiply; max-height: 60vh; width: auto; max-width: 100%; margin: 0 auto; } .tp-draw .f-cap { text-align: center; }
+
+  /* put the mat together: every slice is a cut-out of the real one, with its yellow side underneath */
+  .tp-build { overflow: clip; user-select: none; -webkit-user-select: none; } .tp-build .container { display: grid; grid-template-columns: minmax(0, 1fr) min(52%, 640px, 80vh); gap: clamp(20px, 4vw, 60px); align-items: stretch; }
+  .tp-left { display: flex; flex-direction: column; } .tp-left h2 { margin-bottom: clamp(14px, 1.8vw, 24px); } .tp-left .f-big { font-size: clamp(22px, 2.2vw, 33px); } .tp-left .f-txt { margin-top: 14px; }
+  .tp-turn { min-height: 46px; margin-top: 18px !important; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-weight: 500; }
+  .tp-pile { flex: 1; min-height: clamp(210px, 32vh, 300px); }
+  .tp-ring { position: relative; align-self: center; width: 100%; aspect-ratio: 1; } .tp-ring > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .tp-ring > svg path { fill: rgba(255,255,255,.42); stroke: rgba(33,26,28,.34); stroke-width: 1.4; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+  .tp-slice { position: absolute; left: 50%; top: 50%; padding: 0; border: 0; background: none; pointer-events: none; perspective: 1100px; will-change: transform; transition: transform .55s cubic-bezier(.3, .9, .35, 1.04); filter: drop-shadow(0 1px 1px rgba(40,24,10,.5)) drop-shadow(0 4px 4px rgba(40,24,10,.26)); }
+  .tp-slice.held { transition: none; filter: drop-shadow(0 3px 3px rgba(40,24,10,.36)) drop-shadow(0 16px 14px rgba(40,24,10,.3)); } .tp-slice:focus-visible { outline: 3px solid #2f4197; outline-offset: -4px; }
+  .tp-hit { position: absolute; inset: 0; pointer-events: auto; cursor: grab; touch-action: none; } .tp-slice.in .tp-hit { cursor: pointer; touch-action: pan-y; } .held .tp-hit { cursor: grabbing; }
+  .tp-slice.o .tp-hit { clip-path: polygon(31.8% 7.3%, 50% 11.5%, 68.2% 7.3%, 95% 83.5%, 72.5% 91.5%, 50% 94%, 27.5% 91.5%, 5% 83.5%); } .tp-slice.i .tp-hit { clip-path: polygon(50% 6%, 89.3% 85%, 70% 90%, 50% 91.4%, 30% 90%, 10.7% 85%); }
+  .tp-flip { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.4, .1, .3, 1); } .tp-slice.over .tp-flip { transform: rotateY(180deg); }
+  .tp-flip img { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; pointer-events: none; } .tp-flip img + img { transform: rotateY(180deg); }
+  .tp-dot { position: absolute; width: 13.4%; left: 43.3%; top: 43.3%; z-index: 60; pointer-events: none; opacity: 0; transform: translate(var(--x), var(--y)) scale(2.1); filter: drop-shadow(0 2px 2px rgba(40,24,10,.5)); }
+  .done .tp-dot { opacity: 1; transform: translate(var(--x), var(--y)); transition: transform .5s calc(1.9s + var(--i) * .16s) cubic-bezier(.3, 1.6, .5, 1), opacity .12s calc(1.9s + var(--i) * .16s); }
+  .done .tp-ring { animation: tp-joy .7s 2.65s 2 ease-in-out; } @keyframes tp-joy { 0%, 100% { transform: none; } 30% { transform: rotate(-3deg) scale(1.025); } 70% { transform: rotate(3deg) scale(1.025); } }
+  .tp-again, .tp a.tp-sum { display: inline-block; font: 500 calc(15px * var(--text-size))/1 var(--sans); color: inherit; background: none; border: 1.5px solid currentColor; border-radius: 999px; padding: 12px 20px; cursor: pointer; text-decoration: none; } .tp-again:hover { background: #211a1c; color: #fff; } .tp .f-credits a.tp-sum:hover { background: #fff; color: #100d11; }
+
+  /* the object */
+  .tp-object .container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(26px, 4vw, 64px) clamp(16px, 3vw, 48px); align-items: center; } .tp-object .shot:nth-child(1) { grid-column: 1 / 9; } .tp-object .shot:nth-child(2) { grid-column: 9 / 13; } .tp-object .shot:nth-child(3) { grid-column: 1 / 4; } .tp-object .shot:nth-child(4) { grid-column: 4 / 7; } .tp-object .shot:nth-child(5) { grid-column: 7 / 13; }
+  .fx .tp-object .shot img { filter: drop-shadow(0 8px 9px rgba(60,40,20,.24)); }
+  .tp-me { padding: 0; } .tp-me .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 30px; } .fx .tp-me .shot img { width: auto; max-width: 100%; max-height: min(100vh, 980px); margin: 0 auto; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 14%, #000 94%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 14%, #000 94%, transparent); mask-composite: intersect; }
+
+  /* the hospital's letter */
+  .tp-letter { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: center; } .tp-letter blockquote { margin: clamp(24px, 3vw, 44px) 0 0; padding: 0; border: 0; font-family: var(--serif); font-size: clamp(21px, 2.1vw, 31px); line-height: 1.3; font-style: normal; color: inherit; }
+  .tp-letter blockquote b { display: block; font-weight: 400; font-size: clamp(38px, 5.6vw, 86px); line-height: 1; letter-spacing: -.03em; margin-top: .3em; } .fx .tp-letter .shot img { box-shadow: 0 3px 16px rgba(33,26,28,.26); transform: rotate(1.2deg); }
+  .tp-proto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(28px, 6vw, 96px); align-items: center; } .fx .tp-proto .shot { max-width: 460px; } .fx .tp-proto .shot img { transform: rotate(-1.4deg); }
+
+  /* guide: a red cushion goes down the border of slices while you read */
+  .tp-guide { position: fixed; right: 26px; top: calc(50% - 229px); width: 38px; height: 458px; z-index: 40; opacity: 0; pointer-events: none; transition: opacity .3s; filter: drop-shadow(0 1px 4px rgba(30,20,10,.5)); user-select: none; } .tp-guide.show { opacity: 1; } .tp-guide.show .tp-steps { pointer-events: auto; }
+  .tp-steps { width: 38px; height: 458px; background: url(src/work/tapete/slides/side.webp) top / 38px auto repeat-y; display: flex; flex-direction: column; cursor: grab; touch-action: none; } .tp-steps button { flex: 1; min-height: 0; border: 0; padding: 0; background: none; cursor: inherit; } .tp-steps button:focus-visible { outline: 3px solid #211a1c; }
+  .tp-here { position: absolute; left: 50%; width: 42px; height: 42px; transform: translate(-50%, -50%); pointer-events: none; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 2px 6px rgba(30,20,10,.5); }
+  @media (max-width: 1280px), (max-height: 560px) { .tp-guide { display: none; } }
+
+  @media (max-width: 860px) {
+    .tp-open { padding-top: 74px; } .tp-open .back { top: -46px; } .tp-open .container, .tp-letter, .tp-proto { grid-template-columns: minmax(0, 1fr); } .fx .tp-open .shot { margin: 10px -4% 0; }
+    .tp-photos > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tp-three > div { grid-template-columns: 1fr 1fr; } .fx .tp-three .shot img { height: 62vw; } .tp-three .shot:first-child { grid-column: 1 / -1; }
+    .fx .tp-one .shot img { height: 74vw; object-fit: cover; }
+    .tp-build .container { grid-template-columns: minmax(0, 1fr); gap: 14px; } .tp-left { display: contents; } .tp-left > * { order: 0; } .tp-ring { order: 2; } .tp-pile { order: 3; min-height: 230px; } .tp-turn { margin-top: 6px !important; }
+    .tp-draw, .tp-lures { grid-template-columns: minmax(0, 1fr); } .tp .tp-lures .shot img { width: min(100%, 320px) !important; } .fx.tp .f-line .shot:not(.ph) img { height: 300px; }
+    .tp-object .shot:nth-child(n) { grid-column: span 6; } .tp-object .shot:nth-child(1), .tp-object .shot:nth-child(5) { grid-column: 1 / -1; }
+    .tp-me { padding-top: 60px; } .tp-me .container { grid-template-columns: minmax(0, 1fr); } .tp-me .container > p { padding-bottom: 0; }
+    .tp-cards img { width: calc(var(--w) * .058vw * 1.35); }
+  }
+  @media (prefers-reduced-motion: reduce) { .tp-cards img, .tp-slice, .tp-flip, .done .tp-dot { transition: none; } .done .tp-ring { animation: none; } }
+
 </style>
 
 
@@ -3282,7 +3372,7 @@ function viewFolhas(p) {
 let folhasOff = null;   // stops the listeners of the last visit
 function wireFolhas(view) {
   if (folhasOff) { folhasOff.abort(); folhasOff = null; }
-  const fx = view.querySelector(".fx:not(.mx):not(.hx)"); if (!fx) return;
+  const fx = view.querySelector(".fx:not(.mx):not(.hx):not(.tp)"); if (!fx) return;
   folhasOff = new AbortController(); const live = { signal: folhasOff.signal };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const all = (s, r) => Array.prototype.slice.call((r || fx).querySelectorAll(s));
@@ -3821,7 +3911,144 @@ function wireRushMob(hx, live, calm) {
   live.signal.addEventListener("abort", () => { id = -1e9; eye.disconnect(); });
 }
 
+/* ===== Tapete as slides =====
+   All text is read from PROJECTS and SHOTS (the same text as before). The pictures in slides/ are cut from Chico's own photos. */
+const TP_IMG = "src/work/tapete/slides/";
+const TP_OUT = ["pink", "black", "orange", "blue", "brown", "green", "red", "white"], TP_IN = ["orange", "green", "pink", "red", "white", "brown", "blue", "black"];   // the order of the mat in the photo
+function tpWedge(outer, i, gap) {   // one slice as a drawing; centre 0,0 and radius 100, starting at the top, clockwise
+  const a0 = (i - .5) * Math.PI / 4, a1 = a0 + Math.PI / 4, g = gap || 0, at = (r, a) => (r * Math.sin(a)).toFixed(2) + " " + (-r * Math.cos(a)).toFixed(2), r1 = outer ? 100 : 40.5, r0 = outer ? 40.5 : 0, k = (r) => (r ? g / r : 0);
+  return "M" + at(r1 - g, a0 + k(r1)) + "A" + (r1 - g) + " " + (r1 - g) + " 0 0 1 " + at(r1 - g, a1 - k(r1)) + (outer ? "L" + at(r0 + g, a1 - k(r0)) + "A" + (r0 + g) + " " + (r0 + g) + " 0 0 0 " + at(r0 + g, a0 + k(r0)) : "L" + at(g * 2.6, (a0 + a1) / 2)) + "Z";
+}
+function viewTapete(p) {
+  const S = p.sections, set = SHOTS[p.slug].items;
+  const T = (si) => esc(LL(S[si].p[0])), H = (si) => "<h2 class='reveal'>" + esc(LL(S[si].h)) + "</h2>";
+  const sent = (si) => LL(S[si].p[0]).replace(/([a-zà-ÿ)])\.\s+(?=[A-ZÀ-Þ])/g, "$1.\n").split("\n").map((s) => esc(s));
+  const shot = (name) => set.filter((x) => x.u.indexOf("/" + name + ".") > -1)[0], cap = (name) => esc(LL(shot(name).c));
+  const fig = (name, cls, show, src) => { const s = shot(name); return '<figure class="shot ' + (cls || "") + '"><div class="shot-media"><img src="' + (src ? TP_IMG + src + ".webp" : s.full || s.u) + '" alt="' + (cap(name) || esc(LL(SHOTS[p.slug].cover.c))) + '" loading="lazy" decoding="async"></div>' + (show ? '<figcaption class="f-cap">' + cap(name) + "</figcaption>" : "") + "</figure>"; };
+  const slide = (cls, html, after) => '<section class="fs ' + cls + '"><div class="container">' + html + "</div>" + (after || "") + "</section>";
+  const line = (names, show) => '<div class="f-line"><div class="phone-strip-track" tabindex="0">' + names.map((n) => fig(n, "", show)).join("") + '</div></div><div class="f-go"><button type="button" data-go="-1" aria-label="' + esc(L("Previous", "Anterior")) + '">←</button><button type="button" data-go="1" aria-label="' + esc(L("Next", "Próximo")) + '">→</button></div>';
+  const wall = (names, cls) => '<section class="fs tp-photos white" data-with><div>' + names.map((n) => fig(n, (cls || {})[n] || "")).join("") + "</div></section>";
+  const many = (pre, n) => Array.from({ length: n }, (x, i) => pre + String(i + 1).padStart(2, "0")).filter((n) => shot(n));
+  const border = '<div class="tp-border" aria-hidden="true"></div>';
+
+  const open = '<section class="fs yellow tp-open"><div class="container"><a class="back" href="#/work">' + esc(L("← All work", "← Todos os trabalhos")) + "</a><div><h1>" + esc(projTitle(p)) + "</h1>" + (LL(p.subtitle) ? '<p class="f-sub">' + esc(LL(p.subtitle)) + "</p>" : "") + '<p class="f-year">' + esc(p.year) + "</p></div>" +
+    '<figure class="shot"><div class="shot-media"><img src="' + TP_IMG + 'hero.webp" width="1500" height="1298" alt="' + esc(LL(SHOTS[p.slug].cover.c)) + '"></div></figure></div></section>';
+  const row = (k, v) => '<div class="meta-row"><div class="meta-k">' + esc(k) + '</div><div class="meta-v">' + esc(v) + "</div></div>";
+  const what = slide("", '<p class="f-big reveal">' + esc(LL(p.oneliner)) + "</p>") + slide("navy f-band", '<div class="meta-grid reveal">' + row(L("Role", "Função"), LL(p.roles)) + row(L("Context", "Contexto"), LL(p.context)) + "</div>").replace("<section", "<section data-with");
+  const intro = slide("green tp-edge", '<p class="f-big reveal">' + T(0) + "</p>", border);
+
+  /* watching, and giving the words back */
+  const s1 = sent(1);
+  const watch = slide("orange", H(1) + '<p class="f-big reveal">' + s1[0] + '</p><p class="f-txt reveal">' + s1.slice(1).join(" ") + "</p>") + wall(["observation-01-thumb", "observation-02", "observation-03"]).replace("tp-photos", "tp-photos tp-three");
+  const words = slide("purple", H(2) + '<p class="f-txt reveal">' + T(2) + "</p>" + line(["word-game", "word-sentences", "word-table", "word-floor", "word-column", "word-columns"], true));
+  const C = [["misturar", 420, -2.4, "-18vw", "60px"], ["mundo", 330, 1.8, "9vw", "-90px"], ["com", 400, -1.2, "-6vw", "110px"], ["brinquedo", 340, 2.2, "14vw", "70px"], ["emprestar", 430, -1.6, "20vw", "-60px"]];
+  const brief = slide("pink", '<div class="tp-cards wait">' + C.map((c, i) => '<img src="' + TP_IMG + "w-" + c[0] + '.webp" alt="' + c[0] + '" style="--w:' + c[1] + ";--t:" + c[2] + "deg;--x:" + c[3] + ";--y:" + c[4] + ";--i:" + i + '">').join("") + '</div><p class="tp-say reveal">' + esc(LL(S[3].quote)) + '</p><p class="f-txt reveal" style="max-width:62ch">' + T(3) + "</p>");
+
+  /* four rounds */
+  const s4 = sent(4), lure = S[4].galleryAfter[0];
+  const rounds = slide("white", H(4) + '<p class="f-big reveal">' + s4[0] + '</p><ul class="f-paths tp-found">' + s4.slice(1).map((t) => '<li class="reveal">' + t + "</li>").join("") + "</ul>");
+  const lures = slide("white", '<div class="tp-lures"><figure class="shot reveal"><div class="shot-media"><img src="' + TP_IMG + 's-lures.webp" alt="' + esc(LL(lure.t)) + '" loading="lazy" decoding="async"></div></figure><p class="tp-lead reveal">' + esc(LL(lure.t)) + "</p></div>");
+  const tried = slide("plum", '<p class="f-big reveal">' + cap("experiment-01") + ".</p>" + line(many("experiment-", 14).concat(many("rounds-", 5))));
+
+  /* the object: put it together */
+  const s5 = sent(5), slice = (kind, c, i) => '<button type="button" class="tp-slice ' + kind + '" data-k="' + kind + '" aria-label="' + esc(L("Slice", "Fatia") + " " + (kind === "o" ? i + 1 : i + 9)) + '"><span class="tp-flip"><img src="' + TP_IMG + kind + "-" + c + '.webp" alt="" draggable="false"><img src="' + TP_IMG + "y" + kind + (i % 3) + '.webp" alt="" draggable="false"></span><span class="tp-hit"></span></button>';
+  const build = slide("cream tp-build", '<div class="tp-left">' + H(5) + '<p class="f-big reveal">' + s5[0] + " " + s5[1] + '</p><p class="f-hint tp-turn"></p><div class="tp-pile"></div></div><div class="tp-ring"><svg viewBox="-101 -101 202 202" aria-hidden="true">' + TP_OUT.map((c, i) => '<path d="' + tpWedge(true, i, 1) + '"/><path d="' + tpWedge(false, i, 1) + '"/>').join("") + "</svg>" +
+    TP_OUT.map((c, i) => slice("o", c, i)).join("") + TP_IN.map((c, i) => slice("i", c, i)).join("") + [1, 3, 5, 7].map((n, i) => '<img class="tp-dot" src="' + TP_IMG + "c" + (i % 2) + '.webp" alt="" style="--i:' + i + ";--x:" + (Math.sin(n * Math.PI / 4) * 246).toFixed(1) + "%;--y:" + (-Math.cos(n * Math.PI / 4) * 246).toFixed(1) + '%">').join("") + "</div>");
+  const object = slide("white tp-object", fig("mat-full-cut", "", false, "full") + fig("slice-pink-cut") + fig("slice-orange-cut") + fig("cover-cut") + fig("mat-pizza", "", false, "pizza"));
+  const close = wall(["exploded"]).replace("tp-photos", "tp-photos tp-one").replace("<div>", '<div style="--n:1">').replace("src/work/tapete/exploded.jpg", TP_IMG + "wide.webp");
+
+  /* making */
+  const make = slide("navy", '<p class="f-big reveal">' + s5.slice(2).join(" ") + "</p>" + line(["process-mould", "process-cut", "material-layers", "process-sewing"], true)).replace("fs navy", "fs navy tp-make");
+  const draws = slide("white", '<div class="tp-draw">' + fig("construction-scheme", "reveal", true, "s-scheme") + fig("carry-bag-sketch", "reveal", true, "s-bag") + "</div>");
+  const me = slide("tp-me cream", '<p class="tp-lead reveal">' + cap("with-object") + '.</p><div>' + fig("with-object", "", false, "me") + "</div>");
+
+  /* with the children, and the hospital's letter */
+  const first = slide("yellow f-band", '<p class="f-big reveal">' + cap("pizza-01") + ".</p>") + wall(many("pizza-", 12), { "pizza-07": "big", "pizza-08": "tall" });
+  const q = LL(S[6].quote).split(" — "), cry = q[0].match(/^(.*[.!?])\s*(SUPER PARABÉNS!)$/);
+  const yes = slide("blue", '<div class="tp-letter"><div>' + H(6) + '<p class="f-txt reveal">' + T(6) + '</p><blockquote class="reveal">' + (cry ? esc(cry[1]) + "<b>" + esc(cry[2]) + "</b>" : esc(q[0])) + "</blockquote>" + (q[1] ? '<p class="f-txt reveal" style="margin-top:28px">' + esc(q[1]) + "</p>" : "") + '</div><div class="reveal">' + fig("ccih-letter", "", true) + "</div></div>");
+  const clean = slide("white", '<div class="tp-proto"><div class="reveal">' + fig("ccih-protocol") + '</div><p class="tp-lead reveal">' + cap("ccih-protocol") + ".</p></div>");
+  const last = slide("orange f-band", '<p class="f-big reveal">' + cap("pizza2-01") + ".</p>") + wall(many("pizza2-", 14), { "pizza2-05": "tall", "pizza2-09": "tall" });
+  const credits = slide("purple f-credits tp-edge", '<div class="callout"><h4>' + esc(L("Credits", "Créditos")) + "</h4><p>" + esc(LL(p.credits)) + '</p></div><p style="margin:30px 0 0"><a class="tp-sum" href="projects/' + p.slug + '/">' + esc(L("One-page summary →", "Resumo em uma página →")) + "</a></p>", border);
+
+  const idx = PROJECTS.indexOf(p), next = PROJECTS[(idx + 1) % PROJECTS.length], prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+  const pager = '<div class="container band"><div class="pager">' + pagerLink("#/work/" + prev.slug, L("← Previous", "← Anterior"), projTitle(prev), projectCoverUrl(prev), false, null, projectCoverDarkUrl(prev)) + pagerLink("#/work/" + next.slug, L("Next →", "Próximo →"), projTitle(next), projectCoverUrl(next), true, null, projectCoverDarkUrl(next)) + "</div></div>";
+  return '<div class="fx tp">' + open + what + intro + watch + words + brief + rounds + lures + tried + build + object + close + make + draws + me + first + yes + clean + last + credits +
+    '<nav class="tp-guide" aria-label="' + esc(L("Slides", "Slides")) + '"><div class="tp-steps"></div><img class="tp-here" src="' + TP_IMG + 'c0.webp" alt="" draggable="false"></nav></div>' + pager;
+}
+
+let tapeteOff = null;   // stops the listeners of the last visit
+function wireTapete(view) {
+  if (tapeteOff) { tapeteOff.abort(); tapeteOff = null; }
+  const tp = view.querySelector(".tp"); if (!tp) return;
+  tapeteOff = new AbortController(); const live = { signal: tapeteOff.signal };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const all = (s, r) => Array.prototype.slice.call((r || tp).querySelectorAll(s));
+
+  /* lines of pictures: drag, scroll or use the arrows */
+  let hold = null, slid = false;
+  all(".phone-strip-track").forEach((track) => {
+    all("button", track.parentNode.nextElementSibling).forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: +b.dataset.go * innerWidth * .7, behavior: calm ? "auto" : "smooth" })));
+    track.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { hold = { t: track, x: e.clientX, l: track.scrollLeft }; slid = false; } });
+    track.addEventListener("dragstart", (e) => e.preventDefault());
+    track.addEventListener("click", (e) => { if (slid) { e.stopPropagation(); e.preventDefault(); slid = false; } }, true);
+  });
+  window.addEventListener("pointermove", (e) => { if (!hold) return; if (Math.abs(e.clientX - hold.x) > 6) slid = true; if (slid) hold.t.scrollLeft = hold.l - (e.clientX - hold.x); }, live);
+  window.addEventListener("pointerup", () => { hold = null; }, live);
+
+  const seen = (el, part, fn) => { const o = new IntersectionObserver((en) => { if (en[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold: part }); o.observe(el); live.signal.addEventListener("abort", () => o.disconnect()); };
+  const cards = tp.querySelector(".tp-cards"); if (calm) cards.classList.remove("wait"); else seen(cards, .6, () => cards.classList.remove("wait"));
+
+  /* the mat. Each slice is a photo; places 0-7 go round the outer ring and the inner ring. Tap or drag a slice to place it, tap it again to turn it over. */
+  const slide = tp.querySelector(".tp-build"), ring = slide.querySelector(".tp-ring"), pile = slide.querySelector(".tp-pile"), turn = slide.querySelector(".tp-turn");
+  const again = document.createElement("button"); again.type = "button"; again.className = "tp-again"; again.textContent = L("Start again", "Começar de novo");
+  const SIZE = { o: [595 / 700, 505 / 700, .682], i: [276 / 700, 343 / 700, .2021] };   // width, height and distance from the centre, when the radius is 1
+  const pieces = all(".tp-slice", ring); let R = 1, z = 20, box = { x: 0, y: 0, w: 1, h: 1 }, timers = [];
+  live.signal.addEventListener("abort", () => timers.forEach(clearTimeout));
+  const later = (fn, ms) => timers.push(setTimeout(fn, calm ? 0 : ms));
+  const rnd = (n) => { const s = Math.sin(n * 91.7 + 4.1) * 43758.5; return s - Math.floor(s); };
+  const spot = (k, n) => { const a = n * Math.PI / 4, d = SIZE[k][2] * R; return { x: Math.sin(a) * d, y: -Math.cos(a) * d, t: n * 45 + 180 }; };
+  const rest = (c) => { const w = SIZE[c.k][0] * R, h = SIZE[c.k][1] * R, px = Math.max(0, box.w - w), py = Math.max(0, box.h - h); const i = c.n, col = c.k === "o" ? i / 7 : (i + .5) / 8; return { x: box.x + w / 2 + px * col, y: box.y + h / 2 + py * (c.k === "o" ? (i % 2 ? .9 : .15) + rnd(i) * .1 : rnd(i + 20)), t: (rnd(i + (c.k === "o" ? 0 : 40)) - .5) * 110 + (i % 2 ? 180 : 0) }; };
+  const show = (c, at) => { c.at = at; c.style.transform = "translate(-50%, -50%) translate(" + at.x.toFixed(1) + "px, " + at.y.toFixed(1) + "px) rotate(" + at.t.toFixed(1) + "deg)"; };
+  const near = (t, to) => to + 360 * Math.round((t - to) / 360);   // the shorter way round
+  const settle = (c) => { const g = c.home === null ? rest(c) : spot(c.k, c.home); g.t = near(c.at ? c.at.t : g.t, g.t); show(c, g); c.classList.toggle("in", c.home !== null); };
+  const layout = () => { const r = ring.getBoundingClientRect(), q = pile.getBoundingClientRect(); if (!r.width) return; R = r.width / 2 * .99; box = { x: q.left - r.left - r.width / 2, y: q.top - r.top - r.height / 2, w: q.width, h: q.height }; pieces.forEach((c) => { c.style.width = SIZE[c.k][0] * R + "px"; c.style.height = SIZE[c.k][1] * R + "px"; const tr = c.style.transition; c.style.transition = "none"; settle(c); void c.offsetWidth; c.style.transition = tr; }); };
+  pieces.forEach((c, i) => { c.k = c.dataset.k; c.n = i % 8; c.home = null; c.style.zIndex = c.k === "o" ? 2 + (i * 5 % 8) : 11 + c.n; });
+  const free = (k) => { const t = pieces.filter((c) => c.k === k && c.home !== null).map((c) => c.home); return [0, 1, 2, 3, 4, 5, 6, 7].filter((n) => t.indexOf(n) < 0); };
+  let touched = false, ready = false;
+  const say = () => { turn.textContent = ready ? L("Now tap a slice to turn it over.", "Agora toque numa fatia para virá-la.") + " " : L("Your turn: put the mat together, slice by slice.", "Sua vez: monte o tapete, fatia por fatia."); if (ready) turn.appendChild(again); };
+  const check = () => { if (ready || !pieces.every((c) => c.home !== null)) return; ready = true; slide.classList.add("done"); say();
+    pieces.slice().sort((a, b) => a.home - b.home || (a.k > b.k ? -1 : 1)).forEach((c, i) => later(() => c.classList.add("over"), 650 + i * 65)); };   // the whole mat turns into a pizza
+  const place = (c, n) => { c.home = n; c.style.zIndex = 1; settle(c); check(); };
+  const take = (c) => { c.home = null; c.style.zIndex = ++z; settle(c); if (ready) { ready = false; slide.classList.remove("done"); say(); } };
+  again.addEventListener("click", () => { timers.forEach(clearTimeout); timers = []; ready = false; slide.classList.remove("done"); pieces.forEach((c, i) => { c.classList.remove("over"); c.home = null; c.style.zIndex = c.k === "o" ? 2 + (i * 5 % 8) : 11 + c.n; settle(c); }); say(); });
+  pieces.forEach((c) => {
+    let from = null, far = false;
+    c.addEventListener("pointerdown", (e) => { touched = true; if (e.button) return; from = { x: e.clientX, y: e.clientY, a: c.at }; far = false; if (c.home === null || e.pointerType === "mouse") c.setPointerCapture(e.pointerId); });
+    c.addEventListener("pointermove", (e) => { if (!from || (c.home !== null && e.pointerType !== "mouse")) return; const dx = e.clientX - from.x, dy = e.clientY - from.y; if (!far && Math.abs(dx) + Math.abs(dy) > 7) { far = true; c.classList.add("held"); c.style.zIndex = 90; } if (far) show(c, { x: from.a.x + dx, y: from.a.y + dy, t: from.a.t }); });
+    const drop = (e) => { if (!from) return; from = null; if (!far) return; c.classList.remove("held"); void c.offsetWidth;
+      const was = c.home; c.home = null; const f = free(c.k).map((n) => { const s = spot(c.k, n); return [Math.hypot(s.x - c.at.x, s.y - c.at.y), n]; }).sort((a, b) => a[0] - b[0]);
+      if (e.type === "pointerup" && f.length && Math.hypot(c.at.x, c.at.y) < R * 1.25) place(c, f[0][1]); else if (was !== null && e.type !== "pointerup") place(c, was); else take(c); };
+    c.addEventListener("pointerup", drop); c.addEventListener("pointercancel", drop);
+    c.addEventListener("click", () => { touched = true; if (far) { far = false; return; } if (c.home !== null) c.classList.toggle("over"); else place(c, free(c.k)[0]); });
+  });
+  say(); layout(); const ro = new ResizeObserver(layout); ro.observe(ring); ro.observe(pile); live.signal.addEventListener("abort", () => ro.disconnect());
+  if (!calm) seen(ring, .55, () => [0, 8, 1, 9].forEach((n, i) => later(() => { if (!touched && pieces[n].home === null) place(pieces[n], free(pieces[n].k)[0]); }, 500 + i * 420)));   // the first slices go in by themselves, to show how it works
+
+  /* guide: a red cushion goes down the border of slices with the page. Click the border, or drag, to move. */
+  const slides = all(".fs:not([data-with])"), guide = tp.querySelector(".tp-guide"), steps = guide.querySelector(".tp-steps"), here = guide.querySelector(".tp-here");
+  steps.innerHTML = slides.map((s, i) => '<button type="button" aria-label="' + (i + 1) + '"></button>').join("");
+  const dots = all("button", steps), span = () => { const r = tp.getBoundingClientRect(); return { top: r.top + scrollY, len: Math.max(1, r.height - innerHeight) }; };
+  let pull = null, pulled = false;
+  dots.forEach((d, i) => d.addEventListener("click", () => { if (pulled) { pulled = false; return; } slides[i].scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }));
+  steps.addEventListener("pointerdown", (e) => { pull = e.clientY; pulled = false; });
+  window.addEventListener("pointermove", (e) => { if (pull === null) return; if (Math.abs(e.clientY - pull) > 4) pulled = true; if (!pulled) return; const r = steps.getBoundingClientRect(), s = span(); window.scrollTo({ top: s.top + s.len * Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)), behavior: "instant" }); }, live);
+  window.addEventListener("pointerup", () => { pull = null; }, live);
+  const paint = () => { const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; here.style.top = steps.offsetHeight * (.03 + k * .94) + "px"; let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); dots.forEach((d, i) => d.setAttribute("aria-current", i === n)); guide.classList.toggle("show", tp.getBoundingClientRect().bottom > mid && scrollY > 120); };
+  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); window.addEventListener("resize", paint, live); paint();
+}
+
 function viewProject(slug) {
+  if (slug === "tapete-para-misturar-o-mundo-com-brinquedo-emprestado") return viewTapete(bySlug(slug));
   if (slug === "folhas") return viewFolhas(bySlug(slug));   // its own page, as slides
   if (slug === "maite") return viewMaite(bySlug(slug));
   if (slug === "a-hora-do-rush") return viewRush(bySlug(slug));
@@ -5430,6 +5657,7 @@ function route() {
   wireFolhas(view);
   wireMaite(view);
   wireRush(view);
+  wireTapete(view);
   wireLightbox();
   wireDeck();
   wireLoopVideos(view);
