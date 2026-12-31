@@ -1265,6 +1265,120 @@
     .fx.mx .f-line .shot:not(.ph) img { height: 300px; }
   }
   @media (prefers-reduced-motion: reduce) { .m-card.back, .done .m-slot .m-card, .done .m-win img { animation: none; transition: none; } .done .m-tray .m-card { animation: none; opacity: 0; } }
+
+  /* ===== A Hora do Rush as slides =====
+     Uses the slide styles above (.fx, .fs, .f-*). Colours: the four of the Metro Rio identity and the grey platform, as in the 2010 slides and the 2026 game. */
+  .hx { --f-ink: #10191e; --h-blue: #00a5c1; --h-orange: #f58a1f; --h-pink: #ee3172; --h-green: #44b83b; --h-zone: #6bc4d4; --h-floor: #d9d9d9; --h-line: #f7c600; --show: "Passion One", "Arial Narrow", Impact, sans-serif; }
+  .hx .fs.blue { background: var(--h-blue); } .hx .fs.orange { background: var(--h-orange); } .hx .fs.green { background: var(--h-green); } .hx .fs.yellow { background: var(--h-line); }
+  .hx .fs.cream { background: var(--h-zone); } .hx .fs.white { background: #fff; } .hx .fs.navy { background: #0f1d26; } .hx .fs.plum { background: #000; } .hx .fs.purple { background: var(--h-pink); }
+  .hx .fs.blue, .hx .fs.orange, .hx .fs.green, .hx .fs.yellow, .hx .fs.cream, .hx .fs.white { --line: rgba(16,25,30,.3); --ink: #10191e; --ink-2: #131f25; --ink-3: #1c2a31; --accent: #10191e; }
+  .hx .fs.navy, .hx .fs.plum, .hx .fs.purple { --ink-2: #fff; --ink-3: #e6edf0; }
+  .hx .fs h2, .h-title { font-family: var(--show); font-weight: 700; letter-spacing: .005em; line-height: .96; color: #fff; -webkit-text-stroke: .055em #000; paint-order: stroke fill; text-shadow: .012em .015em 0 #000, .025em .03em 0 #000, .04em .045em 0 #000, .055em .06em 0 #000, .07em .075em 0 #000; }
+  .hx .fs { padding-block: clamp(64px, 7.4vw, 104px); } .hx .fs h2 { font-size: clamp(42px, 6.2vw, 90px); text-wrap: balance; margin-bottom: clamp(16px, 2vw, 28px); } .hx .f-two h2 { font-size: clamp(42px, 5vw, 74px); } .hx h2 span { white-space: nowrap; } .hx .fs.blue h2, .hx .fs.cream h2, .hx .fs.white h2, .hx .fs.navy h2 { color: var(--h-orange); }
+  .hx .f-band { padding-block: clamp(30px, 4vw, 48px); } .hx .h-open { padding-block: clamp(54px, 8vh, 96px) 0; } .hx .h-end, .hx .h-rules { padding-bottom: 0; }
+  .hx .f-big { font-family: var(--sans); font-weight: 500; font-size: clamp(22px, 2.5vw, 35px); line-height: 1.34; letter-spacing: -.012em; text-wrap: pretty; }
+  .hx .fs:not(.live) .h-sp, .hx .fs:not(.live) .h-pass, .hx .fs:not(.live) .h-frame { animation-play-state: paused; }
+
+  /* a character: one strip with all the frames of its walk */
+  .h-sp { display: block; height: 100%; aspect-ratio: var(--r); background: var(--i) 0 0 / calc(var(--n) * 100%) 100% no-repeat; animation: h-walk var(--d) steps(var(--n), jump-none) infinite; animation-delay: var(--o, 0s); }
+  .h-sp.one { animation: h-sway 1.4s ease-in-out infinite alternate; background-size: 100% 100%; transform-origin: 50% 100%; }
+  .h-sp.still { animation-play-state: paused !important; } .h-sp.flip { scale: -1 1; }
+  @keyframes h-walk { from { background-position: 0 0; } to { background-position: 100% 0; } }
+  @keyframes h-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+  /* the train: cab and carriages */
+  .h-train { display: flex; height: var(--t); width: max-content; } .h-train img { display: block; height: 100%; width: auto; max-width: none; flex: none; } .h-train .cab { position: relative; z-index: 1; margin-right: calc(var(--t) * -.05); }
+
+  /* 1 opening */
+  .h-open { min-height: calc(100vh - var(--head-h)); min-height: calc(100svh - var(--head-h)); padding-block: clamp(54px, 8vh, 96px) 0; align-items: flex-start; }
+  .h-open .container { z-index: 3; text-align: center; } .h-open .back { position: absolute; top: calc(clamp(54px, 8vh, 96px) * -1 + 26px); left: var(--pad); color: #10191e; }
+  .h-title { margin: 0; font-size: clamp(74px, 15vw, 212px); color: #fff; } .h-title img { display: block; width: min(100%, 960px); height: auto; margin: 0 auto; }
+  .h-open .f-sub { font: 500 clamp(21px, 2.3vw, 32px)/1.25 var(--sans); letter-spacing: -.01em; margin: clamp(14px, 2.4vh, 28px) 0 0; } .h-open .f-year { font-family: var(--mono); font-size: 13px; margin: 10px 0 0; }
+  .h-start { display: inline-flex; align-items: center; gap: .3em; margin: clamp(16px, 2.8vh, 30px) 0 0; background: #000; border: 0; border-radius: 999px; padding: 15px 30px; cursor: pointer; font: 700 31px/1 var(--show); letter-spacing: .09em; } .h-start img { height: 34px; width: auto; }
+  .h-start:hover { box-shadow: 0 0 0 4px var(--h-pink); } .h-start:focus-visible, .hx button:focus-visible, .hx a:focus-visible { outline: 3px solid var(--h-line); outline-offset: 4px; }
+  .h-pass { --t: clamp(74px, 13vh, 128px); position: absolute; z-index: 1; left: 0; bottom: clamp(150px, 29vh, 300px); animation: h-pass 15s 1s linear infinite backwards; } @keyframes h-pass { from { transform: translateX(100vw); } 75%, to { transform: translateX(-101%); } }
+  .h-crowd { position: absolute; z-index: 2; left: 50%; bottom: 0; translate: -50% 0; display: flex; align-items: flex-end; justify-content: center; } .h-crowd.b { --u: clamp(190px, 37vh, 370px); margin-bottom: clamp(-60px, -3vh, -20px); } .h-crowd.a { --u: clamp(240px, 47vh, 470px); margin-bottom: calc(var(--u) * -.42); }
+  .h-crowd button { flex: none; height: calc(var(--u) * var(--h)); margin: 0 calc(var(--u) * -.035); padding: 0; border: 0; background: none; cursor: pointer; } .h-crowd.a button { margin: 0 calc(var(--u) * .02); }
+  .h-crowd button.hop { animation: f-hop .5s cubic-bezier(.3,.7,.3,1); }
+
+  /* pictures side by side */
+  .h-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 38px); margin-top: clamp(32px, 4.6vw, 64px); align-items: start; }
+  .h-pic img { max-height: 66vh; width: auto !important; max-width: 100%; margin: 0 auto; } .h-pic .f-cap { text-align: center; }
+  .hx .f-cap { font-family: var(--sans); font-size: calc(14px * var(--text-size)); letter-spacing: 0; color: var(--ink-2); }
+
+  /* the game */
+  .h-play .shot-wide { max-width: none; padding: 0; margin: clamp(30px, 4vw, 54px) 0 0; } .fx.hx .h-play .shot .shot-media { position: relative; aspect-ratio: 4/3; max-height: 82vh; width: 100%; overflow: hidden; border-radius: 14px; cursor: pointer; }
+  .fx.hx .h-play .game-facade img { width: 100%; height: 100%; object-fit: cover; } .h-play .deck-cap { display: none; }
+  .h-btn { display: inline-flex; align-items: center; gap: .5em; font: 700 clamp(24px, 2.2vw, 30px)/1 var(--show); letter-spacing: .02em; color: #fff; background: #000; border: 0; box-shadow: inset 0 0 0 3px var(--h-pink); border-radius: 999px; padding: 14px 28px 15px; cursor: pointer; text-decoration: none; margin-top: 26px; } .h-btn:hover { background: var(--h-pink); }
+  .h-line .f-line { margin-top: clamp(30px, 4vw, 54px); } .hx .f-line .shot { mix-blend-mode: normal !important; } .fx.hx .f-line .shot:not(.ph) img { height: min(60vh, 520px); max-height: none; border-radius: 10px; } .hx .f-line .phone-strip-track { gap: clamp(14px, 1.8vw, 28px); scrollbar-color: #10191e transparent; }
+
+  /* one square metre */
+  .h-count .f-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .h-num { font: 700 clamp(96px, 12vw, 176px)/.8 var(--show); color: var(--c); -webkit-text-stroke: .035em #000; paint-order: stroke fill; margin: clamp(24px, 2.8vw, 38px) 0 0; } .h-num + p { font: 500 clamp(20px, 2vw, 28px)/1.3 var(--sans); margin: 14px 0 0; }
+  .h-chips { display: flex; gap: 10px; margin-top: 20px; } .h-chips button { min-width: 62px; height: 48px; border-radius: 999px; border: 2px solid #fff; background: none; color: #fff; font: 700 25px/1 var(--show); cursor: pointer; padding: 0 14px 2px; } .h-chips button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #000; }
+  .h-metre { --S: min(480px, 82vw, 56vh); position: relative; width: var(--S); height: calc(var(--S) * 1.12); margin: 0 auto; }
+  .h-metre .tile { position: absolute; left: 0; right: 0; bottom: 0; height: 54%; background: var(--c); clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%); transition: background .5s; } .h-metre .tile::after { content: ""; position: absolute; inset: 12px 0 14px; background: #2a3a44; clip-path: polygon(11.6% 0, 88.4% 0, 97.4% 100%, 2.6% 100%); }
+  .h-metre .p { position: absolute; left: var(--x); top: var(--y); height: calc(var(--S) * .6 * var(--h)); translate: -50% -100%; transition: left .7s cubic-bezier(.3,.8,.3,1), top .7s cubic-bezier(.3,.8,.3,1), opacity .4s; } .h-metre .p.out { opacity: 0; left: 120%; }
+  .h-metre .p { transform-origin: 50% 100%; animation: h-idle 1.3s ease-in-out infinite alternate; animation-delay: var(--o); } .h-metre.tight .p { animation: h-shove .5s ease-in-out infinite alternate; animation-delay: var(--o); } @keyframes h-shove { from { transform: translateX(-3%) rotate(-1.4deg); } to { transform: translateX(3%) rotate(1.4deg); } }
+
+  /* the platform: drag people into the blue areas */
+  .h-rules { display: block; padding-bottom: 0; } .h-scene { position: relative; isolation: isolate; height: clamp(520px, 84vh, 800px); margin-top: clamp(34px, 4.6vw, 60px); background: var(--h-zone); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .h-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; } .h-wall { position: absolute; left: 0; right: 0; top: 0; background: url(src/work/a-hora-do-rush/slides/station-wall.webp) center 0 / auto 100% repeat-x; }
+  .h-scene .h-train { position: absolute; left: 0; top: 0; filter: drop-shadow(-3px 3px 7px rgba(8,16,22,.6)); will-change: transform; }
+  .h-train .car { position: relative; height: 100%; flex: none; } .h-door { position: absolute; left: 27.1%; width: 45.2%; top: 22.4%; bottom: 0; overflow: hidden; background: url(src/work/a-hora-do-rush/slides/train-doorway.webp) center / 100% 100%; } .h-door > i { position: absolute; z-index: 2; top: 0; bottom: 0; width: 50.2%; background: center / 100% 100%; transition: transform 1s cubic-bezier(.5,0,.3,1); }
+  .h-door > .l { left: 0; background-image: url(src/work/a-hora-do-rush/slides/train-door-left.webp); } .h-door > .r { right: 0; background-image: url(src/work/a-hora-do-rush/slides/train-door-right.webp); } .open .h-door > .l { transform: translateX(-92%); } .open .h-door > .r { transform: translateX(92%); }
+  @keyframes h-idle { from { transform: rotate(-1.9deg) translateX(-1.6%); } to { transform: rotate(1.9deg) translateX(1.6%) scaleY(1.018); } } .h-in b, .h-man.idle b, .h-one-man.idle b { animation: h-idle var(--p, 1.2s) ease-in-out infinite alternate; animation-delay: var(--o, 0s); }
+  .h-man b { display: block; height: 100%; transform-origin: 50% 100%; } .h-man * { pointer-events: none; }
+  .h-in { position: absolute; z-index: 1; bottom: 0; } .h-in b { display: block; height: 100%; transform-origin: 50% 100%; } .h-in.push b { animation: h-shove .34s ease-in-out infinite alternate; animation-delay: var(--o, 0s); }
+  .h-man { transform-origin: 50% 100%; position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; -webkit-touch-callout: none; } .h-man::before { content: ""; position: absolute; inset: -8px -10px; } .h-man:active { cursor: grabbing; } .h-man .h-sp { position: relative; } .h-man.held { filter: drop-shadow(0 14px 8px rgba(0,0,0,.35)); } .h-man.off { pointer-events: none; }
+  .h-pts { position: absolute; font: 700 34px/1 var(--show); color: #fff; -webkit-text-stroke: 5px #000; paint-order: stroke fill; pointer-events: none; animation: h-up 1.3s ease-out forwards; z-index: 2000; } @keyframes h-up { to { translate: 0 -70px; opacity: 0; } }
+  .h-hint { position: absolute; z-index: 2100; left: 50%; bottom: 74px; translate: -50% 0; max-width: calc(100% - 36px); display: flex; align-items: center; justify-content: center; gap: 16px; background: #000; color: #fff; border-radius: 999px; padding: 13px 24px; font: 500 calc(15.5px * var(--text-size))/1.3 var(--sans); text-align: center; pointer-events: none; } .h-hint b { font: 700 28px/1 var(--show); color: var(--h-line); } .h-hint button { pointer-events: auto; font: 700 21px/1 var(--show); letter-spacing: .02em; color: #fff; background: var(--h-pink); border: 0; border-radius: 999px; padding: 10px 18px 11px; cursor: pointer; white-space: nowrap; }
+  .h-hint[hidden] { display: none; }
+  .h-hand { position: absolute; z-index: 2050; left: 0; top: 0; width: 62px; pointer-events: none; transition: opacity .3s; } .h-hand.gone { opacity: 0; }
+
+  /* the push at the door: everybody runs to the train at once */
+  .hx .h-mob { display: block; min-height: 0; padding: 0; } .h-mob .h-scene { margin: 0; height: clamp(430px, 72vh, 640px); } .h-one-man { position: absolute; pointer-events: none; } .h-one-man b { display: block; height: 100%; transform-origin: 50% 100%; }
+  .h-one-man.run b { animation: h-run .26s ease-in-out infinite alternate; } @keyframes h-run { from { transform: rotate(var(--lean)); } to { transform: rotate(var(--lean)) translateY(-9%); } } .h-one-man.push b { animation: h-shove .34s ease-in-out infinite alternate; animation-delay: var(--o, 0s); }
+  .hx .h-more { position: absolute; z-index: 5; left: 50%; bottom: 66px; translate: -50% 0; font-size: 23px; } .h-more[hidden] { display: none; } .hx .fs:not(.live) :is(.h-one-man b, .h-man b, .h-in b, .h-metre .p) { animation-play-state: paused; }
+
+  /* the walk */
+  .h-who { display: flex; flex-wrap: wrap; gap: clamp(4px, 1vw, 14px); margin: clamp(26px, 3.4vw, 44px) 0 0; } .h-who button { height: 104px; padding: 10px 10px 8px; border: 0; border-bottom: 5px solid transparent; background: none; cursor: pointer; display: flex; align-items: flex-end; } .h-who button span { display: block; height: calc(82px * var(--h)); } .h-who button[aria-pressed="true"] { border-color: #000; }
+  .h-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(10px, 2vw, 26px); } .h-views button { height: min(38vh, 380px); padding: 0 0 18px; border: 0; background: none; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; border-bottom: 5px solid rgba(0,0,0,.25); } .h-views button span { height: calc(100% * var(--h)); display: block; } .h-views button[aria-pressed="true"] { border-color: #000; }
+  .h-film { height: 118px; margin-top: clamp(26px, 3vw, 40px); display: flex; align-items: center; }
+  .h-frames { position: relative; margin: 0 auto; width: min(100%, calc(118px * var(--h) * var(--r) * var(--n))); background: #fff; } .h-frames img { display: block; width: 100%; height: auto; } .h-frame { position: absolute; inset: 0 auto 0 0; width: calc(100% / var(--n)); box-shadow: 0 0 0 4px #000; animation: h-step var(--d) steps(var(--n), jump-none) infinite; } @keyframes h-step { from { left: 0; } to { left: calc(100% - 100% / var(--n)); } }
+
+  /* the platform screen, and the 2010 screens linked together */
+  .h-where { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end; margin-top: clamp(32px, 4.6vw, 64px); }
+  .h-paper { grid-template-columns: 1fr 1fr; }
+  .h-2010 .container { text-align: center; } .h-2010 .f-big { margin-inline: auto; } .h-2010 .f-tabs { justify-content: center; margin: 0 0 26px; } .h-2010 .f-tabs button { color: #fff; border-color: #fff; } .h-2010 .f-tabs button[aria-pressed="true"] { background: var(--h-line); border-color: var(--h-line); color: #000; }
+  .h-disp { position: relative; width: min(100%, 900px, calc(58vh * 1.6)); aspect-ratio: 16 / 10; margin: 0 auto; background: #000; border: clamp(9px, 1.5vw, 18px) solid #c9ced2; border-radius: clamp(10px, 1.6vw, 20px); box-shadow: inset 0 0 0 2px #59636a, 0 0 0 1px #59636a; box-sizing: content-box; max-width: calc(100% - 36px); overflow: hidden; }
+  .h-disp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .25s; } .h-disp img.on { opacity: 1; } .h-disp button { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 8px; } .h-disp button:hover { background: rgba(255,255,255,.2); } .h-disp button.full:hover { background: none; }
+  .h-2010 .f-now { min-height: 1.6em; margin: 20px 0 12px; font: 500 calc(16px * var(--text-size))/1.5 var(--sans); } .h-2010 .f-hint { color: #000; } .h-stack { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; } .h-stack > * { grid-area: 1 / 1; min-width: 0; } .hx .h-2010 .f-line { margin-top: 0; visibility: hidden; text-align: left; } .h-2010.every .f-line { visibility: visible; } .h-2010.every .h-one { visibility: hidden; } .hx .h-2010 .phone-strip-track { scrollbar-color: #fff transparent; }
+  .h-quiet { flex-direction: column; justify-content: center; gap: clamp(40px, 8vh, 90px); padding-inline: 0; } .h-quiet .h-row { --t: clamp(70px, 14vh, 140px); position: relative; width: 100%; height: var(--t); } .h-quiet .h-pass { bottom: 0; --t: clamp(70px, 14vh, 140px); } .h-quiet .h-row.r .h-pass { animation-name: h-back; animation-delay: -4s; } .h-quiet .h-row.r .h-train { scale: -1 1; }
+  @keyframes h-back { from { transform: translateX(-101%); } 75%, to { transform: translateX(100vw); } } .h-quiet .container { text-align: center; } .h-quiet .f-big { margin: 0 auto; }
+
+  /* what changed */
+  .h-changes { list-style: none; margin: clamp(34px, 4.6vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 4vw, 60px) clamp(30px, 6vw, 90px); } .h-changes li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: center; font-size: calc(18px * var(--text-size)); line-height: 1.5; } .h-changes .who { height: 150px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; } .h-changes .who > span { height: calc(150px * var(--h)); margin: 0 -8px; } .h-changes .who > .tv { position: relative; flex: none; align-self: center; width: 150px; height: 96px; margin: 0; background: #000; border: 6px solid #c9ced2; border-radius: 9px; overflow: hidden; } .h-changes .tv .h-pass { --t: 30px; bottom: auto; top: 26px; animation-duration: 7s; animation-delay: 0s; animation-name: h-tv; } @keyframes h-tv { from { transform: translateX(150px); } to { transform: translateX(-101%); } }
+  .h-end { padding-bottom: 0; flex-direction: column; justify-content: space-between; gap: clamp(50px, 7vw, 100px); } .h-end > .container { margin-block: auto; } .h-end .h-train { --t: clamp(84px, 12vw, 170px); align-self: flex-start; margin-left: 12vw; } .h-end .f-cap a { color: #fff; }
+
+  /* guide: a train runs along the line, each slide is a station */
+  .h-guide { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; height: 46px; background: #0f1d26; border-top: 5px solid var(--h-line); transform: translateY(101%); transition: transform .35s; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .h-guide.show { transform: none; }
+  .h-rail { position: absolute; left: 90px; right: 30px; top: 0; bottom: 0; } .h-rail::before { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: #6f7f88; }
+  .h-rail button { position: absolute; bottom: 0; width: 24px; height: 40px; margin-left: -12px; padding: 0; border: 0; background: none; cursor: pointer; } .h-rail button::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #0f1d26; border: 2px solid #fff; box-sizing: border-box; } .h-rail button.past::after { background: var(--h-line); border-color: var(--h-line); }
+  .h-guide .h-train { --t: 25px; position: absolute; bottom: 11px; left: 0; scale: -1 1; translate: -100% 0; pointer-events: none; }
+  body:has(.h-guide.show) .to-top-float { bottom: 62px; }
+  @media (max-width: 860px) { .h-guide { height: 36px; } .h-guide .h-train { --t: 18px; bottom: 9px; } .h-rail { left: 66px; right: 18px; } .h-rail::before { bottom: 6px; height: 2px; } .h-rail button::after { width: 5px; height: 5px; margin-left: -2.5px; bottom: 4.5px; border-width: 1px; } }
+
+  @media (max-width: 860px) {
+    .hx .fs h2 { font-size: clamp(42px, 12.4vw, 70px); } .hx .f-two h2 { font-size: clamp(34px, 10.8vw, 66px); } .h-title { font-size: 23vw; }
+    .h-trio { grid-template-columns: minmax(0, 1fr); gap: 26px; } .h-where, .h-paper, .h-count .f-two, .h-changes { grid-template-columns: minmax(0, 1fr); } .h-where:not(.h-paper) .shot:last-child { max-width: 240px; margin: 0 auto; }
+    .h-crowd.b { --u: 31svh; } .h-crowd.a { --u: 36svh; } .h-pass { bottom: 25svh; }
+    .h-metre { margin-top: 26px; } .h-changes li { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; } .h-changes .who { height: 112px; } .h-changes .who > span { height: calc(112px * var(--h)); margin: 0 -14px; } .h-changes .who > .tv { width: 100px; height: 68px; margin: 0; } .h-changes .tv .h-pass { --t: 22px; top: 18px; }
+    .fx.hx .h-play .shot .shot-media { aspect-ratio: 3 / 4.6; max-height: 84svh; } .fx.hx .f-line .shot:not(.ph) img { height: 330px; }
+    .h-scene { height: 78svh; } .h-hint { bottom: 50px; border-radius: 18px; width: max-content; } .h-views button { height: 30svh; } .h-who { justify-content: space-between; gap: 0; } .h-who button { height: 80px; padding: 6px 2px; } .h-who button span { height: calc(62px * var(--h)); }
+    .h-chips button { flex: 1; min-width: 0; padding-inline: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .h-in b, .h-man b, .h-one-man b, .hx .h-sp, .h-frame, .h-metre .p { animation: none !important; } .h-pass { animation: none; } .h-open .h-pass { transform: translateX(12vw); } .h-door > i { transition: none; } }
 </style>
 
 
@@ -3168,7 +3282,7 @@ function viewFolhas(p) {
 let folhasOff = null;   // stops the listeners of the last visit
 function wireFolhas(view) {
   if (folhasOff) { folhasOff.abort(); folhasOff = null; }
-  const fx = view.querySelector(".fx:not(.mx)"); if (!fx) return;
+  const fx = view.querySelector(".fx:not(.mx):not(.hx)"); if (!fx) return;
   folhasOff = new AbortController(); const live = { signal: folhasOff.signal };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const all = (s, r) => Array.prototype.slice.call((r || fx).querySelectorAll(s));
@@ -3406,9 +3520,311 @@ function wireMaite(view) {
   window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); window.addEventListener("resize", paint, live); paint();
 }
 
+/* ===== A Hora do Rush as slides =====
+   All text is read from PROJECTS and SHOTS (the same text as before). The pictures in slides/ are cut from the 2010 drawings and frames. */
+const H_IMG = "src/work/a-hora-do-rush/slides/";
+/* the walk cycles: [width, height, number of frames] for each view, and which way the side view looks */
+const H_CH = {
+  homem: { front: [214, 400, 8], back: [215, 400, 8], side: [202, 400, 8], looks: "left", h: 1, s: .115, pts: 10 },
+  mulher: { front: [243, 400, 8], back: [252, 400, 9], side: [189, 400, 5], looks: "right", h: 1, s: .115, pts: 10 },
+  homembranco: { front: [194, 400, 8], back: [200, 400, 8], side: [178, 400, 8], looks: "left", h: 1, s: .115, pts: 10 },
+  loira: { front: [242, 400, 8], back: [253, 400, 8], side: [191, 400, 8], looks: "right", h: 1, s: .115, pts: 10 },
+  homemverde: { front: [213, 400, 8], back: [213, 400, 8], side: [172, 400, 8], looks: "right", h: 1, s: .115, pts: 10 },
+  meninovermelho: { front: [188, 300, 8], back: [191, 300, 13], side: [193, 300, 16], looks: "right", h: .75, s: .075, pts: 15 },
+  vovo: { front: [289, 345, 13], back: [221, 345, 1], side: [226, 345, 16], looks: "right", h: .8625, s: .12, pts: 5 },
+  vovoazul: { front: [286, 345, 16], back: [243, 345, 16], h: .8625, s: .12, pts: 5 }
+};
+const hVars = (c, v) => { const a = H_CH[c][v]; return "--r:" + (a[0] / a[1]).toFixed(4) + ";--n:" + a[2] + ";--d:" + (a[2] * H_CH[c].s).toFixed(2) + "s;--h:" + H_CH[c].h; };
+const hSprite = (c, v, more, cls) => '<i class="h-sp' + (H_CH[c][v][2] === 1 ? " one" : "") + (cls ? " " + cls : "") + '" style="--i:url(' + H_IMG + c + "-" + v + ".webp);" + hVars(c, v) + (more ? ";" + more : "") + '"></i>';
+const hTrain = (cars) => '<div class="h-train" aria-hidden="true"><img class="cab" src="' + H_IMG + 'train-cab.webp" width="732" height="236" alt="">' + ('<img src="' + H_IMG + 'train-car.webp" width="1023" height="236" alt="">').repeat(cars) + "</div>";
+const hNames = () => ({ homem: L("Man", "Homem"), mulher: L("Woman", "Mulher"), homembranco: L("Man in white", "Homem de branco"), loira: L("Blonde woman", "Loira"), homemverde: L("Man in green", "Homem de verde"), meninovermelho: L("Boy in red", "Menino de vermelho"), vovo: L("Grandmother", "Vovó"), vovoazul: L("Grandmother in blue", "Vovó de azul") });
+
+/* somebody inside the train: behind the door leaves, so the doors show or hide them and the train carries them. x is measured from the middle of the door */
+const hInside = (door, c, v, x, h, cls) => { const f = H_CH[c][v], el = document.createElement("div"); el.className = "h-in" + (cls ? " " + cls : ""); el.style.cssText = "height:" + h.toFixed(1) + "px;left:calc(50% + " + (x - h * f[0] / f[1] / 2).toFixed(1) + "px)"; el.innerHTML = "<b>" + hSprite(c, v, "", "still") + "</b>"; door.insertBefore(el, door.querySelector(".l")); return el; };
+
+/* people who wait are never frozen: now and then somebody takes a few steps on the spot or turns to look down the platform.
+   people: () => list; free(p): may p move now?; turn(p, view, toTheRight); step(p, on); right: () => how often they look to the right (0 to 1) */
+const hFidget = (sec, live, people, free, turn, step, right) => {
+  let t = 0; const next = () => {
+    t = setTimeout(next, 170 + Math.random() * 330); if (!sec.classList.contains("live")) return;
+    const list = people().filter((p) => free(p) && !p.busyBody); if (!list.length) return; const p = list[Math.floor(Math.random() * list.length)]; p.busyBody = true;
+    const look = H_CH[p.c].side && Math.random() < .55; if (look) turn(p, "side", Math.random() < right()); else step(p, true);
+    setTimeout(() => { p.busyBody = false; if (!free(p)) return; if (look) turn(p, "back"); else step(p, false); }, look ? 650 + Math.random() * 900 : 700 + Math.random() * 700);
+  }; next(); live.signal.addEventListener("abort", () => clearTimeout(t));
+};
+
+function viewRush(p) {
+  const S = p.sections, set = SHOTS[p.slug].items;
+  const T = (si, k) => esc(LL(S[si].p[k || 0])), H = (si) => "<h2 class='reveal'>" + esc(LL(S[si].h)).replace(/(\S+-\S+)/, "<span>$1</span>") + "</h2>";
+  const shot = (name) => set.filter((x) => x.u.indexOf("/" + name + ".") > -1)[0] || (SHOTS[p.slug].cover.u.indexOf("/" + name + ".") > -1 ? SHOTS[p.slug].cover : null), cap = (name) => esc(LL(shot(name).c));
+  const fig = (name, cls, show) => { const s = shot(name); return '<figure class="shot ' + (cls || "") + '"><div class="shot-media"><img src="' + s.u + '" alt="' + cap(name) + '"' + (s.ar ? ' style="aspect-ratio:' + s.ar + '"' : "") + ' loading="lazy" decoding="async"></div>' + (show ? '<figcaption class="f-cap">' + cap(name) + "</figcaption>" : "") + "</figure>"; };
+  const slide = (cls, html, after) => '<section class="fs ' + cls + '"><div class="container">' + html + "</div>" + (after || "") + "</section>";
+  const strip = (names) => '<div class="f-line"><div class="phone-strip-track" tabindex="0">' + names.map((n) => fig(n)).join("") + "</div></div>" + '<div class="f-go"><button type="button" data-go="-1" aria-label="' + esc(L("Previous", "Anterior")) + '">←</button><button type="button" data-go="1" aria-label="' + esc(L("Next", "Próximo")) + '">→</button></div>';
+  const N = hNames();
+
+  /* 1 opening: the crowd of the 2010 cover, walking, and the train behind it */
+  const crowd = (list, cls) => '<div class="h-crowd ' + cls + '">' + list.map((c, i) => '<button type="button" tabindex="-1" aria-hidden="true" style="--h:' + H_CH[c].h + '">' + hSprite(c, "front", "--o:-" + ((i * 37 % 90) / 100) + "s") + "</button>").join("") + "</div>";
+  const start = L("en", "pt") === "pt" ? '<img src="' + H_IMG + 'touch-pt.webp" width="2105" height="252" alt="Toque para começar">' : "Tap to start".split(" ").map((w, k) => "<span>" + w.split("").map((c, i) => '<span style="color:' + ["#ef8022", "#00a5c1", "#ee3172", "#44b83b"][(k * 3 + i) % 4] + '">' + c + "</span>").join("") + "</span>").join(" ");
+  const open = '<section class="fs blue h-open"><div class="container"><a class="back" href="#/work">' + esc(L("← All work", "← Todos os trabalhos")) + '</a><h1 class="h-title">' + (L("en", "pt") === "pt" ? '<img src="' + H_IMG + 'title-pt.webp" width="1400" height="247" alt="' + esc(projTitle(p)) + '">' : esc(projTitle(p))) + '</h1><p class="f-sub">' + esc(LL(p.subtitle)) + '</p><p class="f-year">' + esc(p.year) + '</p><button type="button" class="h-start">' + start + "</button></div>" +
+    '<div class="h-pass">' + hTrain(4) + "</div>" + crowd(["homemverde", "vovoazul", "loira", "homembranco", "meninovermelho", "homem", "vovo", "mulher", "homemverde", "loira", "homembranco", "vovoazul", "homem"], "b") + crowd(["mulher", "homem", "vovo", "homembranco", "loira", "meninovermelho", "vovoazul", "homemverde", "mulher"], "a") + "</section>";
+
+  /* 2 what it is */
+  const row = (k, v) => '<div class="meta-row"><div class="meta-k">' + esc(k) + '</div><div class="meta-v">' + esc(v) + "</div></div>";
+  const what = slide("", '<p class="f-big reveal">' + esc(LL(p.oneliner)) + "</p>") + slide("navy f-band", '<div class="meta-grid reveal">' + row(L("Role", "Função"), LL(p.roles)) + row(L("Context", "Contexto"), LL(p.context)) + "</div>");
+
+  /* 3 the push at the door, 4 the signs */
+  const push = slide("orange", '<div class="f-two"><div>' + H(0) + '<p class="f-big reveal">' + T(0) + '</p></div><div class="h-pic">' + fig("hr-01-platform-rush-hour", "", true) + "</div></div>");
+  const mob = '<section class="fs h-mob"><div class="h-scene h-jam" aria-hidden="true"><svg><path class="floor" fill="#d9d9d9"/><path class="lip" fill="#f7c600"/></svg><div class="h-wall"></div>' + hTrain(4).replace(/<img src="[^"]*car\.webp"[^>]*>/, '<div class="car"><img src="' + H_IMG + 'train-car.webp" width="1023" height="236" alt=""><div class="h-door"><i class="l"></i><i class="r"></i></div></div>') + '</div><button type="button" class="h-btn h-more" hidden>' + esc(L("Start again", "Começar de novo")) + "</button></section>";
+  const signs = slide("yellow", '<p class="f-big reveal">' + T(0, 1) + '</p><div class="h-trio">' + ["hr-02-sign-let-people-off", "hr-03-sign-make-way", "hr-04-sign-wait-in-line"].map((n) => fig(n, "", true)).join("") + "</div>");
+
+  /* 5 the 2026 game, 6 its screens */
+  const play = slide("navy h-play", H(1) + '<p class="f-big reveal" style="max-width:36em">' + T(1) + '</p><a class="h-btn" href="' + esc(S[1].link.href) + '" target="_blank" rel="noopener">' + esc(LL(S[1].link.label)) + ' <span aria-hidden="true">↗</span></a>' + embedHTML(S[1].embed));
+  const screens = slide("green h-line", '<p class="f-big reveal">' + T(1, 1) + "</p>" + strip(["hr-22-2026-start", "hr-25-2026-phone-start", "hr-27-2026-howto", "hr-23-2026-play", "hr-26-2026-phone-play", "hr-27-2026-phone-play", "hr-24-2026-boarding", "hr-28-2026-phone-play", "hr-28-2026-credits"]));
+
+  /* 7 one square metre: the four densities of the 2010 chart */
+  const D = [["4", "#ffe600"], ["5.8", "#ffa800"], ["7.7", "#ff6a00"], ["9", "#ff2a1f"]], num = (n) => L(n, n.replace(".", ","));
+  const queue = ["homem", "loira", "vovo", "homembranco", "mulher", "homemverde", "meninovermelho", "vovoazul", "homem"];
+  const count = slide("navy h-count", '<div class="f-two"><div>' + H(2) + '<p class="f-txt reveal">' + T(2) + '</p><p class="h-num" aria-live="polite">4</p><p>' + esc(L("people per square metre", "pessoas por metro quadrado")) + '</p><div class="h-chips" role="group">' + D.map((d, i) => '<button type="button" style="--c:' + d[1] + '" aria-pressed="' + (i === 0) + '">' + num(d[0]) + "</button>").join("") + "</div></div>" +
+    '<div class="h-metre" aria-hidden="true"><div class="tile"></div>' + queue.map((c, i) => '<div class="p out" style="--h:' + H_CH[c].h + ";--o:-" + (i * .17).toFixed(2) + 's">' + hSprite(c, "front", "", "still") + "</div>").join("") + "</div></div>");
+  const chart = slide("cream f-small", '<div class="h-pic">' + fig("hr-05-g0-density", "", true) + "</div>");
+
+  /* 8 from the floor to the wait */
+  const floor = slide("white", '<div class="f-two"><div>' + H(3) + '<p class="f-big reveal">' + T(3) + '</p></div><div class="h-pic">' + fig("hr-06-g1-floor-concept", "", true) + "</div></div>");
+  const wait = slide("", '<p class="f-big reveal">' + T(3, 1) + "</p>");
+  const simple = slide("purple", H(4) + '<p class="f-big reveal">' + T(4) + '</p><div class="h-trio">' + ["hr-07-rejected-passatempo", "hr-08-rejected-hangman", "hr-09-rejected-wordsearch"].map((n) => fig(n, "", true)).join("") + "</div>");
+
+  /* 9 the rules: first on paper, then with your hands */
+  const paper = slide("white", H(5) + '<p class="f-big reveal">' + T(5) + '</p><div class="h-where h-paper">' + fig("hr-10-sketch-platform-game", "", true) + fig("hr-11-sketch-three-profiles", "", true) + "</div>");
+  const cars = '<div class="car"><img src="' + H_IMG + 'train-car.webp" width="1023" height="236" alt=""><div class="h-door"><i class="l"></i><i class="r"></i></div></div>';
+  const rules = '<section class="fs blue h-rules"><div class="container"><p class="f-big reveal">' + T(5, 1) + '</p></div><div class="h-scene" role="group" aria-label="' + esc(L("Metro platform", "Plataforma do metrô")) + '"><svg aria-hidden="true"><path class="floor" fill="#d9d9d9"/><path class="lip" fill="#f7c600"/></svg><div class="h-wall"></div>' + hTrain(4).replace(/<img src="[^"]*car\.webp"[^>]*>/, cars) + '<img class="h-hand" src="' + H_IMG + 'hand.webp" alt=""><p class="h-hint" aria-live="polite"></p></div></section>';
+
+  /* 10 bringing the drawings to life */
+  const walk = slide("orange h-walkers", H(6) + '<p class="f-big reveal">' + T(6) + '</p><div class="h-who" role="group">' + ["homem", "mulher", "homembranco", "loira", "homemverde", "meninovermelho", "vovo"].map((c, i) => '<button type="button" data-c="' + c + '" aria-pressed="' + (i === 0) + '" aria-label="' + esc(N[c]) + '"><span style="--h:' + H_CH[c].h + '">' + hSprite(c, "front", "", "still") + "</span></button>").join("") + '</div><div class="h-views" role="group"></div><div class="h-film"><div class="h-frames"></div></div>');
+  const sheet = slide("white f-small", '<div class="h-pic">' + fig("hr-20-sprite-sheet-homem", "", true) + "</div>");
+
+  /* 11 a screen on the platform */
+  const where = slide("white", H(7) + '<p class="f-big reveal">' + T(7) + '</p><div class="h-where">' + fig("hr-13-station-simulation", "", true) + fig("hr-12-totem-study", "", true) + "</div>");
+  const quiet = '<section class="fs plum h-quiet"><div class="h-row"><div class="h-pass">' + hTrain(4) + '</div></div><div class="container"><p class="f-big reveal">' + T(7, 1) + '</p></div><div class="h-row r"><div class="h-pass">' + hTrain(4) + "</div></div></section>";
+  const Q = [["start", "hr-14-touch-to-start", L("Start", "Início")], ["menu", "hr-15-screen-menu-2010", "Menu"], ["game", "hr-16-screen-game-2010", L("Game", "Jogo")], ["over", "hr-16-tela-fim-dejogo_00747", L("Game over", "Fim de jogo")], ["how", "hr-17-how-to", L("How to play", "Como jogar")], ["rank", "hr-18-screen-ranking-2010", "Ranking"], ["cred", "hr-19-screen-credits-2010", L("Credits", "Créditos")]];
+  const s2010 = slide("navy h-2010", '<div class="f-tabs" role="group">' + Q.map((q) => '<button type="button" data-s="' + q[0] + '" aria-pressed="false">' + esc(q[2]) + "</button>").join("") + '<button type="button" data-s="all" aria-pressed="false">' + esc(L("All", "Todas")) + "</button></div>" + '<div class="h-stack">' + '<div class="h-one"><div class="h-disp">' + Q.map((q, i) => '<img src="' + shot(q[1]).u + '" alt="" loading="lazy" data-s="' + q[0] + '" data-c="' + cap(q[1]) + '"' + (i ? "" : ' class="on"') + ">").join("") + '</div><p class="f-now" aria-live="polite"></p><p class="f-hint">' + esc(L("Tap the screen: the 2010 screens, linked together.", "Toque na tela: as telas de 2010, ligadas entre si.")) + '</p></div>' + strip(Q.map((q) => q[1])).replace(/<div class="f-go">.*$/, "") + "</div>");   // the buttons come first and both views share one space, so nothing moves
+
+  /* 12 what changed, 13 credits */
+  const icons = [["mulher", "side"]].map((x) => '<span style="--h:1">' + hSprite(x[0], x[1]) + "</span>").concat(['<span style="--h:.75">' + hSprite("meninovermelho", "side") + '</span><span style="--h:.8625">' + hSprite("vovo", "side") + "</span>", '<span style="--h:1">' + hSprite("homemverde", "front") + "</span>", '<span class="tv"><span class="h-pass">' + hTrain(2) + "</span></span>"]);
+  const changes = slide("green", H(8) + '<p class="f-big reveal">' + T(8) + '</p><ul class="h-changes">' + S[8].cards.map((c, i) => '<li class="reveal"><div class="who" aria-hidden="true">' + (icons[i] || "") + "</div><span>" + esc(LL(c)) + "</span></li>").join("") + "</ul>");
+  const credits = slide("navy f-credits h-end", '<div class="callout"><h4>' + esc(L("Credits", "Créditos")) + "</h4><p>" + esc(LL(p.credits)) + '</p></div><p style="margin:0"><a class="h-btn" style="font-size:22px" href="projects/a-hora-do-rush/">' + esc(L("One-page summary →", "Resumo em uma página →")) + "</a></p>", hTrain(4));
+
+  const idx = PROJECTS.indexOf(p), next = PROJECTS[(idx + 1) % PROJECTS.length], prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+  const pager = '<div class="container band"><div class="pager">' + pagerLink("#/work/" + prev.slug, L("← Previous", "← Anterior"), projTitle(prev), projectCoverUrl(prev), false, null, projectCoverDarkUrl(prev)) + pagerLink("#/work/" + next.slug, L("Next →", "Próximo →"), projTitle(next), projectCoverUrl(next), true, null, projectCoverDarkUrl(next)) + "</div></div>";
+  return '<div class="fx hx">' + open + what + push + mob + signs + play + screens + count + chart + floor + wait + simple + paper + rules + walk + sheet + where + quiet + s2010 + changes + credits + '<nav class="h-guide" aria-label="' + esc(L("Slides", "Slides")) + '"><div class="h-rail">' + hTrain(1) + "</div></nav></div>" + pager;
+}
+
+let rushOff = null;   // stops the listeners of the last visit
+function wireRush(view) {
+  if (rushOff) { rushOff.abort(); rushOff = null; }
+  const hx = view.querySelector(".hx"); if (!hx) return;
+  rushOff = new AbortController(); const live = { signal: rushOff.signal };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const all = (s, r) => Array.prototype.slice.call((r || hx).querySelectorAll(s));
+  const slides = all(".fs");
+
+  /* characters and trains only move while their slide is on the screen */
+  const eye = new IntersectionObserver((en) => en.forEach((e) => e.target.classList.toggle("live", e.isIntersecting)), { rootMargin: "60px" }); slides.forEach((s) => eye.observe(s)); live.signal.addEventListener("abort", () => eye.disconnect());
+
+  /* opening */
+  all(".h-crowd button").forEach((b) => b.addEventListener("click", () => { b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop"); }));
+  hx.querySelector(".h-start").addEventListener("click", () => hx.querySelector(".h-play").scrollIntoView({ behavior: calm ? "auto" : "smooth" }));
+
+  /* lines of pictures: drag, scroll or use the arrows */
+  all(".phone-strip-track").forEach((track) => {
+    const go = track.closest(".fs").querySelector(".f-go"); let hold = null, slid = false;
+    if (go) all("button", go).forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: +b.dataset.go * innerWidth * .7, behavior: calm ? "auto" : "smooth" })));
+    track.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { hold = { x: e.clientX, l: track.scrollLeft }; slid = false; } });
+    window.addEventListener("pointermove", (e) => { if (!hold) return; if (Math.abs(e.clientX - hold.x) > 6) slid = true; if (slid) track.scrollLeft = hold.l - (e.clientX - hold.x); }, live);
+    window.addEventListener("pointerup", () => { hold = null; }, live);
+    track.addEventListener("dragstart", (e) => e.preventDefault());
+    track.addEventListener("click", (e) => { if (slid) { e.stopPropagation(); e.preventDefault(); slid = false; } }, true);
+  });
+
+  /* one square metre */
+  const metre = hx.querySelector(".h-metre"), box = metre.closest(".fs"), men = all(".p", metre), chips = all(".h-chips button"), big = hx.querySelector(".h-num");
+  const ROWS = [[2, 2], [3, 3], [3, 2, 3], [3, 3, 3]], COL = ["#ffe600", "#ffa800", "#ff6a00", "#ff2a1f"]; let auto = null, level = -1;
+  const fill = (k) => {
+    level = k; box.style.setProperty("--c", COL[k]); big.textContent = chips[k].textContent; chips.forEach((c, i) => c.setAttribute("aria-pressed", i === k)); metre.classList.toggle("tight", k > 1);
+    let i = 0; ROWS[k].forEach((n, r) => { const v = ROWS[k].length === 1 ? .5 : r / (ROWS[k].length - 1); for (let c = 0; c < n; c++, i++) { const w = .5 + .14 * v, m = men[i]; m.classList.remove("out"); m.style.setProperty("--x", 50 + (n === 1 ? 0 : (c / (n - 1) - .5)) * w * 100 * (n === 2 ? (k === 2 ? .5 : .74) : 1) + "%"); m.style.setProperty("--y", 63 + v * 31 + "%"); m.style.zIndex = r * 3 + (c === 1 ? 1 : 0) + 1; } });
+    for (; i < men.length; i++) men[i].classList.add("out");
+  };
+  chips.forEach((c, i) => c.addEventListener("click", () => { clearTimeout(auto); auto = "off"; fill(i); }));
+  fill(0);
+  const grow = () => { if (auto === "off" || level > 2 || !metre.isConnected) return; fill(level + 1); auto = setTimeout(grow, 1700); };
+  if (!calm) { const seen = new IntersectionObserver((en) => { if (en[0].isIntersecting) { seen.disconnect(); if (auto === null) auto = setTimeout(grow, 1500); } }, { threshold: .6 }); seen.observe(metre); live.signal.addEventListener("abort", () => { seen.disconnect(); clearTimeout(auto); }); }
+
+  /* the walk: three views, and the frames behind them */
+  const views = hx.querySelector(".h-views"), frames = hx.querySelector(".h-frames"), who = all(".h-who button"), VN = { back: L("From behind", "De trás"), side: L("From the side", "De lado"), front: L("From the front", "De frente") }; let me = "homem", from = "side";
+  const showWalk = () => {
+    who.forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === me));
+    views.innerHTML = ["back", "side", "front"].map((v) => '<button type="button" data-v="' + v + '" aria-pressed="' + (v === from) + '" aria-label="' + esc(VN[v]) + '"><span style="--h:' + H_CH[me].h + '">' + hSprite(me, v) + "</span></button>").join("");
+    frames.style.cssText = hVars(me, from); frames.innerHTML = '<img src="' + H_IMG + me + "-" + from + '.webp" alt=""><i class="h-frame"></i>';
+  };
+  who.forEach((b) => b.addEventListener("click", () => { me = b.dataset.c; showWalk(); }));
+  views.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; from = b.dataset.v; showWalk(); const again = views.querySelector('[data-v="' + from + '"]'); if (e.detail === 0) again.focus(); });
+  showWalk();
+
+  /* the 2010 screens. Areas are in % of the display */
+  const part = hx.querySelector(".h-2010"), disp = part.querySelector(".h-disp"), now = part.querySelector(".f-now"), tabs = all(".f-tabs button", part), lab = {}; tabs.forEach((t) => { lab[t.dataset.s] = t.textContent; });
+  const Z = { start: [["menu", 0, 0, 100, 100]], menu: [["game", 40, 39, 20, 10], ["how", 36, 50, 26, 9], ["rank", 38, 60, 22, 9], ["cred", 38, 70, 22, 10]], game: [["over", 0, 0, 100, 100]], over: [["rank", 0, 0, 100, 100]], how: [["menu", 4, 86, 14, 12], ["game", 84, 86, 13, 12]], rank: [["menu", 2, 89, 13, 11], ["game", 86, 89, 13, 11]], cred: [["menu", 3, 86, 14, 12]] };
+  const goTo = (n, focus) => {
+    part.classList.toggle("every", n === "all"); tabs.forEach((t) => t.setAttribute("aria-pressed", t.dataset.s === n)); if (n === "all") return;
+    all("img", disp).forEach((i) => { const on = i.dataset.s === n; i.classList.toggle("on", on); if (on) now.textContent = i.dataset.c; }); all("button", disp).forEach((b) => b.remove());
+    Z[n].forEach((z) => { const b = document.createElement("button"); b.type = "button"; if (z[3] === 100) b.className = "full"; b.setAttribute("aria-label", lab[z[0]]); b.style.cssText = "left:" + z[1] + "%;top:" + z[2] + "%;width:" + z[3] + "%;height:" + z[4] + "%"; b.addEventListener("click", (e) => goTo(z[0], e.detail === 0)); disp.appendChild(b); });
+    if (focus) disp.querySelector("button").focus();
+  };
+  tabs.forEach((t) => t.addEventListener("click", () => goTo(t.dataset.s))); goTo("start");
+
+  wireRushScene(hx, live, calm);
+  wireRushMob(hx, live, calm);
+
+  /* guide: the train runs along the line with the page. Click a station, or drag, to move */
+  const guide = hx.querySelector(".h-guide"), rail = guide.querySelector(".h-rail"), train = rail.querySelector(".h-train"), stops = slides.map((s, i) => { const b = document.createElement("button"); b.type = "button"; const h = s.querySelector("h1, h2"), img = h && h.querySelector("img"); b.setAttribute("aria-label", h ? (img ? img.alt : h.textContent) : String(i + 1)); if (h) b.title = img ? img.alt : h.textContent; rail.appendChild(b); return b; });
+  const span = () => { const r = hx.getBoundingClientRect(); return { top: r.top + scrollY, len: Math.max(1, r.height - innerHeight) }; }; let pull = null, pulled = false;
+  const paint = () => {
+    const s = span(), k = Math.max(0, Math.min(1, (scrollY - s.top) / s.len)), mid = innerHeight / 2; train.style.left = k * 100 + "%";
+    slides.forEach((x, i) => { const at = Math.max(0, Math.min(1, (x.getBoundingClientRect().top + scrollY - s.top) / s.len)); stops[i].style.left = at * 100 + "%"; stops[i].classList.toggle("past", at <= k + .001); });
+    let n = 0; slides.forEach((x, i) => { if (x.getBoundingClientRect().top <= mid) n = i; }); stops.forEach((d, i) => { if (i === n) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); }); guide.classList.toggle("show", hx.getBoundingClientRect().bottom > innerHeight && scrollY > 120);
+  };
+  stops.forEach((b, i) => b.addEventListener("click", (e) => { if (pulled) { pulled = false; return; } slides[i].scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }));
+  const ride = (e) => { const r = rail.getBoundingClientRect(), s = span(); window.scrollTo({ top: s.top + s.len * Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), behavior: "instant" }); };
+  guide.addEventListener("pointerdown", (e) => { pull = e.clientX; pulled = false; });
+  window.addEventListener("pointermove", (e) => { if (pull === null) return; if (Math.abs(e.clientX - pull) > 4) pulled = true; if (pulled) ride(e); }, live);
+  window.addEventListener("pointerup", () => { pull = null; }, live);
+  window.addEventListener("scroll", paint, { passive: true, signal: live.signal }); window.addEventListener("resize", paint, live); paint();
+}
+
+/* the platform: a small version of the game's rules, without a clock. Everyone in a blue area: the train comes, people get off, then everyone boards. */
+function wireRushScene(hx, live, calm) {
+  const scene = hx.querySelector(".h-rules .h-scene"), sec = scene.closest(".fs"), wall = scene.querySelector(".h-wall"), train = scene.querySelector(".h-train"), hint = scene.querySelector(".h-hint"), hand = scene.querySelector(".h-hand"), N = hNames();
+  const SAY = L("Drag people into the blue boarding areas.", "Arraste as pessoas para as áreas azuis de embarque.");
+  let G = null, men = [], busy = false, touched = false, last = 0, raf = 0, tx = 1e5, run = 0;
+  const layout = () => {
+    const W = scene.clientWidth, H = scene.clientHeight, pw = Math.min(W, H * 1.5), band = Math.max(92, Math.min(H * .25, pw * .3)), wallH = band * 292 / 392, t = wallH * .86, car = t * 1023 / 236, door = car * .452, cx = W / 2, y0 = band, y1 = y0 + (H - y0) * .6, u = Math.max(74, Math.min(132, Math.min(H * .17, pw * .19)));
+    G = { W, H, cx, y0, y1, pw, t, car, door, wallH, in: Math.min(1, t * .776 * .92 / u), a: door * .92, b: door * 1.2, base: pw * .94, flare: (H - y1) * .55, u };
+    wall.style.height = band + "px"; train.style.setProperty("--t", t + "px"); train.style.top = wallH - t + "px";
+    const x = (h, s) => (cx + s * h / 2).toFixed(1);
+    scene.querySelector(".floor").setAttribute("d", "M" + x(G.a, -1) + " " + y0 + "L" + x(G.a, 1) + " " + y0 + "L" + x(G.b, 1) + " " + y1 + "L" + x(G.base, 1) + " " + (y1 + G.flare) + "V" + H + "H" + x(G.base, -1) + "V" + (y1 + G.flare) + "L" + x(G.b, -1) + " " + y1 + "Z");
+    scene.querySelector(".lip").setAttribute("d", "M" + x(G.a, -1) + " " + y0 + "H" + x(G.a, 1) + "v7H" + x(G.a, -1) + "Z");
+  };
+  const half = (y) => y <= G.y1 ? (G.a + (G.b - G.a) * Math.max(0, (y - G.y0) / (G.y1 - G.y0))) / 2 : (G.b + (G.base - G.b) * Math.min(1, (y - G.y1) / G.flare)) / 2;
+  const blue = (x, y) => y > G.y0 && Math.abs(x - G.cx) > half(y);
+  const SPOT = [["homem", -.27, .2], ["loira", .27, .22], ["vovo", 0, .4], ["homembranco", -.29, .56], ["mulher", .29, .58], ["meninovermelho", 0, .76]];
+  const spot = (m) => ({ x: G.cx + m.sx * G.b, y: G.y0 + 26 + m.sy * (G.y1 - G.y0) });
+  const look = (m, v, flip) => { const key = v + flip; if (m.key === key) return; m.key = key; const f = H_CH[m.c][v]; m.el.innerHTML = "<b>" + hSprite(m.c, v, "", flip ? "flip" : "") + "</b>"; m.w = f[0] / f[1] * m.h; m.el.style.width = m.w + "px"; };
+  const walk = (m, on) => { const i = m.el.querySelector(".h-sp"); if (i) i.classList.toggle("still", !on); m.el.classList.toggle("idle", !on); };
+  const far = (y) => G.in + (1 - G.in) * Math.max(0, Math.min(1, (y - G.wallH) / (G.y0 + 6 - G.wallH)));   // smaller inside the train, full size on the platform
+  const put = (m) => { m.el.style.transform = "translate(" + (m.x - m.w / 2).toFixed(1) + "px," + (m.y - m.h).toFixed(1) + "px) scale(" + far(m.y).toFixed(3) + ")"; m.el.style.zIndex = m.held ? 1900 : Math.round(m.y); };
+  const make = (c, tag) => { const el = document.createElement(tag); el.className = "h-man"; if (tag === "button") { el.type = "button"; el.setAttribute("aria-label", N[c]); } else el.setAttribute("aria-hidden", "true"); scene.appendChild(el); const m = { c, el, x: 0, y: 0, w: 0, h: 0, key: "" }; return m; };
+  const size = (m) => { m.h = G.u * H_CH[m.c].h; m.el.style.height = m.h + "px"; const k = m.key; m.key = ""; look(m, k.replace(/true|false/, "") || "back", /true/.test(k)); };
+  const head = (m) => { const dx = m.to.x - m.x, dy = m.to.y - m.y, side = H_CH[m.c].side; if (side && Math.abs(dx) > Math.abs(dy) * 1.3) look(m, "side", (dx > 0) !== (H_CH[m.c].looks === "right")); else look(m, dy < 0 ? "back" : "front", false); walk(m, true); };
+  const goTo = (m, x, y) => new Promise((ok) => { m.to = { x, y }; m.ok = ok; if (calm) { m.x = x; m.y = y; m.to = null; put(m); ok(); return; } head(m); wake(); });
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const tick = (t) => {
+    raf = 0; if (!scene.isConnected) return; const dt = Math.min(.05, (t - last) / 1000); last = t; let more = false;
+    men.concat(guests).forEach((m) => { if (!m.to || m.held) return; const dx = m.to.x - m.x, dy = m.to.y - m.y, d = Math.hypot(dx, dy), step = dt * G.u * (m.c === "meninovermelho" ? 2.7 : H_CH[m.c].pts === 5 ? 1.7 : 2.2); if (d <= step) { m.x = m.to.x; m.y = m.to.y; m.to = null; walk(m, false); put(m); const f = m.ok; m.ok = null; if (f) f(); } else { m.x += dx / d * step; m.y += dy / d * step; put(m); more = true; } });
+    if (more || men.concat(guests).some((m) => m.to)) raf = requestAnimationFrame(tick);
+  };
+  let guests = []; const door = train.querySelector(".h-door"), empty = () => all2(".h-in").forEach((e) => e.remove()), all2 = (q) => Array.prototype.slice.call(door.querySelectorAll(q));
+  const wait = (ms) => new Promise((r) => setTimeout(r, calm ? Math.min(ms, 60) : ms));
+  const slideTrain = (a, b, ms, ease) => { tx = b; train.style.transform = "translateX(" + b + "px)"; if (calm || !train.animate) return Promise.resolve(); return train.animate([{ transform: "translateX(" + a + "px)" }, { transform: "translateX(" + b + "px)" }], { duration: ms, easing: ease }).finished.catch(() => {}); };
+  const stopX = () => G.cx - G.t * (732 / 236 - .05) - G.car * .497, away = () => G.W + 40, gone = () => -(G.t * 732 / 236 + G.car * 4) - 40;
+  const say = (html) => { hint.innerHTML = html; };
+  const board = async () => {
+    const id = ++run; busy = true; hint.hidden = true; men.forEach((m) => { m.el.classList.add("off"); m.el.tabIndex = -1; m.el.blur(); });
+    empty(); const OFF = ["homemverde", "vovoazul"], seat = (k) => (k ? 1 : -1) * G.door * .17, inside = OFF.map((c, k) => hInside(door, c, "front", seat(k), G.u * H_CH[c].h * G.in));
+    await slideTrain(away(), stopX(), 2600, "cubic-bezier(.1,.6,.25,1)"); if (id !== run) return; train.classList.add("open"); await wait(1050);
+    guests = OFF.map((c) => make(c, "div")); guests.forEach((m, k) => { m.el.classList.add("off"); m.key = "front"; size(m); m.x = G.cx + seat(k); m.y = G.wallH; put(m); walk(m, false); inside[k].remove(); });   // the same person, in the same place, now free to walk out
+    const out = guests.map((m, i) => wait(i * 450).then(() => goTo(m, m.x * .5 + G.cx * .5, G.y1)).then(() => goTo(m, G.cx + (i ? 1 : -1) * G.base * .3, G.H + m.h + 10)).then(() => m.el.remove()));
+    await wait(1900); let sum = 0;
+    await Promise.all(men.map((m, i) => { const x = (i - (men.length - 1) / 2) * G.door * .135; return wait(i * 330).then(() => goTo(m, G.cx + x * .8, G.y0 + 10)).then(() => goTo(m, G.cx + x, G.wallH)).then(() => { const pt = H_CH[m.c].pts, b = document.createElement("span"); sum += pt; b.className = "h-pts"; b.textContent = "+" + pt; b.style.left = m.x - 20 + "px"; b.style.top = G.y0 - 20 + "px"; scene.appendChild(b); setTimeout(() => b.remove(), 1400); hInside(door, m.c, "back", x, m.h * G.in); m.el.style.visibility = "hidden"; }); }));
+    await Promise.all(out); guests = []; if (id !== run || !scene.isConnected) return; train.classList.remove("open"); await wait(1100); await slideTrain(stopX(), gone(), 2600, "cubic-bezier(.6,0,.9,.5)");
+    say("<b>" + sum + "</b> " + esc(L("points", "pontos")) + ' <button type="button">' + esc(L("Start again", "Começar de novo")) + "</button>"); hint.hidden = false; hint.querySelector("button").addEventListener("click", back);
+  };
+  const back = () => { say(esc(SAY)); men.forEach((m, i) => { m.el.style.visibility = ""; m.placed = false; const s = spot(m); m.x = G.cx + (i % 2 ? 1 : -1) * G.base * .2; m.y = G.H + m.h + 10 + i * 26; m.key = "back"; size(m); put(m); goTo(m, s.x, s.y).then(() => { m.el.classList.remove("off"); m.el.tabIndex = 0; if (men.every((q) => !q.to)) busy = false; }); }); };
+  const settle = (m) => { const edge = half(m.y), s = m.x < G.cx ? -1 : 1; m.y = Math.max(G.y0 + 20, Math.min(G.H - 12, m.y)); m.x = Math.max(m.w / 2 + 4, Math.min(G.W - m.w / 2 - 4, s < 0 ? Math.min(m.x, G.cx - edge - m.w * .3) : Math.max(m.x, G.cx + edge + m.w * .3))); m.placed = true; look(m, "back", false); walk(m, false); put(m); if (!busy && men.every((q) => q.placed)) { busy = true; setTimeout(board, calm ? 0 : 500); } };
+  const send = (m) => { const s = m.sx < 0 || (m.sx === 0 && m.sy < .5) ? -1 : 1, y = G.y0 + 60 + m.sy * (G.y1 - G.y0) * .8; m.placed = true; goTo(m, G.cx + s * (half(y) + G.u * (.55 + Math.abs(m.sy - .4))), y).then(() => settle(m)); };
+  layout();
+  men = SPOT.map((s) => { const m = make(s[0], "button"); m.sx = s[1]; m.sy = s[2]; m.key = "back"; size(m); const p = spot(m); m.x = p.x; m.y = p.y; walk(m, false); put(m);
+    let g = null, far = false;
+    const stopHand = () => { touched = true; hand.classList.add("gone"); if (show) { show.cancel(); show = null; } };
+    m.el.addEventListener("pointerdown", (e) => { if (busy) return; stopHand(); far = false; g = { x: e.clientX - m.x, y: e.clientY - m.y, sx: e.clientX, sy: e.clientY }; m.to = null; m.held = true; m.placed = false; m.el.classList.add("held"); m.el.setPointerCapture(e.pointerId); look(m, "back", false); walk(m, true); put(m); });
+    m.el.addEventListener("pointermove", (e) => { if (!g) return; if (Math.hypot(e.clientX - g.sx, e.clientY - g.sy) > 5) far = true; m.x = Math.max(0, Math.min(G.W, e.clientX - g.x)); m.y = Math.max(G.y0, Math.min(G.H, e.clientY - g.y)); put(m); });
+    const drop = () => { if (!g) return; g = null; m.held = false; m.el.classList.remove("held"); if (!far) { walk(m, false); if (blue(m.x, m.y)) settle(m); else put(m); return; } if (blue(m.x, m.y)) settle(m); else { const s = spot(m); goTo(m, s.x, s.y).then(() => { look(m, "back", false); walk(m, false); }); } };
+    m.el.addEventListener("pointerup", drop); m.el.addEventListener("pointercancel", drop);
+    m.el.addEventListener("click", (e) => { if (busy || m.placed || m.to || far) return; stopHand(); send(m); });
+    return m; });
+  men.forEach((m, i) => { m.el.style.setProperty("--p", 1.1 + i * .13 + "s"); m.el.style.setProperty("--o", -i * .37 + "s"); });
+  if (!calm) hFidget(sec, live, () => men, (m) => !m.to && !m.held && m.el.style.visibility !== "hidden", (m, v, toRight) => { look(m, v, v === "side" && toRight !== (H_CH[m.c].looks === "right")); walk(m, false); put(m); }, walk, () => busy ? 1 : .5);
+  say(esc(SAY)); train.style.transform = "translateX(" + away() + "px)";
+  /* the pointing hand of the 2010 instructions shows the move until someone touches a person */
+  let show = null; const point = () => { if (touched || !scene.isConnected) return; const m = men[3], a = { x: m.x - 8, y: m.y - m.h * .45 }, b = { x: G.cx - half(m.y) - G.u * .9, y: m.y - m.h * .3 }; hand.style.transform = "translate(" + a.x + "px," + a.y + "px)"; if (calm || !hand.animate) return; show = hand.animate([{ transform: "translate(" + a.x + "px," + a.y + "px)", opacity: 0 }, { transform: "translate(" + a.x + "px," + a.y + "px)", opacity: 1, offset: .15 }, { transform: "translate(" + b.x + "px," + b.y + "px)", opacity: 1, offset: .7 }, { transform: "translate(" + b.x + "px," + b.y + "px)", opacity: 0 }], { duration: 2600, iterations: Infinity, easing: "ease-in-out" }); };
+  point(); live.signal.addEventListener("abort", () => { run++; cancelAnimationFrame(raf); if (show) show.cancel(); });
+  let was = scene.clientWidth + "x" + scene.clientHeight;
+  window.addEventListener("resize", () => { const is = scene.clientWidth + "x" + scene.clientHeight; if (is === was) return; was = is; const o = G; layout(); men.concat(guests).forEach((m) => { const kx = (m.x - o.cx) / o.pw, ky = (m.y - o.y0) / (o.H - o.y0); size(m); m.x = G.cx + kx * G.pw; m.y = G.y0 + ky * (G.H - G.y0); if (!m.placed && !m.to && !busy) { const s = spot(m); m.x = s.x; m.y = s.y; } if (m.placed && !busy) { const e = half(m.y) + m.w * .3; m.x = m.x < G.cx ? Math.min(m.x, G.cx - e) : Math.max(m.x, G.cx + e); } if (!m.to) walk(m, false); put(m); }); if (tx !== 1e5) train.style.transform = "translateX(" + (train.classList.contains("open") ? stopX() : away()) + "px)"; else train.style.transform = "translateX(" + away() + "px)"; if (show) { show.cancel(); show = null; } point(); }, live);
+}
+
+/* the push at the door: the train opens, everybody runs to it at once, and nobody can get off */
+function wireRushMob(hx, live, calm) {
+  const sec = hx.querySelector(".h-mob"), scene = sec.querySelector(".h-scene"), wall = scene.querySelector(".h-wall"), train = scene.querySelector(".h-train"), more = sec.querySelector(".h-more");
+  const CAST = ["homem", "loira", "homembranco", "meninovermelho", "mulher", "vovo", "homemverde"]; let id = 0, G = null, all = [];
+  const layout = () => {
+    const W = scene.clientWidth, H = scene.clientHeight, band = Math.max(104, Math.min(H * .36, W * .34)), wallH = band * 292 / 392, t = wallH * .9, car = t * 1023 / 236, cx = W / 2, a = car * .43;
+    G = { W, H, cx, y0: band, t, car, a, u: Math.max(82, Math.min(136, H * .25)) }; wall.style.height = band + "px"; train.style.setProperty("--t", t + "px"); train.style.top = wallH - t + "px";
+    scene.querySelector(".floor").setAttribute("d", "M" + (cx - a / 2) + " " + band + "H" + (cx + a / 2) + "L" + (cx + a * .95) + " " + H + "H" + (cx - a * .95) + "Z"); scene.querySelector(".lip").setAttribute("d", "M" + (cx - a / 2) + " " + band + "h" + a + "v7h-" + a + "Z");
+  };
+  const person = (c, v, flip, fast) => { const f = H_CH[c][v], h = G.u * H_CH[c].h, el = document.createElement("div"); el.className = "h-one-man"; el.style.cssText = "height:" + h + "px;width:" + h * f[0] / f[1] + "px"; el.innerHTML = "<b>" + hSprite(c, v, fast ? "--d:" + (f[2] * H_CH[c].s * .5).toFixed(2) + "s" : "", flip ? "flip" : "") + "</b>"; scene.appendChild(el); all.push(el); return { el, h, w: h * f[0] / f[1] }; };
+  const at = (o, x, y) => { o.el.style.left = x - o.w / 2 + "px"; o.el.style.top = y - o.h + "px"; o.el.style.zIndex = Math.round(y); };
+  const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const stop = () => G.cx - G.t * (732 / 236 - .05) - G.car * .497;
+  const places = () => { const list = [], n = Math.max(12, Math.min(30, Math.round(G.W / 46))); let k = 0, row = 0; while (k < n) { const m = Math.min(n - k, G.W < 700 ? 3 + (row > 0) : 4 + row * 2); for (let i = 0; i < m; i++, k++) { const x = (m === 1 ? 0 : i / (m - 1) - .5) * G.u * .5 * m; list.push({ c: CAST[(k * 3 + row) % 7], x: G.cx + x + ((k * 53) % 17 - 8), y: G.y0 + G.u * .5 + row * G.u * .36 + ((k * 31) % 11 - 5) }); } row++; } return list.filter((q) => q.y < G.H - 6); };
+  const door = train.querySelector(".h-door"); let queue = [], runners = [];
+  const stand = (q, i) => { const o = person(q.c, "back", false, false); at(o, q.x, q.y); o.el.style.setProperty("--o", -(i * .13 % 1).toFixed(2) + "s"); o.el.style.setProperty("--p", (1 + (i * 37 % 10) / 14).toFixed(2) + "s"); o.el.classList.add("idle"); o.el.querySelector(".h-sp").classList.add("still"); o.c = q.c; o.x = q.x; return o; };
+  const turn = (o, v, toRight) => { const f = H_CH[o.c][v]; o.w = o.h * f[0] / f[1]; o.el.style.width = o.w + "px"; o.el.style.left = o.x - o.w / 2 + "px"; o.el.firstChild.innerHTML = hSprite(o.c, v, "", "still" + (v === "side" && toRight !== (H_CH[o.c].looks === "right") ? " flip" : "")); };
+  const step = (o, on) => o.el.querySelector(".h-sp").classList.toggle("still", !on);
+  let coming = false;
+  const push = (o) => { if (o.pushing) return; o.pushing = true; turn(o, "back"); o.el.classList.remove("idle"); o.el.classList.add("push"); o.el.querySelector(".h-sp").classList.remove("still"); };
+  /* before the train comes: some people already wait in front of the door, and two passengers are inside, behind the closed doors */
+  const build = () => {
+    all.forEach((e) => e.remove()); all = []; Array.prototype.slice.call(door.querySelectorAll(".h-in")).forEach((e) => e.remove()); layout(); train.classList.remove("open"); train.style.transform = "translateX(" + (G.W + 40) + "px)";
+    ["homemverde", "vovoazul"].forEach((c, k) => { const el = hInside(door, c, "front", (k ? 1 : -1) * G.car * .085, G.t * .776 * .94 * H_CH[c].h); el.style.setProperty("--o", -k * .3 + "s"); });
+    const list = places(), n = Math.round(list.length * .4); queue = list.slice(0, n).map(stand); runners = list.slice(n).map((q, i) => ({ q, i: i + n, o: null }));
+  };
+  const run = (r, away) => {   // from outside the screen to the crowd, or back
+    const q = r.q, left = r.i % 2 === 0, o = person(q.c, "side", (left !== !!away) !== (H_CH[q.c].looks === "right"), true), out = left ? -G.u - (r.i * 71 % 260) : G.W + G.u + (r.i * 71 % 260), low = q.y + (G.H - q.y) * ((r.i * 37 % 100) / 100) * .8;
+    o.el.classList.add("run"); o.el.style.setProperty("--lean", left !== !!away ? "9deg" : "-9deg"); at(o, q.x, q.y); if (!away) o.el.style.zIndex = Math.round(low);
+    const step = [{ transform: "translate(" + (out - q.x) + "px," + (low - q.y) + "px)" }, { transform: "translate(" + (out - q.x) * .28 + "px," + (low - q.y) * .75 + "px)", offset: .72 }, { transform: "none" }], speed = G.u * (q.c === "vovo" ? 4.6 : q.c === "meninovermelho" ? 7 : 6) / 1000;
+    return o.el.animate(step, { duration: Math.hypot(out - q.x, low - q.y) / speed, delay: away ? 0 : (r.i % 9) * 110, fill: "both", easing: "linear", direction: away ? "reverse" : "normal" }).finished.catch(() => {}).then(() => { o.el.remove(); });
+  };
+  const roll = (a, b, ms, ease) => { train.style.transform = "translateX(" + b + "px)"; return train.animate([{ transform: "translateX(" + a + "px)" }, { transform: "translateX(" + b + "px)" }], { duration: ms, easing: ease }).finished.catch(() => {}); };
+  const show = async () => {
+    const me = ++id, ok = () => me === id && scene.isConnected; more.hidden = true;
+    if (calm) { train.style.transform = "translateX(" + stop() + "px)"; train.classList.add("open"); runners.forEach((r) => { r.o = stand(r.q, r.i); }); return; }
+    await wait(900); if (!ok()) return; coming = true; await roll(G.W + 40, stop(), 2000, "cubic-bezier(.1,.6,.25,1)"); if (!ok()) return; coming = false;
+    train.classList.add("open"); door.querySelectorAll(".h-in").forEach((e) => e.classList.add("push")); setTimeout(() => { if (ok()) queue.forEach(push); }, 350);
+    await Promise.all(runners.map((r) => run(r).then(() => { if (!ok()) return; r.o = stand(r.q, r.i); push(r.o); })));
+    await wait(1500); if (ok()) more.hidden = false;
+  };
+  const again = async () => {   // the doors close, the train goes, the runners leave, and it all starts over
+    const me = ++id; more.hidden = true; train.classList.remove("open"); queue.forEach((o) => { o.pushing = false; o.el.classList.remove("push"); o.el.classList.add("idle"); step(o, false); });
+    const off = runners.map((r) => { if (r.o) { r.o.el.remove(); r.o = null; return run(r, true); } }); await wait(1000); if (me !== id) return; door.querySelectorAll(".h-in").forEach((e) => e.classList.remove("push"));
+    await Promise.all(off.concat(roll(stop(), -(G.t * 732 / 236 + G.car * 4) - 40, 1900, "cubic-bezier(.6,0,.9,.5)"))); if (me === id && scene.isConnected) show();
+  };
+  more.addEventListener("click", again); build(); if (!calm) hFidget(sec, live, () => queue, (o) => !o.pushing && o.el.isConnected, turn, step, () => coming ? 1 : .8);
+  const eye = new IntersectionObserver((en) => { if (en[0].isIntersecting) { eye.disconnect(); show(); } }, { threshold: .45 }); eye.observe(scene);
+  let was = scene.clientWidth, t = 0; window.addEventListener("resize", () => { if (scene.clientWidth === was) return; was = scene.clientWidth; clearTimeout(t); t = setTimeout(() => { const seen = id; id++; build(); if (seen) show(); else id = 0; }, 250); }, live);
+  live.signal.addEventListener("abort", () => { id = -1e9; eye.disconnect(); });
+}
+
 function viewProject(slug) {
   if (slug === "folhas") return viewFolhas(bySlug(slug));   // its own page, as slides
   if (slug === "maite") return viewMaite(bySlug(slug));
+  if (slug === "a-hora-do-rush") return viewRush(bySlug(slug));
   if (OLD_SLUGS[slug] && !bySlug(slug)) {
     const to = OLD_SLUGS[slug];
     setTimeout(() => { location.hash = to; }, 0);
@@ -5013,6 +5429,7 @@ function route() {
   wireBP(view);
   wireFolhas(view);
   wireMaite(view);
+  wireRush(view);
   wireLightbox();
   wireDeck();
   wireLoopVideos(view);

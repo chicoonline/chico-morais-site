@@ -383,3 +383,21 @@
   font-display: swap;
   src: url(./martian-mono.woff2) format('woff2');
 }
+
+/* Passion One (titles of A Hora do Rush, as in the game), Dec 2026. Free licence: see font-licences.txt */
+@font-face {
+  font-family: 'Passion One';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(./passion-one-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB;
+}
+@font-face {
+  font-family: 'Passion One';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(./passion-one.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
